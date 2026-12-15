@@ -1,1 +1,56 @@
-{"date":"2000-01-01","topics":[]}
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T23:48:33.633Z",
+  "topics": [
+    {
+      "cat": "Sports",
+      "en": "Headstand Pushup Challenge",
+      "zh": "倒立俯卧撑挑战",
+      "kwEn": "headstand pushup challenge",
+      "kwZh": "倒立俯卧撑",
+      "hookEn": "Calisthenics fans are trying slow upside-down pushups, and the best clips pull in millions of views.",
+      "hookZh": "健身爱好者们在挑战倒立俯卧撑,热门视频播放量达数百万。",
+      "source": "https://virlo.ai/trends"
+    },
+    {
+      "cat": "Art",
+      "en": "Losing Our Baby Faces Together",
+      "zh": "一起褪去婴儿脸",
+      "kwEn": "losing our baby faces together",
+      "kwZh": "一起长大 对比蒙太奇",
+      "hookEn": "Couples and parents cut old photos into a short then-and-now montage, set to a slow sentimental sound.",
+      "hookZh": "情侣和家长把旧照片剪成今昔对比短片,配上抒情音乐。",
+      "source": "https://virlo.ai/trends"
+    },
+    {
+      "cat": "Food",
+      "en": "Lunch in My City",
+      "zh": "我城的午餐",
+      "kwEn": "lunch in my city",
+      "kwZh": "本地午餐推荐",
+      "hookEn": "Creators taste-test local lunch spots in their hometowns, which is an easy way to find real restaurants and specials.",
+      "hookZh": "博主们试吃家乡的午餐小店,是发现各地真实美食的好办法。",
+      "source": "https://newengen.com/insights/tiktok-trends/"
+    },
+    {
+      "cat": "Beauty",
+      "en": "Christmas Nail Sets",
+      "zh": "圣诞美甲",
+      "kwEn": "christmas nails",
+      "kwZh": "圣诞美甲",
+      "hookEn": "Holiday manicure designs are peaking right now, from tiny bows to glittery snowflakes.",
+      "hookZh": "节日美甲正当红,从小蝴蝶结到闪亮雪花应有尽有。",
+      "source": "https://www.socialpilot.co/blog/tiktok-trends"
+    },
+    {
+      "cat": "Gaming",
+      "en": "Gilla VR Horror Reactions",
+      "zh": "Gilla恐怖游戏反应",
+      "kwEn": "Gilla horror game VR",
+      "kwZh": "Gilla 恐怖游戏 VR",
+      "hookEn": "VR players film their screaming reactions to the horror game Gilla, so you get the scares without the headset.",
+      "hookZh": "VR玩家录下玩恐怖游戏Gilla时的尖叫反应,不戴头显也能感受刺激。",
+      "source": "https://www.socialpilot.co/blog/tiktok-trends"
+    }
+  ]
+}
