@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+dist/
+*.log
+.env*
+desktop/node_modules/
+desktop/dist/
+desktop/web/

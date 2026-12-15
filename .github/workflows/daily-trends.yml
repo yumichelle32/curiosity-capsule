@@ -1,0 +1,32 @@
+name: Daily trending capsules
+
+on:
+  schedule:
+    - cron: '23 12 * * *'   # every day at 12:23 UTC (4:23 AM Pacific)
+  workflow_dispatch:          # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate trending.json
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
+          FOUNDRY_RESOURCE: ${{ vars.FOUNDRY_RESOURCE }}
+          TRENDS_MODEL: ${{ vars.TRENDS_MODEL }}
+        run: node scripts/generate-trends.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "trends-bot"
+          git config user.email "trends-bot@users.noreply.github.com"
+          git add docs/trending.json
+          git diff --cached --quiet || git commit -m "Trending capsules $(date -u +%F)"
+          git push

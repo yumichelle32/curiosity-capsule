@@ -1,0 +1,37 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { CATS } from './topics';
+import { TRENDS_URL } from './config';
+
+export const GOLD = '#f5b301';
+const CACHE = 'capsule-trends-v1';
+const FIELDS = ['en', 'zh', 'kwEn', 'kwZh', 'hookEn', 'hookZh'];
+
+// Accept only well-formed topics, so a bad file can never break the app.
+function clean(data, today) {
+  if (!data || !Array.isArray(data.topics) || typeof data.date !== 'string') return [];
+  const age = (new Date(today) - new Date(data.date)) / 86400000;
+  if (!(age >= -1 && age <= 2)) return []; // stale or bogus date
+  return data.topics
+    .filter((t) => t && CATS[t.cat] && FIELDS.every((f) => typeof t[f] === 'string' && t[f].length > 0 && t[f].length < 200))
+    .slice(0, 5)
+    .map((t) => ({ ...Object.fromEntries(['cat', ...FIELDS].map((k) => [k, t[k]])), hot: true }));
+}
+
+export async function loadTrends(today) {
+  let cached = [];
+  try { cached = clean(JSON.parse((await AsyncStorage.getItem(CACHE)) || 'null'), today); } catch (e) {}
+  if (!TRENDS_URL) return cached;
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 6000);
+    const res = await fetch(`${TRENDS_URL}?d=${today}`, { signal: ctl.signal });
+    clearTimeout(timer);
+    const data = await res.json();
+    const list = clean(data, today);
+    if (list.length) {
+      AsyncStorage.setItem(CACHE, JSON.stringify(data)).catch(() => {});
+      return list;
+    }
+  } catch (e) {}
+  return cached;
+}

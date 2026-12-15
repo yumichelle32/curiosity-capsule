@@ -1,0 +1,16 @@
+{
+  "name": "curiosity-capsule",
+  "productName": "Curiosity Capsule",
+  "version": "1.0.0",
+  "description": "One twist a day. One topic your feed would never show you.",
+  "main": "main.js",
+  "author": "Curiosity Capsule",
+  "scripts": {
+    "start": "node build.mjs --web-only && electron .",
+    "build:win": "node build.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^19.0.0",
+    "electron": "45.7.0"
+  }
+}
