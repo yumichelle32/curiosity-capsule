@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-// Runs every 6 hours (GitHub Actions). Asks Claude, with web search, what is trending
+// Runs twice a day (GitHub Actions). Asks Claude, with web search, what is trending
 // on TikTok in the US today, and writes 10 trending topics to docs/trending.json.
 // Every installed copy of the app reads that one file.
 // Needs: Node 20+, and one of:

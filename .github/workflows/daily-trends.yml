@@ -2,7 +2,7 @@ name: Daily trending capsules
 
 on:
   schedule:
-    - cron: '23 */6 * * *'   # every 6 hours (4:23, 10:23, 16:23, 22:23 Pacific)
+    - cron: '23 0,12 * * *'   # twice a day: 4:23 AM and 4:23 PM Pacific
   workflow_dispatch:          # lets you run it by hand from the Actions tab
 
 permissions:
