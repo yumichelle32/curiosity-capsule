@@ -21,9 +21,9 @@ const FIELDS = ['en', 'zh', 'kwEn', 'kwZh', 'hookEn', 'hookZh'];
 export const VIDEO = /^https:\/\/www\.tiktok\.com\/@[A-Za-z0-9._]{1,40}\/video\/\d{8,25}$/;
 export const cleanVideo = (v) => String(v || '').trim().split(/[?#]/)[0];
 
-// Opens the video's TikTok page and reads TikTok's own status for it.
-// true = the video is live and public, false = removed/private/missing, null = couldn't check.
-export async function checkVideo(url) {
+// Opens the video's TikTok page and reads TikTok's own data for it.
+// Returns null if the page couldn't be read, else { live, likes, author, desc }.
+export async function fetchVideo(url) {
   try {
     const res = await fetch(url, {
       headers: {
@@ -37,12 +37,22 @@ export async function checkVideo(url) {
     const d = JSON.parse(m[1]).__DEFAULT_SCOPE__?.['webapp.video-detail'];
     if (!d) return null;
     const item = d.itemInfo?.itemStruct;
-    if (d.statusCode !== 0 || !item) return false;
-    if (item.privateItem || item.secret || item.forFriend) return false;
-    return String(item.id) === (url.match(/\/video\/(\d+)/) || [])[1];
+    const live = d.statusCode === 0 && !!item && !item.privateItem && !item.secret && !item.forFriend &&
+      String(item.id) === (url.match(/\/video\/(\d+)/) || [])[1];
+    return {
+      live,
+      likes: Number(item?.stats?.diggCount ?? item?.statsV2?.diggCount ?? 0),
+      author: item?.author?.uniqueId || '',
+      desc: String(item?.desc || '').slice(0, 160),
+    };
   } catch (e) {
     return null;
   }
+}
+
+export async function checkVideo(url) {
+  const v = await fetchVideo(url);
+  return v ? v.live : null;
 }
 
 // Keeps only links that TikTok confirms are live. Links that couldn't be checked are dropped too,
