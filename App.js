@@ -17,7 +17,7 @@ const STR = {
     title: '每日兴趣盲盒', sub: '每天拧一次，开出一个你平时刷不到的话题。',
     streak: '连续天数', opened: '已开话题', closed: '今天的盲盒还没开',
     closedHint: '点一下扭蛋机，看看今天开出什么。', twist: '拧一下',
-    open: (p) => `打开${p}搜索 →`, watched: '我看过了', watchedDone: '✓ 已看过',
+    open: (p) => `打开${p}搜索 →`, video: '在 TikTok 看最火的视频 ▶', more: (p) => `在${p}搜更多`, watched: '我看过了', watchedDone: '✓ 已看过',
     swap: (n) => `换一个（剩 ${n} 次）`, copy: '复制搜索词', copied: '✓ 已复制',
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '明天再来开下一个。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
@@ -29,7 +29,7 @@ const STR = {
     title: 'Daily curiosity capsule', sub: 'One twist a day. One topic your feed would never show you.',
     streak: 'Day streak', opened: 'Topics opened', closed: "Today's capsule is still closed",
     closedHint: 'Tap the machine and see what comes out.', twist: 'Twist it',
-    open: (p) => `Search on ${p} →`, watched: 'I watched it', watchedDone: '✓ Watched',
+    open: (p) => `Search on ${p} →`, video: 'Watch the top video on TikTok ▶', more: (p) => `More on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
     swap: (n) => `Swap (${n} left)`, copy: 'Copy term', copied: '✓ Copied',
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Come back tomorrow for the next one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
@@ -179,6 +179,11 @@ function AppInner() {
   const t = S.cur;
   const P = PLATFORMS[S.platform];
 
+  // Trending capsules can carry links to real top videos; those open straight in the TikTok app.
+  const openVideo = async (x) => {
+    try { await Linking.openURL(x.videos[0]); } catch (e) { openIt(x); }
+  };
+
   const openIt = async (x = t) => {
     // On desktop there is no phone app to deep-link into, so only web links are used.
     const urls = Platform.OS === 'web' ? P.urls(x).filter((u) => u.startsWith('http')) : P.urls(x);
@@ -267,7 +272,14 @@ function AppInner() {
               <Text style={[st.topic, { color: C.ink }]}>{S.lang === 'zh' ? t.zh : t.en}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{S.lang === 'zh' ? t.hookZh : t.hookEn}</Text>
               <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(t)}</Text>
-              <Pressable onPress={() => openIt()} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
+              {t.videos?.length ? (
+                <>
+                  <Pressable onPress={() => openVideo(t)} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.video}</Text></Pressable>
+                  <Pressable onPress={() => openIt()} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.more(P.name)}</Text></Pressable>
+                </>
+              ) : (
+                <Pressable onPress={() => openIt()} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
+              )}
               <View style={st.row}>
                 <Pressable onPress={markDone} style={[btn, st.flex, S.done && st.green]}>
                   <Text style={[st.btnT, { color: S.done ? '#fff' : C.ink }]}>{S.done ? L.watchedDone : L.watched}</Text>
@@ -299,7 +311,7 @@ function AppInner() {
                     <Text style={[st.small, { color: C.ink, marginTop: 2 }]}>{S.lang === 'zh' ? x.hookZh : x.hookEn}</Text>
                   </View>
                   <View style={{ gap: 6 }}>
-                    <Pressable onPress={() => openIt(x)} style={[st.mini, st.black]}><Text style={[st.miniT, { color: '#fff' }]}>{L.go}</Text></Pressable>
+                    <Pressable onPress={() => (x.videos?.length ? openVideo(x) : openIt(x))} style={[st.mini, st.black]}><Text style={[st.miniT, { color: '#fff' }]}>{x.videos?.length ? '▶' : L.go}</Text></Pressable>
                     <Pressable onPress={() => watchBatch(x)} style={[st.mini, { borderColor: C.line }, seenIt && st.green]}>
                       <Text style={[st.miniT, { color: seenIt ? '#fff' : C.ink }]}>✓</Text>
                     </Pressable>

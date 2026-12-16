@@ -1,0 +1,61 @@
+name: Build app for the stores
+
+# Builds the iPhone (and optionally Android) app in Expo's cloud and sends it to
+# App Store Connect / TestFlight. Run it by hand from the Actions tab.
+#
+# Secrets needed (Settings > Secrets and variables > Actions):
+#   EXPO_TOKEN            access token from expo.dev > Account settings > Access tokens
+#   ASC_API_KEY_P8        contents of the App Store Connect API key file (.p8)
+#   ASC_KEY_ID            that key's Key ID
+#   ASC_ISSUER_ID         the Issuer ID shown on the same page
+#   APPLE_TEAM_ID         your Apple Developer Team ID
+# Variable needed (Variables tab):
+#   ASC_APP_ID            the app's Apple ID number from App Store Connect > App Information
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which app to build
+        type: choice
+        options: [ios, android, all]
+        default: ios
+      submit:
+        description: Send the build to App Store Connect / Google Play when it finishes
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Link the Expo project
+        run: eas init --non-interactive --force
+      - name: Prepare App Store Connect key
+        if: inputs.platform != 'android'
+        run: |
+          printf '%s' "${{ secrets.ASC_API_KEY_P8 }}" > "$RUNNER_TEMP/asc_key.p8"
+          echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc_key.p8" >> "$GITHUB_ENV"
+          node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios={ascAppId:process.env.ASC_APP_ID};require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+        env:
+          ASC_APP_ID: ${{ vars.ASC_APP_ID }}
+      - name: Build
+        env:
+          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+        run: >
+          eas build --platform ${{ inputs.platform }} --profile production
+          --non-interactive --no-wait
+          ${{ inputs.submit && '--auto-submit' || '' }}

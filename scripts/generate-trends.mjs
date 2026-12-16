@@ -18,6 +18,8 @@ const MODEL = process.env.TRENDS_MODEL || 'claude-sonnet-5-5';
 const SEARCH_TOOL = FOUNDRY ? 'web_search_20250305' : 'web_search_20260318';
 const CATS = ['Nature', 'Crafts', 'Science', 'World', 'History', 'Sports', 'Art', 'Odd jobs', 'Food', 'Gaming', 'Beauty'];
 const FIELDS = ['en', 'zh', 'kwEn', 'kwZh', 'hookEn', 'hookZh'];
+const VIDEO = /^https:\/\/www\.tiktok\.com\/@[A-Za-z0-9._]{1,40}\/video\/\d{8,25}$/;
+const cleanVideo = (v) => String(v || '').trim().split(/[?#]/)[0];
 
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); // YYYY-MM-DD
 
@@ -25,12 +27,14 @@ const PROMPT = `Today is ${today}. You pick "trending today" capsules for Curios
 
 Use web search to find what is genuinely trending on TikTok in the United States in the last 48 hours: viral trends, sounds, challenges, memes, hashtags, creators' formats. Good sources are TikTok's own public trend pages (for example TikTok Creative Center trending hashtags) and recent news or culture coverage of TikTok trends. Check that each pick is actually recent.
 
+For each pick, also search for the most-viewed TikTok videos of it (for example search "site:tiktok.com <trend>") and collect up to 3 links to specific videos, in the form https://www.tiktok.com/@username/video/1234567890123456789. Only use links you actually saw in search results. Never make up or guess a link; leave the list empty if you found none.
+
 Pick the 5 best, covering different kinds of things (not 5 dances). A good pick is fun or interesting to explore by searching it on TikTok, and makes sense to someone who has never seen it.
 Skip: tragedies, violence, crime, disasters, anything sexual, drugs, dangerous challenges, elections and partisan politics, and trends centered on a private (non-public) person.
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","source":"URL that shows it is trending"}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
 \`\`\``;
 
 async function callClaude() {
@@ -45,8 +49,8 @@ async function callClaude() {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 4000,
-        tools: [{ type: SEARCH_TOOL, name: 'web_search', max_uses: 8 }],
+        max_tokens: 6000,
+        tools: [{ type: SEARCH_TOOL, name: 'web_search', max_uses: 15 }],
         messages,
       }),
     });
@@ -70,7 +74,9 @@ export function parseTopics(text) {
     .filter((t) => t && CATS.includes(t.cat) &&
       FIELDS.every((f) => typeof t[f] === 'string' && t[f].trim() && t[f].length < 200))
     .slice(0, 5)
-    .map((t) => ({ cat: t.cat, ...Object.fromEntries(FIELDS.map((f) => [f, t[f].trim()])), source: String(t.source || '') }));
+    .map((t) => ({ cat: t.cat, ...Object.fromEntries(FIELDS.map((f) => [f, t[f].trim()])), source: String(t.source || ''),
+      videos: (Array.isArray(t.videos) ? t.videos : []).map(cleanVideo).filter((v) => VIDEO.test(v)).slice(0, 3),
+    }));
 }
 
 async function main() {

@@ -5,6 +5,8 @@ import { TRENDS_URL } from './config';
 export const GOLD = '#f5b301';
 const CACHE = 'capsule-trends-v1';
 const FIELDS = ['en', 'zh', 'kwEn', 'kwZh', 'hookEn', 'hookZh'];
+// Only real TikTok video links, e.g. https://www.tiktok.com/@someone/video/7451234567890123456
+const VIDEO = /^https:\/\/www\.tiktok\.com\/@[A-Za-z0-9._]{1,40}\/video\/\d{8,25}$/;
 
 // Accept only well-formed topics, so a bad file can never break the app.
 function clean(data, today) {
@@ -14,7 +16,11 @@ function clean(data, today) {
   return data.topics
     .filter((t) => t && CATS[t.cat] && FIELDS.every((f) => typeof t[f] === 'string' && t[f].length > 0 && t[f].length < 200))
     .slice(0, 5)
-    .map((t) => ({ ...Object.fromEntries(['cat', ...FIELDS].map((k) => [k, t[k]])), hot: true }));
+    .map((t) => ({
+      ...Object.fromEntries(['cat', ...FIELDS].map((k) => [k, t[k]])),
+      videos: Array.isArray(t.videos) ? t.videos.filter((v) => typeof v === 'string' && VIDEO.test(v)).slice(0, 3) : [],
+      hot: true,
+    }));
 }
 
 export async function loadTrends(today) {
