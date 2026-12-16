@@ -10,7 +10,10 @@ on:
   # Republish automatically whenever the app's own code changes.
   push:
     branches: [main]
-    paths: ['App.js', 'Machine.js', 'topics.js', 'trends.js', 'config.js', 'app.json', 'package.json']
+    paths: ['App.js', 'Machine.js', 'topics.js', 'trends.js', 'config.js', 'app.json', 'package.json', '.github/workflows/phone-preview.yml']
+
+permissions:
+  contents: write
 
 jobs:
   preview:
@@ -43,3 +46,22 @@ jobs:
             require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,
               '## Open on your phone\n\n1. Install **Expo Go** from the App Store.\n2. Scan this QR code with the iPhone camera:\n\n![QR](' + qr + ')\n\nUpdate group: ' + g + '\n\nAlso listed on expo.dev under this project > Updates > Preview.\n');
           "
+      - name: Save the newest phone link
+        run: |
+          node -e "
+            const u = require('./update.json');
+            const pid = require('./app.json').expo.extra.eas.projectId;
+            const g = u[0].group;
+            require('fs').writeFileSync('docs/preview.json', JSON.stringify({
+              updated: new Date().toISOString(), commit: process.env.GITHUB_SHA.slice(0, 7),
+              open: 'exp://u.expo.dev/' + pid + '/group/' + g,
+              qr: 'https://qr.expo.dev/eas-update?slug=exp&projectId=' + pid + '&groupId=' + g,
+            }, null, 2) + '\\n');
+          "
+          git config user.name "preview-bot"
+          git config user.email "preview-bot@users.noreply.github.com"
+          git add docs/preview.json
+          git commit -m "Phone preview link" || true
+          git stash -u || true
+          git pull --rebase
+          git push
