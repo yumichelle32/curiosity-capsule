@@ -1,69 +1,128 @@
 {
   "date": "2026-12-15",
-  "generatedAt": "2026-12-16T03:07:11.282Z",
+  "generatedAt": "2026-12-16T03:51:19.073Z",
   "topics": [
     {
       "cat": "Art",
-      "en": "Avril 'I'm With You' slow-mo",
-      "zh": "艾薇儿慢动作模仿",
-      "kwEn": "I'm With You trend Avril Lavigne",
-      "kwZh": "艾薇儿 I'm With You 慢动作",
-      "hookEn": "People recreate the moody 2002 music video in slow motion, and the trend is up about 93% on last week.",
-      "hookZh": "大家用慢动作重现艾薇儿2002年的MV，热度比上周涨了约93%。",
-      "source": "https://virlo.ai/trends",
+      "en": "Panem Forever lip-sync",
+      "zh": "帕尼姆万岁对口型",
+      "kwEn": "Panem today Panem tomorrow Panem forever",
+      "kwZh": "饥饿游戏 Panem 对口型",
+      "hookEn": "A slow Hunger Games-style chant that people lip-sync over situations where they have to keep smiling.",
+      "hookZh": "用《饥饿游戏》式口号对口型,配上“必须强颜欢笑”的场景。",
+      "source": "https://meme.com/memes/panem-today-panem-tomorrow-panem-forever",
       "videos": [
-        "https://www.tiktok.com/@captaintoddb/video/7710334198871117064",
-        "https://www.tiktok.com/@captaintoddb/video/7715528905448361223"
+        "https://www.tiktok.com/@davidguison/video/7614775817482030357",
+        "https://www.tiktok.com/@hannah_bittick/video/7372651726093978922",
+        "https://www.tiktok.com/@panempropaganda/video/7286931744878578975"
       ]
     },
     {
-      "cat": "Crafts",
-      "en": "Elf on the Shelf setups",
-      "zh": "圣诞小精灵创意摆拍",
-      "kwEn": "elf on the shelf ideas",
-      "kwZh": "圣诞小精灵 创意",
-      "hookEn": "Parents stage tiny daily holiday scenes, and the top videos have around 20M views.",
-      "hookZh": "家长每天给小精灵布置迷你节日场景，热门视频播放量约2000万。",
-      "source": "https://virlo.ai/trends",
+      "cat": "Gaming",
+      "en": "Evil Gotham Chess",
+      "zh": "邪恶版 Gotham Chess",
+      "kwEn": "evil Gotham Chess",
+      "kwZh": "邪恶 Gotham 国际象棋",
+      "hookEn": "Chess streamer Levy Rozman has an \"evil\" bot version, and the memes about it now have their own rivalry plot.",
+      "hookZh": "国际象棋博主 Levy 的“邪恶机器人”版本成了梗,还衍生出和猫咪 Mittens 的宿敌剧情。",
+      "source": "https://knowyourmeme.com/memes/evil-gotham-chess",
       "videos": [
-        "https://www.tiktok.com/@lindsarnold/video/7714488269538331918",
-        "https://www.tiktok.com/@lindsarnold/video/7714885588129746190"
+        "https://www.tiktok.com/@probablytgsyt/video/7717564227250113812",
+        "https://www.tiktok.com/@levyrozman/video/7718883611503496462",
+        "https://www.tiktok.com/@levyrozman/video/7717464061037808910"
       ]
     },
     {
       "cat": "Sports",
-      "en": "Kung Fu bottle stack",
-      "zh": "功夫叠水瓶挑战",
-      "kwEn": "Kung Fu Fighting bottle challenge",
-      "kwZh": "功夫水瓶挑战",
-      "hookEn": "Friends take turns adding a bottle to a wobbly tower and striking a kung fu pose to the classic song.",
-      "hookZh": "朋友轮流往摇晃的水瓶塔上加瓶子，并配合经典歌曲摆功夫造型。",
-      "source": "https://newengen.com/tiktok-trends/",
+      "en": "Copy the Monkey challenge",
+      "zh": "模仿小猴挑战",
+      "kwEn": "copy the monkey challenge",
+      "kwZh": "模仿小猴挑战",
+      "hookEn": "Friends toss a plush monkey or Elf on the Shelf, then freeze in the exact pose it lands in, to \"Mambo No. 5\".",
+      "hookZh": "大家抛出毛绒猴子或小精灵玩偶,然后模仿它落地的姿势,配乐是《Mambo No. 5》。",
+      "source": "https://newengen.com/insights/tiktok-trends/",
+      "videos": []
+    },
+    {
+      "cat": "Sports",
+      "en": "Kung Fu Fighting bottle stack",
+      "zh": "功夫踢瓶子叠高挑战",
+      "kwEn": "Kung Fu Fighting bottle kick",
+      "kwZh": "功夫踢瓶子挑战",
+      "hookEn": "People try high kicks over stacked bottles to the song \"Kung Fu Fighting\".",
+      "hookZh": "随着《Kung Fu Fighting》的音乐,挑战高踢越过叠起来的瓶子。",
+      "source": "https://newengen.com/insights/tiktok-trends/",
       "videos": [
         "https://www.tiktok.com/@sheerluxe/video/7714028739394309398"
       ]
     },
     {
-      "cat": "World",
-      "en": "Panem Today, Panem Forever",
-      "zh": "帕纳姆万岁口型梗",
-      "kwEn": "Panem today Panem tomorrow Panem forever",
-      "kwZh": "饥饿游戏 Panem 梗",
-      "hookEn": "Fans deadpan-lip-sync the Hunger Games slogan to joke about being watched at work or school; it's the fastest-growing trend this week.",
-      "hookZh": "网友一本正经地对口型念《饥饿游戏》口号，调侃上班或上学时被盯着；这是本周增长最快的梗。",
-      "source": "https://virlo.ai/trends",
+      "cat": "Nature",
+      "en": "Darrell the Doodle won't get up",
+      "zh": "不肯起床的狗狗 Darrell",
+      "kwEn": "why won't Darrell get up",
+      "kwZh": "Darrell 金毛贵宾狗",
+      "hookEn": "A goldendoodle who flatly refuses to get up has become an internet running joke, and his clips are still gaining views.",
+      "hookZh": "一只死活不肯起身的贵宾金毛串串成了网络梗,视频播放量仍在上涨。",
+      "source": "https://www.revid.ai/tiktok-viral-trends-today",
       "videos": [
-        "https://www.tiktok.com/@davidguison/video/7614775817482030357"
+        "https://www.tiktok.com/@jessicaozzie0/video/7653911774072261902",
+        "https://www.tiktok.com/@jessicaozzie0/video/7651258815127538958",
+        "https://www.tiktok.com/@jessicaozzie0/video/7646153325913672974"
       ]
     },
     {
+      "cat": "Food",
+      "en": "Diet Coke advent countdown",
+      "zh": "健怡可乐倒数日历",
+      "kwEn": "Diet Coke advent calendar",
+      "kwZh": "健怡可乐 降临节日历",
+      "hookEn": "Creators open a new Diet Coke surprise each day of December, and day 2 of one series reached 1.3M views.",
+      "hookZh": "博主在十二月每天拆开一份健怡可乐惊喜,其中一个系列第2天就达到130万播放。",
+      "source": "https://virlo.ai/trends",
+      "videos": []
+    },
+    {
+      "cat": "Crafts",
+      "en": "Brr basket gifting",
+      "zh": "“Brr”冬日礼物篮",
+      "kwEn": "Brr basket",
+      "kwZh": "冬日礼物篮 Brr basket",
+      "hookEn": "Cozy winter gift baskets packed with warm-weather essentials, put together on camera.",
+      "hookZh": "把保暖和冬日小物装进一个篮子里的送礼视频,全程拍下搭配过程。",
+      "source": "https://www.socialpilot.co/blog/tiktok-trends",
+      "videos": []
+    },
+    {
+      "cat": "World",
+      "en": "Jingle Bell Rock Brazil dance",
+      "zh": "巴西版《铃儿响叮当》舞",
+      "kwEn": "Jingle Bell Rock Brazil DJ Paul Bigata",
+      "kwZh": "Jingle Bell Rock Brazil 团体舞",
+      "hookEn": "A Brazilian funk remix of a Christmas classic. It was the most-used sound in one tracker's sample on Dec 13.",
+      "hookZh": "圣诞经典被改成巴西放克混音,12月13日是某统计中使用人数最多的音频。",
+      "source": "https://www.revid.ai/tiktok-viral-trends-today",
+      "videos": []
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "\"But I'm also...\" job trend",
+      "zh": "“但我同时也是……”职业梗",
+      "kwEn": "but I'm also trend",
+      "kwZh": "“But I'm also” 职业趋势",
+      "hookEn": "People name their day job, then flash a long list of other skills and roles they quietly hold.",
+      "hookZh": "先说出自己的本职工作,再闪现一长串隐藏的身份和技能。",
+      "source": "https://www.epidemicsound.com/blog/latest-tiktok-trends/",
+      "videos": []
+    },
+    {
       "cat": "Gaming",
-      "en": "'In this town…' Roblox stories",
-      "zh": "Roblox「在这个小镇」梗",
-      "kwEn": "in this town everyone gets a sweater",
-      "kwZh": "Roblox in this town 梗",
-      "hookEn": "Roblox-style animated stories start with 'In this town…' and end in absurd twists, and people copy the format.",
-      "hookZh": "Roblox风格动画以「In this town…」开头、结局荒诞，大家都在模仿这种格式。",
+      "en": "Roblox \"In this town...\" stories",
+      "zh": "Roblox“这个小镇上……”故事",
+      "kwEn": "In this town everyone gets a sweater on December 3rd",
+      "kwZh": "Roblox 这个小镇 故事",
+      "hookEn": "Deadpan Roblox storytellers start with \"In this town...\" and invent a strange local tradition. One example has 4.9M views.",
+      "hookZh": "Roblox 讲述者用“在这个小镇上……”开头,编出奇怪的本地习俗,其中一条有490万播放。",
       "source": "https://virlo.ai/trending/memes",
       "videos": []
     }
