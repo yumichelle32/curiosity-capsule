@@ -1,6 +1,986 @@
 {
-  "updated": "2026-12-16T21:33:18.813Z",
+  "updated": "2026-12-16T21:39:50.027Z",
   "topics": [
+    {
+      "cat": "Nature",
+      "en": "Seashells",
+      "zh": "贝壳",
+      "hookEn": "Tiny spiral homes in endless shapes and colors.",
+      "hookZh": "形状颜色各异的小小螺旋之家。",
+      "kwEn": "seashells",
+      "kwZh": "贝壳",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Nature",
+      "en": "Moss",
+      "zh": "苔藓",
+      "hookEn": "A soft green micro-world hiding on rocks and logs.",
+      "hookZh": "藏在石头和树干上的柔软绿色微观世界。",
+      "kwEn": "moss",
+      "kwZh": "苔藓",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Nature",
+      "en": "Geysers",
+      "zh": "间歇泉",
+      "hookEn": "Watch the ground shoot steam and water into the sky.",
+      "hookZh": "看大地把蒸汽和水柱喷向天空。",
+      "kwEn": "geysers",
+      "kwZh": "间歇泉",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Crafts",
+      "en": "Felting",
+      "zh": "羊毛毡",
+      "hookEn": "Wool turns into cute creatures with just a needle.",
+      "hookZh": "一根针就能把羊毛变成可爱的小动物。",
+      "kwEn": "felting",
+      "kwZh": "羊毛毡",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Crafts",
+      "en": "Paper Crafts",
+      "zh": "纸艺",
+      "hookEn": "Ordinary paper folded and cut into surprising things.",
+      "hookZh": "普通纸张经过剪折变成惊喜作品。",
+      "kwEn": "paper crafts",
+      "kwZh": "纸艺",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Crafts",
+      "en": "Resin Art",
+      "zh": "树脂艺术",
+      "hookEn": "Glossy, glowing pieces poured into molds.",
+      "hookZh": "倒入模具的闪亮透明小物件。",
+      "kwEn": "resin art",
+      "kwZh": "树脂手工",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Science",
+      "en": "Lasers",
+      "zh": "激光",
+      "hookEn": "Focused light beams that do surprisingly cool things.",
+      "hookZh": "聚焦的光束能做出令人惊叹的事。",
+      "kwEn": "lasers",
+      "kwZh": "激光",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Science",
+      "en": "Bacteria",
+      "zh": "细菌",
+      "hookEn": "The invisible life that shapes almost everything.",
+      "hookZh": "影响一切的看不见的生命。",
+      "kwEn": "bacteria",
+      "kwZh": "细菌",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Science",
+      "en": "Gravity",
+      "zh": "重力",
+      "hookEn": "Simple experiments on the force that keeps us grounded.",
+      "hookZh": "用简单实验看懂把我们留在地面的力。",
+      "kwEn": "gravity experiments",
+      "kwZh": "重力实验",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "World",
+      "en": "Time Zones",
+      "zh": "时区",
+      "hookEn": "Why it's already tomorrow somewhere else.",
+      "hookZh": "为什么世界另一头已经是明天。",
+      "kwEn": "time zones",
+      "kwZh": "时区",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "World",
+      "en": "Capital Cities",
+      "zh": "首都",
+      "hookEn": "Quick tours of the cities that run countries.",
+      "hookZh": "快速逛逛各国的首都城市。",
+      "kwEn": "capital cities",
+      "kwZh": "首都城市",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "World",
+      "en": "Landmarks",
+      "zh": "地标",
+      "hookEn": "Famous sights from around the globe.",
+      "hookZh": "世界各地的著名景观。",
+      "kwEn": "landmarks",
+      "kwZh": "地标",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "History",
+      "en": "Stone Age",
+      "zh": "石器时代",
+      "hookEn": "How early humans made tools and fire.",
+      "hookZh": "早期人类如何制造工具和取火。",
+      "kwEn": "stone age",
+      "kwZh": "石器时代",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "History",
+      "en": "Aztecs",
+      "zh": "阿兹特克",
+      "hookEn": "A lost empire of temples, markets and calendars.",
+      "hookZh": "拥有神庙、集市和历法的古老帝国。",
+      "kwEn": "aztecs",
+      "kwZh": "阿兹特克",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "History",
+      "en": "Samurai",
+      "zh": "武士",
+      "hookEn": "The culture and craft behind Japan's famed warriors.",
+      "hookZh": "日本著名武士背后的文化与工艺。",
+      "kwEn": "samurai",
+      "kwZh": "武士",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Sports",
+      "en": "Bowling",
+      "zh": "保龄球",
+      "hookEn": "Satisfying strikes and curving trick shots.",
+      "hookZh": "爽快的全中和神奇的弧线球。",
+      "kwEn": "bowling",
+      "kwZh": "保龄球",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Sports",
+      "en": "Cricket",
+      "zh": "板球",
+      "hookEn": "A bat-and-ball game loved by billions.",
+      "hookZh": "全球数十亿人喜爱的球类运动。",
+      "kwEn": "cricket",
+      "kwZh": "板球",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Sports",
+      "en": "Curling",
+      "zh": "冰壶",
+      "hookEn": "Sliding stones and frantic sweeping on ice.",
+      "hookZh": "冰面上滑行的石壶和奋力擦冰。",
+      "kwEn": "curling",
+      "kwZh": "冰壶",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Art",
+      "en": "Mosaics",
+      "zh": "马赛克艺术",
+      "hookEn": "Thousands of tiny pieces forming one big picture.",
+      "hookZh": "成千上万的小碎片拼出一幅大画。",
+      "kwEn": "mosaic art",
+      "kwZh": "马赛克艺术",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Art",
+      "en": "Pop Art",
+      "zh": "波普艺术",
+      "hookEn": "Bold colors and everyday things turned into art.",
+      "hookZh": "大胆色彩把日常事物变成艺术。",
+      "kwEn": "pop art",
+      "kwZh": "波普艺术",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Art",
+      "en": "Doodling",
+      "zh": "涂鸦",
+      "hookEn": "Relaxed pen-on-paper drawings with no rules.",
+      "hookZh": "没有规则、轻松随性的笔下小画。",
+      "kwEn": "doodling",
+      "kwZh": "涂鸦",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "Glassblowing",
+      "zh": "吹玻璃",
+      "hookEn": "Molten glass shaped by breath and fire.",
+      "hookZh": "用气息和火焰塑形的熔融玻璃。",
+      "kwEn": "glassblowing",
+      "kwZh": "吹制玻璃",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "Puppeteer",
+      "zh": "木偶师",
+      "hookEn": "Bringing wood and cloth to life.",
+      "hookZh": "让木头和布料活起来。",
+      "kwEn": "puppeteer",
+      "kwZh": "木偶师",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "Pressure Washing",
+      "zh": "高压清洗",
+      "hookEn": "Grime vanishes in oddly satisfying stripes.",
+      "hookZh": "污垢一条条消失,看着特别解压。",
+      "kwEn": "pressure washing",
+      "kwZh": "高压清洗",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Food",
+      "en": "Pizza",
+      "zh": "披萨",
+      "hookEn": "Dough tossing, stretchy cheese and endless toppings.",
+      "hookZh": "甩面团、拉丝芝士和无穷配料。",
+      "kwEn": "pizza",
+      "kwZh": "披萨",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Food",
+      "en": "Bread",
+      "zh": "面包",
+      "hookEn": "From sticky dough to golden crusty loaves.",
+      "hookZh": "从黏黏的面团到金黄酥脆的面包。",
+      "kwEn": "bread",
+      "kwZh": "面包",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Food",
+      "en": "Cupcakes",
+      "zh": "纸杯蛋糕",
+      "hookEn": "Tiny cakes with swirly frosting and fun decorations.",
+      "hookZh": "带着漩涡糖霜和花样装饰的迷你蛋糕。",
+      "kwEn": "cupcakes",
+      "kwZh": "纸杯蛋糕",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Gaming",
+      "en": "Sandbox Games",
+      "zh": "沙盒游戏",
+      "hookEn": "Build whatever you imagine in open worlds.",
+      "hookZh": "在开放世界里建造你想象的一切。",
+      "kwEn": "sandbox games",
+      "kwZh": "沙盒游戏",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Gaming",
+      "en": "Racing Games",
+      "zh": "赛车游戏",
+      "hookEn": "Speedy laps, drifts and photo finishes.",
+      "hookZh": "飞快的圈速、漂移和惊险冲线。",
+      "kwEn": "racing games",
+      "kwZh": "赛车游戏",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Gaming",
+      "en": "Game Streaming",
+      "zh": "游戏直播",
+      "hookEn": "Watch people play, chat and react live.",
+      "hookZh": "看人们边玩边聊、实时反应。",
+      "kwEn": "game streaming",
+      "kwZh": "游戏直播",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Beauty",
+      "en": "Eyelashes",
+      "zh": "睫毛",
+      "hookEn": "Curling, lifting and styling the finishing touch.",
+      "hookZh": "卷翘、拉长,打造点睛之笔。",
+      "kwEn": "eyelashes",
+      "kwZh": "睫毛",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Beauty",
+      "en": "Hair Care",
+      "zh": "护发",
+      "hookEn": "Routines for shiny, healthy hair.",
+      "hookZh": "让头发闪亮健康的护理流程。",
+      "kwEn": "hair care",
+      "kwZh": "护发",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Beauty",
+      "en": "Face Masks",
+      "zh": "面膜",
+      "hookEn": "Self-care moments in a sheet or a scoop.",
+      "hookZh": "一片或一抹间的自我护理时刻。",
+      "kwEn": "face masks",
+      "kwZh": "面膜",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Animals",
+      "en": "Otters",
+      "zh": "水獭",
+      "hookEn": "Playful swimmers who hold hands while they sleep.",
+      "hookZh": "爱玩耍、睡觉时手牵手的游泳高手。",
+      "kwEn": "otters",
+      "kwZh": "水獭",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Animals",
+      "en": "Owls",
+      "zh": "猫头鹰",
+      "hookEn": "Silent night hunters with head-swiveling charm.",
+      "hookZh": "无声的夜行者,转头的样子很迷人。",
+      "kwEn": "owls",
+      "kwZh": "猫头鹰",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Animals",
+      "en": "Hedgehogs",
+      "zh": "刺猬",
+      "hookEn": "Spiky little snufflers that curl into balls.",
+      "hookZh": "会蜷成一团的带刺小可爱。",
+      "kwEn": "hedgehogs",
+      "kwZh": "刺猬",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Animals",
+      "en": "Axolotls",
+      "zh": "六角恐龙",
+      "hookEn": "Smiling water creatures that regrow body parts.",
+      "hookZh": "总像在微笑、还能再生肢体的水生小家伙。",
+      "kwEn": "axolotls",
+      "kwZh": "六角恐龙",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Music",
+      "en": "Violin",
+      "zh": "小提琴",
+      "hookEn": "From soaring melodies to fast fiddle tunes.",
+      "hookZh": "从悠扬旋律到欢快的提琴曲。",
+      "kwEn": "violin",
+      "kwZh": "小提琴",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Music",
+      "en": "Ukulele",
+      "zh": "尤克里里",
+      "hookEn": "A small, sunny instrument anyone can start on.",
+      "hookZh": "小巧明亮、人人都能上手的乐器。",
+      "kwEn": "ukulele",
+      "kwZh": "尤克里里",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Music",
+      "en": "Beatboxing",
+      "zh": "人声节奏",
+      "hookEn": "Full drum beats made with only a mouth.",
+      "hookZh": "只用嘴巴就能打出完整鼓点。",
+      "kwEn": "beatboxing",
+      "kwZh": "人声节奏",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Dance",
+      "en": "Salsa",
+      "zh": "萨尔萨舞",
+      "hookEn": "Quick footwork and spins full of rhythm.",
+      "hookZh": "节奏感十足的快步与旋转。",
+      "kwEn": "salsa dance",
+      "kwZh": "萨尔萨舞",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Dance",
+      "en": "Hip Hop Dance",
+      "zh": "街舞",
+      "hookEn": "Groove, freestyle and crew choreography.",
+      "hookZh": "律动、即兴与团体编舞。",
+      "kwEn": "hip hop dance",
+      "kwZh": "街舞",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Dance",
+      "en": "Swing Dance",
+      "zh": "摇摆舞",
+      "hookEn": "Bouncy, joyful partner dancing from the jazz age.",
+      "hookZh": "来自爵士年代的欢快双人舞。",
+      "kwEn": "swing dance",
+      "kwZh": "摇摆舞",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Space",
+      "en": "Comets",
+      "zh": "彗星",
+      "hookEn": "Icy wanderers with glowing tails.",
+      "hookZh": "拖着发光长尾的冰冷漫游者。",
+      "kwEn": "comets",
+      "kwZh": "彗星",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Space",
+      "en": "Moon Phases",
+      "zh": "月相",
+      "hookEn": "Why the Moon changes shape every night.",
+      "hookZh": "为什么月亮每晚形状都不同。",
+      "kwEn": "moon phases",
+      "kwZh": "月相",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Space",
+      "en": "Satellites",
+      "zh": "人造卫星",
+      "hookEn": "The machines orbiting above us every day.",
+      "hookZh": "每天在我们头顶运行的机器。",
+      "kwEn": "satellites",
+      "kwZh": "人造卫星",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Tech",
+      "en": "Virtual Reality",
+      "zh": "虚拟现实",
+      "hookEn": "Step inside digital worlds with a headset.",
+      "hookZh": "戴上头显走进数字世界。",
+      "kwEn": "virtual reality",
+      "kwZh": "虚拟现实",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Tech",
+      "en": "Mechanical Keyboards",
+      "zh": "机械键盘",
+      "hookEn": "Clacky switches and custom builds.",
+      "hookZh": "清脆的轴体声与定制键盘。",
+      "kwEn": "mechanical keyboards",
+      "kwZh": "机械键盘",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Tech",
+      "en": "Smart Home",
+      "zh": "智能家居",
+      "hookEn": "Lights and gadgets that obey your voice.",
+      "hookZh": "听你声音指挥的灯和小设备。",
+      "kwEn": "smart home",
+      "kwZh": "智能家居",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Vehicles",
+      "en": "Tractors",
+      "zh": "拖拉机",
+      "hookEn": "Big farm machines doing serious work.",
+      "hookZh": "在农田里干重活的大机器。",
+      "kwEn": "tractors",
+      "kwZh": "拖拉机",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Vehicles",
+      "en": "Hot Air Balloons",
+      "zh": "热气球",
+      "hookEn": "Colorful giants drifting across the morning sky.",
+      "hookZh": "飘在清晨天空的缤纷巨球。",
+      "kwEn": "hot air balloons",
+      "kwZh": "热气球",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Vehicles",
+      "en": "Bicycles",
+      "zh": "自行车",
+      "hookEn": "Two wheels, from city commutes to clever builds.",
+      "hookZh": "从城市通勤到巧妙改装的两轮世界。",
+      "kwEn": "bicycles",
+      "kwZh": "自行车",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Gardening",
+      "en": "Herb Gardens",
+      "zh": "香草花园",
+      "hookEn": "Fresh basil and mint grown within reach.",
+      "hookZh": "触手可及的新鲜罗勒和薄荷。",
+      "kwEn": "herb garden",
+      "kwZh": "香草花园",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Gardening",
+      "en": "Hydroponics",
+      "zh": "水培",
+      "hookEn": "Plants growing in water instead of soil.",
+      "hookZh": "不用土壤、在水中生长的植物。",
+      "kwEn": "hydroponics",
+      "kwZh": "水培",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Gardening",
+      "en": "Greenhouses",
+      "zh": "温室",
+      "hookEn": "Cozy glass spaces where plants thrive year-round.",
+      "hookZh": "让植物四季茁壮的温暖玻璃空间。",
+      "kwEn": "greenhouses",
+      "kwZh": "温室",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Home & DIY",
+      "en": "Upcycling",
+      "zh": "旧物改造",
+      "hookEn": "Turn old stuff into something fresh.",
+      "hookZh": "让旧物焕然一新。",
+      "kwEn": "upcycling",
+      "kwZh": "旧物改造",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Home & DIY",
+      "en": "Wallpaper",
+      "zh": "壁纸",
+      "hookEn": "Transform a room with patterns and paste.",
+      "hookZh": "用图案和胶水改变一间屋子。",
+      "kwEn": "wallpaper",
+      "kwZh": "壁纸",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Home & DIY",
+      "en": "Home Renovation",
+      "zh": "房屋翻新",
+      "hookEn": "Dramatic before-and-after room makeovers.",
+      "hookZh": "前后对比惊人的房间改造。",
+      "kwEn": "home renovation",
+      "kwZh": "房屋翻新",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Fashion",
+      "en": "Hats",
+      "zh": "帽子",
+      "hookEn": "Styles that finish any outfit.",
+      "hookZh": "为任何穿搭画龙点睛的款式。",
+      "kwEn": "hats",
+      "kwZh": "帽子",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Fashion",
+      "en": "Jewelry",
+      "zh": "首饰",
+      "hookEn": "Rings, beads and handmade sparkle.",
+      "hookZh": "戒指、串珠和手作的闪耀。",
+      "kwEn": "jewelry",
+      "kwZh": "首饰",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Fashion",
+      "en": "Denim",
+      "zh": "牛仔布",
+      "hookEn": "Jeans styled, mended and reinvented.",
+      "hookZh": "被搭配、修补、重塑的牛仔裤。",
+      "kwEn": "denim",
+      "kwZh": "牛仔",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Words",
+      "en": "Puns",
+      "zh": "双关语",
+      "hookEn": "Wordplay that makes you groan and grin.",
+      "hookZh": "让人又好气又好笑的文字游戏。",
+      "kwEn": "puns",
+      "kwZh": "双关语",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Words",
+      "en": "Tongue Twisters",
+      "zh": "绕口令",
+      "hookEn": "Try saying them fast without tripping.",
+      "hookZh": "试试快速念完还不打结。",
+      "kwEn": "tongue twisters",
+      "kwZh": "绕口令",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Words",
+      "en": "Proverbs",
+      "zh": "谚语",
+      "hookEn": "Short old sayings packed with wisdom.",
+      "hookZh": "短小精悍、饱含智慧的老话。",
+      "kwEn": "proverbs",
+      "kwZh": "谚语",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "News",
+      "en": "Local News",
+      "zh": "本地新闻",
+      "hookEn": "What's happening in neighborhoods and towns.",
+      "hookZh": "街坊小镇里正在发生的事。",
+      "kwEn": "local news",
+      "kwZh": "本地新闻",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "News",
+      "en": "Traffic Reports",
+      "zh": "路况播报",
+      "hookEn": "Live updates on roads, jams and detours.",
+      "hookZh": "道路、拥堵和绕行的实时消息。",
+      "kwEn": "traffic report",
+      "kwZh": "路况播报",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "News",
+      "en": "Good News",
+      "zh": "暖心新闻",
+      "hookEn": "Uplifting stories that brighten your day.",
+      "hookZh": "让你一整天心情变好的暖心故事。",
+      "kwEn": "good news",
+      "kwZh": "暖心新闻",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Money",
+      "en": "Investing",
+      "zh": "投资",
+      "hookEn": "Basic ideas on making money grow over time.",
+      "hookZh": "让钱随时间增长的基本思路。",
+      "kwEn": "investing basics",
+      "kwZh": "投资入门",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Money",
+      "en": "Banknotes",
+      "zh": "纸币",
+      "hookEn": "The art and security tricks inside paper money.",
+      "hookZh": "纸币里的艺术与防伪小秘密。",
+      "kwEn": "banknotes",
+      "kwZh": "纸币",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Money",
+      "en": "Side Hustles",
+      "zh": "副业",
+      "hookEn": "Creative ways people earn extra income.",
+      "hookZh": "人们赚外快的创意方式。",
+      "kwEn": "side hustles",
+      "kwZh": "副业",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Health",
+      "en": "Stretching",
+      "zh": "拉伸",
+      "hookEn": "Easy moves to loosen up stiff muscles.",
+      "hookZh": "放松僵硬肌肉的简单动作。",
+      "kwEn": "stretching",
+      "kwZh": "拉伸",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Health",
+      "en": "First Aid",
+      "zh": "急救常识",
+      "hookEn": "Basic skills everyone should know.",
+      "hookZh": "人人都该掌握的基本技能。",
+      "kwEn": "first aid",
+      "kwZh": "急救常识",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Health",
+      "en": "Meditation",
+      "zh": "冥想",
+      "hookEn": "Quiet minutes to calm a busy mind.",
+      "hookZh": "用安静几分钟让忙碌的心平静下来。",
+      "kwEn": "meditation",
+      "kwZh": "冥想",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Psychology",
+      "en": "Personality Types",
+      "zh": "人格类型",
+      "hookEn": "Explore why people think and act differently.",
+      "hookZh": "探索人们为何想法和行为各异。",
+      "kwEn": "personality types",
+      "kwZh": "人格类型",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Psychology",
+      "en": "Motivation",
+      "zh": "动力",
+      "hookEn": "What gets us moving, and keeps us going.",
+      "hookZh": "是什么让我们行动并坚持下去。",
+      "kwEn": "motivation",
+      "kwZh": "动力",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Environment",
+      "en": "Wind Power",
+      "zh": "风能",
+      "hookEn": "Giant turbines turning breeze into electricity.",
+      "hookZh": "巨大风机把微风变成电力。",
+      "kwEn": "wind power",
+      "kwZh": "风力发电",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Environment",
+      "en": "Zero Waste",
+      "zh": "零废弃",
+      "hookEn": "Living with almost nothing in the trash.",
+      "hookZh": "几乎不产生垃圾的生活方式。",
+      "kwEn": "zero waste",
+      "kwZh": "零废弃生活",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Environment",
+      "en": "Tree Planting",
+      "zh": "植树",
+      "hookEn": "Seedlings that become tomorrow's forests.",
+      "hookZh": "今天的树苗,明天的森林。",
+      "kwEn": "tree planting",
+      "kwZh": "植树",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Architecture",
+      "en": "Cathedrals",
+      "zh": "大教堂",
+      "hookEn": "Soaring arches and glowing windows.",
+      "hookZh": "高耸拱门和绚丽彩窗。",
+      "kwEn": "cathedrals",
+      "kwZh": "大教堂",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Architecture",
+      "en": "Treehouses",
+      "zh": "树屋",
+      "hookEn": "Dream homes built among the branches.",
+      "hookZh": "建在枝丫间的梦想小屋。",
+      "kwEn": "treehouses",
+      "kwZh": "树屋",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Architecture",
+      "en": "Staircases",
+      "zh": "楼梯",
+      "hookEn": "Spiral, floating and wonderfully odd designs.",
+      "hookZh": "旋转、悬浮、奇妙的楼梯设计。",
+      "kwEn": "staircases",
+      "kwZh": "楼梯设计",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Film & TV",
+      "en": "Movie Trailers",
+      "zh": "电影预告片",
+      "hookEn": "Two minutes of hype for stories to come.",
+      "hookZh": "两分钟点燃对新故事的期待。",
+      "kwEn": "movie trailers",
+      "kwZh": "电影预告片",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Film & TV",
+      "en": "Game Shows",
+      "zh": "游戏节目",
+      "hookEn": "Quizzes, challenges and big prize moments.",
+      "hookZh": "问答、挑战和大奖时刻。",
+      "kwEn": "game shows",
+      "kwZh": "游戏节目",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Film & TV",
+      "en": "Costume Design",
+      "zh": "服装设计",
+      "hookEn": "How outfits help tell a story on screen.",
+      "hookZh": "服装如何帮助银幕讲故事。",
+      "kwEn": "costume design",
+      "kwZh": "影视服装设计",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Books",
+      "en": "Audiobooks",
+      "zh": "有声书",
+      "hookEn": "Stories told straight into your ears.",
+      "hookZh": "直接讲进你耳朵里的故事。",
+      "kwEn": "audiobooks",
+      "kwZh": "有声书",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Books",
+      "en": "Picture Books",
+      "zh": "绘本",
+      "hookEn": "Illustrated stories that charm all ages.",
+      "hookZh": "老少皆宜的图文故事。",
+      "kwEn": "picture books",
+      "kwZh": "绘本",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Books",
+      "en": "Bookstores",
+      "zh": "书店",
+      "hookEn": "Cozy shelves and hidden reading nooks.",
+      "hookZh": "温馨书架和隐秘阅读角落。",
+      "kwEn": "bookstores",
+      "kwZh": "书店",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Learning",
+      "en": "Note Taking",
+      "zh": "做笔记",
+      "hookEn": "Neat methods for capturing what you learn.",
+      "hookZh": "整齐记录所学内容的方法。",
+      "kwEn": "note taking",
+      "kwZh": "笔记方法",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Learning",
+      "en": "Mental Math",
+      "zh": "心算",
+      "hookEn": "Fast calculation tricks done in your head.",
+      "hookZh": "脑中飞速计算的小技巧。",
+      "kwEn": "mental math",
+      "kwZh": "心算",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Learning",
+      "en": "Flashcards",
+      "zh": "记忆卡片",
+      "hookEn": "Simple cards that make facts stick.",
+      "hookZh": "让知识点牢牢记住的小卡片。",
+      "kwEn": "flashcards",
+      "kwZh": "记忆卡片",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Business",
+      "en": "Packaging",
+      "zh": "包装设计",
+      "hookEn": "The clever design wrapped around products.",
+      "hookZh": "包裹在产品外的巧妙设计。",
+      "kwEn": "packaging design",
+      "kwZh": "包装设计",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Business",
+      "en": "Negotiation",
+      "zh": "谈判",
+      "hookEn": "The art of reaching a deal that works.",
+      "hookZh": "达成双赢协议的艺术。",
+      "kwEn": "negotiation",
+      "kwZh": "谈判技巧",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Travel",
+      "en": "Cruise Ships",
+      "zh": "邮轮",
+      "hookEn": "Floating resorts with a world of decks to explore.",
+      "hookZh": "漂浮的度假村,处处值得探索。",
+      "kwEn": "cruise ships",
+      "kwZh": "邮轮",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Travel",
+      "en": "Airports",
+      "zh": "机场",
+      "hookEn": "Behind the scenes of busy travel hubs.",
+      "hookZh": "繁忙交通枢纽的幕后。",
+      "kwEn": "airports",
+      "kwZh": "机场",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Travel",
+      "en": "Travel Hacks",
+      "zh": "旅行技巧",
+      "hookEn": "Smart tips for packing and getting around.",
+      "hookZh": "打包和出行的聪明小窍门。",
+      "kwEn": "travel hacks",
+      "kwZh": "旅行技巧",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Comedy",
+      "en": "Dad Jokes",
+      "zh": "冷笑话",
+      "hookEn": "Cheesy one-liners that are impossible not to groan at.",
+      "hookZh": "让人忍不住翻白眼的老套笑话。",
+      "kwEn": "dad jokes",
+      "kwZh": "冷笑话",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Comedy",
+      "en": "Parody",
+      "zh": "恶搞模仿",
+      "hookEn": "Playful spoofs of familiar things.",
+      "hookZh": "对熟悉事物的趣味模仿。",
+      "kwEn": "parody",
+      "kwZh": "恶搞模仿",
+      "added": "2026-12-16"
+    },
+    {
+      "cat": "Comedy",
+      "en": "Impressions",
+      "zh": "模仿秀",
+      "hookEn": "Voices and mannerisms copied just right.",
+      "hookZh": "声音和神态模仿得惟妙惟肖。",
+      "kwEn": "impressions comedy",
+      "kwZh": "模仿秀",
+      "added": "2026-12-16"
+    },
     {
       "cat": "Nature",
       "en": "Rainforests",
