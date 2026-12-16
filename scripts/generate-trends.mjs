@@ -21,13 +21,50 @@ const FIELDS = ['en', 'zh', 'kwEn', 'kwZh', 'hookEn', 'hookZh'];
 export const VIDEO = /^https:\/\/www\.tiktok\.com\/@[A-Za-z0-9._]{1,40}\/video\/\d{8,25}$/;
 export const cleanVideo = (v) => String(v || '').trim().split(/[?#]/)[0];
 
+// Opens the video's TikTok page and reads TikTok's own status for it.
+// true = the video is live and public, false = removed/private/missing, null = couldn't check.
+export async function checkVideo(url) {
+  try {
+    const res = await fetch(url, {
+      headers: {
+        'user-agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36',
+        'accept-language': 'en-US,en;q=0.9',
+      },
+    });
+    const html = await res.text();
+    const m = html.match(/<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>([\s\S]*?)<\/script>/);
+    if (!m) return null;
+    const d = JSON.parse(m[1]).__DEFAULT_SCOPE__?.['webapp.video-detail'];
+    if (!d) return null;
+    const item = d.itemInfo?.itemStruct;
+    if (d.statusCode !== 0 || !item) return false;
+    if (item.privateItem || item.secret || item.forFriend) return false;
+    return String(item.id) === (url.match(/\/video\/(\d+)/) || [])[1];
+  } catch (e) {
+    return null;
+  }
+}
+
+// Keeps only links that TikTok confirms are live. Links that couldn't be checked are dropped too,
+// so nothing unverified reaches the app.
+export async function keepLiveVideos(urls, stats) {
+  const out = [];
+  for (const u of urls) {
+    const ok = await checkVideo(u);
+    stats[ok === true ? 'live' : ok === false ? 'dead' : 'unchecked']++;
+    if (ok === true) out.push(u);
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  return out;
+}
+
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); // YYYY-MM-DD
 
 const PROMPT = `Today is ${today}. You pick "trending today" capsules for Curiosity Capsule, an app that shows people one topic a day from outside their usual TikTok feed.
 
 Use web search to find what is genuinely trending on TikTok in the United States in the last 48 hours: viral trends, sounds, challenges, memes, hashtags, creators' formats. Good sources are TikTok's own public trend pages (for example TikTok Creative Center trending hashtags) and recent news or culture coverage of TikTok trends. Check that each pick is actually recent.
 
-For each pick, also search for the most-viewed TikTok videos of it (for example search "site:tiktok.com <trend>") and collect up to 3 links to specific videos, in the form https://www.tiktok.com/@username/video/1234567890123456789. Only use links you actually saw in search results. Never make up or guess a link; leave the list empty if you found none.
+For each pick, also search for the most-viewed TikTok videos of it (for example search "site:tiktok.com <trend>") and collect up to 5 links to specific videos, in the form https://www.tiktok.com/@username/video/1234567890123456789. Only use links you actually saw in search results. Never make up or guess a link; leave the list empty if you found none.
 
 Pick the 10 best, covering different kinds of things (not 10 dances). A good pick is fun or interesting to explore by searching it on TikTok, and makes sense to someone who has never seen it.
 Skip: tragedies, violence, crime, disasters, anything sexual, drugs, dangerous challenges, elections and partisan politics, and trends centered on a private (non-public) person.
@@ -75,7 +112,7 @@ export function parseTopics(text) {
       FIELDS.every((f) => typeof t[f] === 'string' && t[f].trim() && t[f].length < 200))
     .slice(0, 10)
     .map((t) => ({ cat: t.cat, ...Object.fromEntries(FIELDS.map((f) => [f, t[f].trim()])), source: String(t.source || ''),
-      videos: (Array.isArray(t.videos) ? t.videos : []).map(cleanVideo).filter((v) => VIDEO.test(v)).slice(0, 3),
+      videos: (Array.isArray(t.videos) ? t.videos : []).map(cleanVideo).filter((v) => VIDEO.test(v)).slice(0, 5),
     }));
 }
 
@@ -83,6 +120,9 @@ async function main() {
   if (!API_KEY) throw new Error('Set ANTHROPIC_API_KEY, or FOUNDRY_API_KEY and FOUNDRY_RESOURCE');
   if (FOUNDRY && !process.env.FOUNDRY_RESOURCE) throw new Error('Set FOUNDRY_RESOURCE (your Azure resource name)');
   const topics = parseTopics(await callClaude());
+  const stats = { live: 0, dead: 0, unchecked: 0 };
+  for (const t of topics) t.videos = (await keepLiveVideos(t.videos, stats)).slice(0, 3);
+  console.log('Video links checked:', stats);
   if (!topics.length) {
     // Keep yesterday's file rather than publishing an empty one; the app ignores stale files anyway.
     console.log('No valid topics today; leaving trending.json unchanged.');
