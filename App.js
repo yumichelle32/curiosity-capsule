@@ -23,7 +23,7 @@ const STR = {
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
     search: '搜索词', hot: '今日热点',
-    ten: '开十个', tenSub: '5 个新东西 + 5 个今日热点', tenTitle: '今天的十连', tenUsed: '今天的十连已经开过了，明天再来。', go: '去看', fewHot: '今天的热点还没到齐，空位用新东西补上了。', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
+    ten: '开十个', tenSub: '5 个新东西 + 5 个今日热点', tenTitle: '今天的十连', tenUsed: '今天的十连已经开过了，明天再来。', go: '去看', fewHot: '今天的热点还没到齐，空位用新东西补上了。', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', copiedHint: '搜索词已复制，没跳到搜索页的话，在搜索框里粘贴就行。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
     title: 'Daily curiosity capsule', sub: 'One twist a day. One topic your feed would never show you.',
@@ -35,12 +35,13 @@ const STR = {
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
     search: 'Search', hot: 'Trending today',
-    ten: 'Open 10', tenSub: '5 new things + 5 trending today', tenTitle: "Today's 10-pack", tenUsed: 'You opened your 10-pack today. Come back tomorrow.', go: 'Watch', fewHot: "Not enough trends today, so new topics fill the gaps.", openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
+    ten: 'Open 10', tenSub: '5 new things + 5 trending today', tenTitle: "Today's 10-pack", tenUsed: 'You opened your 10-pack today. Come back tomorrow.', go: 'Watch', fewHot: "Not enough trends today, so new topics fill the gaps.", openFail: "Couldn't open it. The search term is copied, paste it in the app.", copiedHint: 'Search term copied. If the app opens on its home screen, paste it into search.', allOut: 'Nothing left to open. Turn a few categories back on.',
   },
 };
 
 const PLATFORMS = {
-  tiktok: { name: 'TikTok', urls: (t) => [`https://www.tiktok.com/search?q=${encodeURIComponent(t.kwEn)}`], kw: (t) => t.kwEn },
+  // The TikTok app's own link scheme opens the app directly; the web address is the fallback.
+  tiktok: { name: 'TikTok', urls: (t) => [`snssdk1233://search/result?keyword=${encodeURIComponent(t.kwEn)}`, `https://www.tiktok.com/search?q=${encodeURIComponent(t.kwEn)}`], kw: (t) => t.kwEn },
   douyin: { name: '抖音', urls: (t) => [`snssdk1128://search/result?keyword=${encodeURIComponent(t.kwZh)}`, `https://www.douyin.com/search/${encodeURIComponent(t.kwZh)}`], kw: (t) => t.kwZh },
   youtube: { name: 'YouTube', urls: (t) => [`https://www.youtube.com/results?search_query=${encodeURIComponent(t.kwEn + ' shorts')}`], kw: (t) => t.kwEn },
 };
@@ -181,12 +182,20 @@ function AppInner() {
 
   // Trending capsules can carry links to real top videos; those open straight in the TikTok app.
   const openVideo = async (x) => {
-    try { await Linking.openURL(x.videos[0]); } catch (e) { openIt(x); }
+    const id = (x.videos[0].match(/\/video\/(\d+)/) || [])[1];
+    const urls = Platform.OS === 'web' || !id ? [x.videos[0]] : [`snssdk1233://aweme/detail/${id}`, x.videos[0]];
+    for (const url of urls) {
+      try { await Linking.openURL(url); return; } catch (e) {}
+    }
+    openIt(x);
   };
 
   const openIt = async (x = t) => {
     // On desktop there is no phone app to deep-link into, so only web links are used.
     const urls = Platform.OS === 'web' ? P.urls(x).filter((u) => u.startsWith('http')) : P.urls(x);
+    // Copy the search term first, so it can be pasted if the app opens on its home screen.
+    Clipboard.setStringAsync(P.kw(x)).catch(() => {});
+    if (Platform.OS !== 'web') setMsg(L.copiedHint);
     for (const url of urls) {
       try { await Linking.openURL(url); return; } catch (e) {}
     }
