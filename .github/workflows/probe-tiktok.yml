@@ -1,0 +1,11 @@
+name: Probe TikTok access
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node scripts/probe-tiktok.mjs https://www.tiktok.com/@lindsarnold/video/7714488269538331918 https://www.tiktok.com/@yamtattoo/video/7313223128337943814 https://www.tiktok.com/@nobody_x/video/7000000000000000001
