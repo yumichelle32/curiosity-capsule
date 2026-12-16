@@ -43,28 +43,28 @@ export async function loadTrends(today, force = false) {
   return cached;
 }
 
-// Weekly links to real TikTok videos for the evergreen topics, keyed by topic name.
-const VCACHE = 'capsule-videos-v1';
-export async function loadVideos() {
-  const pick = (data) => {
-    const out = {};
-    for (const [k, list] of Object.entries((data && data.videos) || {})) {
-      if (Array.isArray(list)) out[k] = list.filter((v) => typeof v === 'string' && VIDEO.test(v)).slice(0, 3);
-    }
-    return out;
-  };
-  let cached = {};
-  try { cached = pick(JSON.parse((await AsyncStorage.getItem(VCACHE)) || 'null')); } catch (e) {}
+// The random "blind box" pool: real TikTok videos with 500-10k likes, refreshed daily.
+const PCACHE = 'capsule-pool-v1';
+export async function loadPool() {
+  const pick = (data) => ((data && Array.isArray(data.videos)) ? data.videos : [])
+    .filter((v) => v && typeof v.url === 'string' && VIDEO.test(v.url) && CATS[v.cat] && v.en && v.zh)
+    .map((v) => ({
+      cat: v.cat, en: String(v.en), zh: String(v.zh), hookEn: String(v.hookEn || ''), hookZh: String(v.hookZh || ''),
+      kwEn: String(v.kwEn || v.en), kwZh: String(v.kwZh || v.zh), likes: Number(v.likes) || 0,
+      author: String(v.author || ''), videos: [v.url], key: v.url,
+    }));
+  let cached = [];
+  try { cached = pick(JSON.parse((await AsyncStorage.getItem(PCACHE)) || 'null')); } catch (e) {}
   if (!TRENDS_URL) return cached;
   try {
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 6000);
-    const res = await fetch(TRENDS_URL.replace(/trending\.json$/, 'videos.json') + '?w=' + Date.now().toString().slice(0, 6), { signal: ctl.signal });
+    const timer = setTimeout(() => ctl.abort(), 8000);
+    const res = await fetch(TRENDS_URL.replace(/trending\.json$/, 'pool.json') + '?d=' + new Date().toISOString().slice(0, 13), { signal: ctl.signal });
     clearTimeout(timer);
     const data = await res.json();
     const out = pick(data);
-    if (Object.keys(out).length) {
-      AsyncStorage.setItem(VCACHE, JSON.stringify(data)).catch(() => {});
+    if (out.length) {
+      AsyncStorage.setItem(PCACHE, JSON.stringify(data)).catch(() => {});
       return out;
     }
   } catch (e) {}

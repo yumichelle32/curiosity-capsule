@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
 import Machine from './Machine';
 import { CATS, TOPICS } from './topics';
-import { loadTrends, loadVideos, GOLD } from './trends';
+import { loadTrends, loadPool, GOLD } from './trends';
 
 const KEY = 'capsule-state-v3';
 const STR = {
@@ -76,7 +76,7 @@ function AppInner() {
   const cardIn = useRef(new Animated.Value(1)).current;
   const [busy, setBusy] = useState(false);
   const [trends, setTrends] = useState([]);
-  const [vids, setVids] = useState({});
+  const [pool, setPool] = useState([]);
   const lastRefresh = useRef(0);
 
   useEffect(() => {
@@ -96,7 +96,7 @@ function AppInner() {
       setS(st);
     })();
     loadTrends(today).then(setTrends);
-    loadVideos().then(setVids);
+    loadPool().then(setPool);
   }, []);
 
   const update = (patch) => setS((cur) => {
@@ -112,9 +112,11 @@ function AppInner() {
   // Each twist is a coin flip between a trending video and an evergreen topic.
   const pick = (st, hotList) => {
     const hot = hotList.filter((x) => !st.seenHot.includes(x.key));
-    const allowed = TOPICS.filter((x) => !st.exclude.includes(x.cat));
-    const notRecent = allowed.filter((x) => !st.recent.includes(x.en));
-    const base = notRecent.length ? notRecent : allowed;
+    // Blind-box draws come from the random video pool; the built-in topics are only a fallback.
+    const source = pool.length ? pool : TOPICS;
+    const allowed = source.filter((x) => !st.exclude.includes(x.cat));
+    const unseen = allowed.filter((x) => (x.key ? !st.seenHot.includes(x.key) : !st.recent.includes(x.en)));
+    const base = unseen.length ? unseen : allowed;
     const useHot = hot.length && (Math.random() < 0.5 || !base.length);
     const pool = useHot ? hot : base;
     if (!pool.length) return null;
@@ -139,7 +141,7 @@ function AppInner() {
     knob.setValue(0); drop.setValue(0); cardIn.setValue(0);
     update({
       cur: i, done: false, count: S.count + 1,
-      seenHot: i.hot ? [i.key, ...S.seenHot].slice(0, 500) : S.seenHot,
+      seenHot: i.key ? [i.key, ...S.seenHot].slice(0, 2000) : S.seenHot,
       recent: i.hot ? S.recent : [i.en, ...S.recent].slice(0, 25),
     });
     Animated.sequence([
@@ -149,8 +151,7 @@ function AppInner() {
     ]).start(() => setBusy(false));
   };
 
-  const withVideos = (x) => (x && !x.hot ? { ...x, videos: vids[x.en] || [] } : x);
-  const t = withVideos(S.cur);
+  const t = S.cur;
   const P = PLATFORMS[S.platform];
 
   // Trending capsules can carry links to real top videos; those open straight in the TikTok app.
@@ -259,6 +260,7 @@ function AppInner() {
               </View>
               <Text style={[st.topic, { color: C.ink }]}>{S.lang === 'zh' ? t.zh : t.en}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{S.lang === 'zh' ? t.hookZh : t.hookEn}</Text>
+              {t.likes > 0 && <Text style={[st.small, { color: C.soft }]}>♥ {t.likes >= 1000 ? (t.likes / 1000).toFixed(1) + 'k' : t.likes}{t.author ? ` · @${t.author}` : ''}</Text>}
               <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(t)}</Text>
               </Pressable>
               {t.videos?.length ? (
