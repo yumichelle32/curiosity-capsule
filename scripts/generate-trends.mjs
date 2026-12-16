@@ -84,6 +84,18 @@ Return ONLY a JSON code block, nothing after it, in exactly this shape:
 {"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
 \`\`\``;
 
+// Prints what each call used and roughly cost, at Claude Sonnet 5.5 list prices
+// ($2 / million input tokens, $10 / million output tokens, $10 / 1,000 web searches).
+export const usageTotal = { input: 0, output: 0, cacheRead: 0, searches: 0 };
+function logUsage(u = {}) {
+  usageTotal.input += (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+  usageTotal.cacheRead += u.cache_read_input_tokens || 0;
+  usageTotal.output += u.output_tokens || 0;
+  usageTotal.searches += u.server_tool_use?.web_search_requests || 0;
+  const cost = usageTotal.input * 2e-6 + usageTotal.cacheRead * 1e-7 + usageTotal.output * 1e-5 + usageTotal.searches * 0.01;
+  console.log(`Usage so far: ${usageTotal.input} input + ${usageTotal.cacheRead} cached tokens, ${usageTotal.output} output tokens, ${usageTotal.searches} searches, about $${cost.toFixed(3)}`);
+}
+
 export async function callClaude(prompt = PROMPT, maxUses = 15) {
   const messages = [{ role: 'user', content: prompt }];
   for (let turn = 0; turn < 5; turn++) {
@@ -103,6 +115,7 @@ export async function callClaude(prompt = PROMPT, maxUses = 15) {
     });
     if (!res.ok) throw new Error(`API ${res.status}: ${await res.text()}`);
     const data = await res.json();
+    logUsage(data.usage);
     // Long searches can pause; send the partial turn back to let Claude continue.
     if (data.stop_reason === 'pause_turn') {
       messages.push({ role: 'assistant', content: data.content });
