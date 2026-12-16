@@ -38,8 +38,8 @@ const STR = {
 };
 
 const PLATFORMS = {
-  // The TikTok app's own link scheme opens the app directly; the web address is the fallback.
-  tiktok: { name: 'TikTok', urls: (t) => [`snssdk1233://search/result?keyword=${encodeURIComponent(t.kwEn)}`, `https://www.tiktok.com/search?q=${encodeURIComponent(t.kwEn)}`], kw: (t) => t.kwEn },
+  // snssdk1233://search?keyword= opens TikTok's in-app search results (tested on iPhone, Dec 2026); the web address is the fallback.
+  tiktok: { name: 'TikTok', urls: (t) => [`snssdk1233://search?keyword=${encodeURIComponent(t.kwEn)}`, `https://www.tiktok.com/search?q=${encodeURIComponent(t.kwEn)}`], kw: (t) => t.kwEn },
   douyin: { name: '抖音', urls: (t) => [`snssdk1128://search/result?keyword=${encodeURIComponent(t.kwZh)}`, `https://www.douyin.com/search/${encodeURIComponent(t.kwZh)}`], kw: (t) => t.kwZh },
   youtube: { name: 'YouTube', urls: (t) => [`https://www.youtube.com/results?search_query=${encodeURIComponent(t.kwEn + ' shorts')}`], kw: (t) => t.kwEn },
 };
@@ -288,25 +288,6 @@ function AppInner() {
           )}
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
         </Animated.View>
-
-        {/* TEMPORARY: find which TikTok link opens search results. Remove after testing. */}
-        <View style={[box, { marginTop: 18, borderColor: '#e8322b' }]}>
-          <Text style={[st.h3, { color: C.ink }]}>Search link test (badminton)</Text>
-          {[
-            'snssdk1233://search?keyword=badminton',
-            'snssdk1233://search/result?keyword=badminton',
-            'snssdk1233://search/tabs?keyword=badminton',
-            'snssdk1233://search?q=badminton',
-            'tiktok://search?keyword=badminton',
-            'tiktok://search?q=badminton',
-            'https://www.tiktok.com/search?q=badminton',
-            'https://www.tiktok.com/tag/badminton',
-          ].map((u, i) => (
-            <Pressable key={u} onPress={() => Linking.openURL(u).catch((e) => setMsg('Test ' + (i + 1) + ' failed: ' + e.message))} style={[btn, { alignItems: 'flex-start' }]}>
-              <Text style={[st.btnT, { color: C.ink }]}>{i + 1}. {u.replace('badminton', '…')}</Text>
-            </Pressable>
-          ))}
-        </View>
 
         <View style={[box, { marginTop: 18 }]}>
           <Text style={[st.h3, { color: C.ink }]}>{L.platform}</Text>
