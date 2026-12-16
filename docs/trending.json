@@ -1,119 +1,336 @@
 {
   "date": "2026-12-16",
-  "generatedAt": "2026-12-16T17:27:17.734Z",
+  "generatedAt": "2026-12-16T21:36:05.779Z",
   "topics": [
     {
       "cat": "Film & TV",
-      "en": "Doomsday movie interview meme",
-      "zh": "《末日》电影采访梗",
-      "kwEn": "Avengers Doomsday interview funny",
-      "kwZh": "复联 末日 采访 搞笑",
-      "hookEn": "Awkward and chaotic cast interview clips from the new Avengers movie are being remixed into a fresh meme.",
-      "hookZh": "新复联电影主创的尴尬又混乱的采访片段被做成了最新的梗。",
-      "source": "https://virlo.ai/trends",
+      "en": "Panem Today, Panem Forever",
+      "zh": "饥饿游戏“帕念”口型梗",
+      "kwEn": "panem today panem tomorrow panem forever",
+      "kwZh": "帕念 今天 明天 永远 梗",
+      "hookEn": "People lip-sync a Hunger Games chant over situations they must smile through.",
+      "hookZh": "大家对口型喊饥饿游戏口号，配上必须强颜欢笑的日常场景。",
+      "source": "https://meme.com/memes/panem-today-panem-tomorrow-panem-forever",
       "videos": [
-        "https://www.tiktok.com/@kalildogg/video/7715567741981281550",
-        "https://www.tiktok.com/@entertainmenttonight/video/7718514510121700621"
-      ]
-    },
-    {
-      "cat": "Gaming",
-      "en": "Huss Huss Huss: locked in",
-      "zh": "“Huss Huss Huss”专注挑战",
-      "kwEn": "huss huss huss locked in",
-      "kwZh": "huss huss huss 专注",
-      "hookEn": "A Roblox-style animation line, \"nobody is locked in except me\", turns into a chant for showing off your focus.",
-      "hookZh": "源自Roblox风格动画的台词“这个镇上只有我进入状态”，成了展示专注力的口号。",
-      "source": "https://newengen.com/insights/tiktok-trends/",
-      "videos": []
-    },
-    {
-      "cat": "Comedy",
-      "en": "Copy the Monkey challenge",
-      "zh": "模仿猴子挑战",
-      "kwEn": "copy the monkey challenge",
-      "kwZh": "模仿猴子 挑战",
-      "hookEn": "Groups toss a stuffed monkey or an Elf on the Shelf and everyone must copy exactly how it lands.",
-      "hookZh": "大家抛出毛绒猴子或圣诞精灵玩偶，然后所有人必须模仿它落地的姿势。",
-      "source": "https://newengen.com/tiktok-trends/",
-      "videos": []
-    },
-    {
-      "cat": "Sports",
-      "en": "Kung Fu bottle stacking",
-      "zh": "功夫叠水瓶",
-      "kwEn": "kung fu fighting bottle stack",
-      "kwZh": "功夫 叠水瓶 挑战",
-      "hookEn": "Friends and families take turns stacking water bottles upside down, then back away with dramatic kung fu moves.",
-      "hookZh": "朋友和家人轮流把水瓶倒着叠起来，然后做出夸张的功夫动作后退。",
-      "source": "https://newengen.com/tiktok-trends/",
-      "videos": []
-    },
-    {
-      "cat": "Dance",
-      "en": "Housewife choreography",
-      "zh": "《Housewife》舞蹈",
-      "kwEn": "housewife Tate McRae dance",
-      "kwZh": "Housewife Tate McRae 舞蹈",
-      "hookEn": "A confident, catchy dance set to Tate McRae's song \"Housewife\" is peaking, with hundreds of thousands of videos.",
-      "hookZh": "配合Tate McRae的《Housewife》的自信舞蹈正处于热度高峰，已有数十万条视频。",
-      "source": "https://www.socialpilot.co/blog/tiktok-trends",
-      "videos": []
-    },
-    {
-      "cat": "Home & DIY",
-      "en": "Elf on the Shelf ideas",
-      "zh": "圣诞精灵玩偶创意",
-      "kwEn": "elf on the shelf ideas",
-      "kwZh": "圣诞精灵 Elf on the Shelf 创意",
-      "hookEn": "Parents share elaborate daily elf setups, and the top clips have tens of millions of views.",
-      "hookZh": "家长们分享每天花样百出的圣诞精灵布置，热门视频播放量达数千万。",
-      "source": "https://virlo.ai/trends",
-      "videos": []
+        "https://www.tiktok.com/@davidguison/video/7614775817482030357",
+        "https://www.tiktok.com/@hannah_bittick/video/7372651726093978922",
+        "https://www.tiktok.com/@rowisingh/video/7311504059586841858"
+      ],
+      "origin": "tiktok"
     },
     {
       "cat": "Psychology",
-      "en": "Losing our baby faces",
-      "zh": "我们的婴儿脸正在消失",
+      "en": "Losing Our Baby Faces",
+      "zh": "一起失去婴儿脸",
       "kwEn": "losing our baby faces together",
-      "kwZh": "一起失去婴儿肥 变老 对比",
-      "hookEn": "Friends, couples and families compare old and new photos and joke about growing out of their baby faces together.",
-      "hookZh": "朋友、情侣和家人对比新旧照片，调侃大家一起告别婴儿脸。",
+      "kwZh": "一起失去婴儿肥 趋势",
+      "hookEn": "A wistful then-and-now format about growing up and changing with the people you love.",
+      "hookZh": "怀旧的今昔对比，讲述和身边人一起长大、变老。",
       "source": "https://virlo.ai/trends",
-      "videos": []
-    },
-    {
-      "cat": "Music",
-      "en": "Avril Lavigne slow-motion trend",
-      "zh": "艾薇儿慢动作模仿",
-      "kwEn": "Avril Lavigne I'm With You slow motion",
-      "kwZh": "艾薇儿 I'm With You 慢动作",
-      "hookEn": "People recreate the moody \"I'm With You\" music video in slow motion.",
-      "hookZh": "大家用慢动作重现艾薇儿《I'm With You》MV 里忧郁的画面。",
-      "source": "https://virlo.ai/trends",
-      "videos": []
+      "videos": [],
+      "origin": "tiktok"
     },
     {
       "cat": "Beauty",
-      "en": "Glow-up recognition trend",
-      "zh": "“你还认得我吗”蜕变",
+      "en": "Do You Recognize Me Glow-Up",
+      "zh": "认不出我的蜕变",
       "kwEn": "tell me baby do you recognize me glow up",
-      "kwZh": "蜕变 变美 前后对比",
-      "hookEn": "Creators show a dramatic before-and-after glow-up set to a song asking if you still recognize them.",
-      "hookZh": "创作者配合“你还认得我吗”的歌曲，展示前后反差巨大的蜕变。",
+      "kwZh": "蜕变 对比 认不出我",
+      "hookEn": "Dramatic before-and-after glow-ups set to a song about being unrecognizable.",
+      "hookZh": "配着“你还认得我吗”的歌，展示戏剧性的前后变身。",
       "source": "https://virlo.ai/trends",
-      "videos": []
+      "videos": [
+        "https://www.tiktok.com/@simjev/video/7316130044210875653",
+        "https://www.tiktok.com/@taliandsol/video/7205500571275595014"
+      ],
+      "origin": "tiktok"
     },
     {
-      "cat": "Money",
-      "en": "Holiday shopping cha-ching",
-      "zh": "节日购物刷卡声",
-      "kwEn": "how my life sounds when I leave the house",
-      "kwZh": "出门购物 刷卡声 节日",
-      "hookEn": "A credit-card swipe sound becomes a punchline for showing off everything bought this holiday season.",
-      "hookZh": "刷卡的声音成了笑点，大家用它来晒节日期间买的所有东西。",
-      "source": "https://later.com/blog/tiktok-trends/",
-      "videos": []
+      "cat": "Film & TV",
+      "en": "Avengers: Doomsday Trailer Memes",
+      "zh": "复联：末日 预告梗",
+      "kwEn": "avengers doomsday trailer meme",
+      "kwZh": "复仇者联盟 末日 预告 梗",
+      "hookEn": "The fresh Doomsday trailer is sparking reaction videos and mock cast-interview memes.",
+      "hookZh": "新预告引发大批反应视频和搞笑演员采访梗。",
+      "source": "https://virlo.ai/trending/2026-12-16",
+      "videos": [
+        "https://www.tiktok.com/@kalildogg/video/7715567741981281550",
+        "https://www.tiktok.com/@metroentertainment/video/7709925715436637472",
+        "https://www.tiktok.com/@siriusxm/video/7665444591193132301"
+      ],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Music",
+      "en": "Avril Lavigne Slow-Mo Video",
+      "zh": "艾薇儿慢动作MV",
+      "kwEn": "Avril Lavigne I'm With You slow motion",
+      "kwZh": "艾薇儿 慢动作 重现",
+      "hookEn": "Moms and coworkers recreate the moody I'm With You music video in slow motion.",
+      "hookZh": "大家慢动作重现《I'm With You》的忧郁MV。",
+      "source": "https://newengen.com/insights/tiktok-trends/",
+      "videos": [
+        "https://www.tiktok.com/@avrillavigne/video/7520747361337953550",
+        "https://www.tiktok.com/@alexbegs/video/7430906345118780714",
+        "https://www.tiktok.com/@avrillavignewater/video/7433817597176466694"
+      ],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Comedy",
+      "en": "Copy the Monkey Challenge",
+      "zh": "模仿猴子挑战",
+      "kwEn": "copy the monkey challenge",
+      "kwZh": "模仿玩偶猴子 挑战",
+      "hookEn": "Groups toss a stuffed monkey or Elf on the Shelf and mimic its landing to Mambo No. 5.",
+      "hookZh": "大家抛出毛绒猴子或小精灵玩偶，配着Mambo No. 5模仿它落地的姿势。",
+      "source": "https://newengen.com/insights/tiktok-trends/",
+      "videos": [
+        "https://www.tiktok.com/@loubega_official/video/7366282211969994017",
+        "https://www.tiktok.com/@santinomirenna/video/7406786477713149216"
+      ],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Gaming",
+      "en": "In This Town, Everybody Partying",
+      "zh": "这座小镇人人去派对",
+      "kwEn": "in this town everybody goes out partying except me",
+      "kwZh": "这座小镇 人人去派对 除了我",
+      "hookEn": "A Roblox-style animation and its Huss Huss Huss chant became a meme sound.",
+      "hookZh": "一段Roblox风格动画和“Huss Huss Huss”口号变成了热门梗。",
+      "source": "https://www.socialpilot.co/blog/tiktok-trends",
+      "videos": [
+        "https://www.tiktok.com/@synelite1/video/7713342589419801889",
+        "https://www.tiktok.com/@kliosn/video/7709658899930041631",
+        "https://www.tiktok.com/@livedwater/video/7713290430208609566"
+      ],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Learning",
+      "en": "“Only One Locked In” Chant",
+      "zh": "“只有我专注”口号",
+      "kwEn": "locked in chant roblox animation",
+      "kwZh": "专注 口号 Roblox 动画",
+      "hookEn": "Students, gym-goers and dogs declare they're the only one locked in.",
+      "hookZh": "学生、健身的人甚至狗狗都宣称自己是唯一全神贯注的人。",
+      "source": "https://newengen.com/insights/tiktok-trends/",
+      "videos": [],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Home & DIY",
+      "en": "Vlogmas",
+      "zh": "圣诞博客月",
+      "kwEn": "vlogmas",
+      "kwZh": "每日圣诞vlog",
+      "hookEn": "Creators post a daily cozy vlog all December, from baking to gift shopping.",
+      "hookZh": "博主十二月每天发布温馨vlog，从烘焙到买礼物。",
+      "source": "https://www.epidemicsound.com/blog/latest-tiktok-trends/",
+      "videos": [],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "“But I'm Also…” Job Meme",
+      "zh": "“但我还是…”职业梗",
+      "kwEn": "but I'm also trend",
+      "kwZh": "但我还是 职业 趋势",
+      "hookEn": "A job title flashes up, then a long list of extra roles you'd never expect.",
+      "hookZh": "先亮出一个职业，再闪出一长串意想不到的身份。",
+      "source": "https://www.epidemicsound.com/blog/latest-tiktok-trends/",
+      "videos": [],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Fashion",
+      "en": "Wearing vs Styling",
+      "zh": "穿 vs 搭",
+      "kwEn": "wearing vs styling outfit",
+      "kwZh": "穿 vs 搭配 穿搭",
+      "hookEn": "Same clothes, two ways: just wearing them versus actually styling them.",
+      "hookZh": "同样的衣服，随便穿和用心搭配的差别。",
+      "source": "https://virlo.ai/trends/2026-12",
+      "videos": [
+        "https://www.tiktok.com/@kevinfashioned/video/7716367424341282069",
+        "https://www.tiktok.com/@noahaltink/video/7352935193977605409",
+        "https://www.tiktok.com/@bobrownn/video/7368916116309052704"
+      ],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Dance",
+      "en": "Squid Boy Cally Dance",
+      "zh": "Squid Boy Cally 舞",
+      "kwEn": "squid boy cally huss huss huss dance",
+      "kwZh": "Huss Huss Huss 舞蹈",
+      "hookEn": "An easy, catchy dance to the Huss Huss Huss sound that's spreading fast.",
+      "hookZh": "配合Huss Huss Huss音乐的简单洗脑舞蹈，正在快速传播。",
+      "source": "https://www.tiktok.com/discover/whats-trending-now",
+      "videos": [
+        "https://www.tiktok.com/@thesydneysmiles/video/7710798462375251230",
+        "https://www.tiktok.com/@squidboycally_/video/7668779191394979093",
+        "https://www.tiktok.com/@squidboycally_/video/7628218441073184021"
+      ],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Crafts",
+      "en": "Brr Basket Gifting",
+      "zh": "“Brr”暖冬礼篮",
+      "kwEn": "brr basket",
+      "kwZh": "暖冬礼篮 brr basket",
+      "hookEn": "Cozy winter-themed gift baskets packed with blankets, snacks and treats.",
+      "hookZh": "塞满毯子、零食的温馨冬季主题礼物篮。",
+      "source": "https://www.socialpilot.co/blog/tiktok-trends",
+      "videos": [],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Music",
+      "en": "Mariah Carey Is Defrosting",
+      "zh": "玛丽亚·凯莉解冻",
+      "kwEn": "mariah carey is defrosting",
+      "kwZh": "玛丽亚凯莉 解冻 圣诞",
+      "hookEn": "Mariah Carey's yearly thaw kicks off the Christmas season in memes and coffee videos.",
+      "hookZh": "玛丽亚·凯莉年年“解冻”，用梗和咖啡视频开启圣诞季。",
+      "source": "https://newengen.com/insights/tiktok-trends/",
+      "videos": [],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Sports",
+      "en": "Water Bottle Balance Challenge",
+      "zh": "水瓶平衡挑战",
+      "kwEn": "water bottle balance challenge kung fu",
+      "kwZh": "水瓶平衡 功夫 挑战",
+      "hookEn": "Couples and families balance water bottles to a kung fu soundtrack.",
+      "hookZh": "情侣和家人配着功夫音乐一起平衡水瓶。",
+      "source": "https://newengen.com/insights/tiktok-trends/",
+      "videos": [],
+      "origin": "tiktok"
+    },
+    {
+      "cat": "Film & TV",
+      "en": "Avengers: Doomsday trailer",
+      "zh": "复仇者联盟:末日之战预告",
+      "kwEn": "Avengers Doomsday trailer reaction",
+      "kwZh": "复仇者联盟 末日之战 预告 反应",
+      "hookEn": "Fans are reacting to and joking about the new Marvel Avengers: Doomsday footage.",
+      "hookZh": "网友正在热议并玩梗漫威《复仇者联盟:末日之战》的新预告。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Film & TV",
+      "en": "Aslan in Narnia",
+      "zh": "纳尼亚中的阿斯兰",
+      "kwEn": "Narnia Aslan Meryl Streep",
+      "kwZh": "纳尼亚 阿斯兰 梅丽尔·斯特里普",
+      "hookEn": "Netflix's Narnia film reveals Meryl Streep as the voice of Aslan the lion, and fans are debating it.",
+      "hookZh": "Netflix的纳尼亚电影公布梅丽尔·斯特里普为狮子阿斯兰配音,粉丝热议。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Film & TV",
+      "en": "Meryl Streep roles",
+      "zh": "梅丽尔·斯特里普经典角色",
+      "kwEn": "Meryl Streep best moments",
+      "kwZh": "梅丽尔·斯特里普 经典片段",
+      "hookEn": "The acting legend is trending again, so people are revisiting her most iconic performances.",
+      "hookZh": "这位演技传奇再度上榜,大家都在回顾她最经典的表演。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Sports",
+      "en": "Victor Wembanyama highlights",
+      "zh": "文班亚马集锦",
+      "kwEn": "Wemby highlights blocks",
+      "kwZh": "文班亚马 集锦 盖帽",
+      "hookEn": "The 7'4\" Spurs star keeps going viral for his blocks and unusual skills.",
+      "hookZh": "身高2米24的马刺球星,盖帽和独特技术不断刷屏。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Sports",
+      "en": "Nikola Jokic plays",
+      "zh": "约基奇精彩表现",
+      "kwEn": "Jokic best passes",
+      "kwZh": "约基奇 精彩传球",
+      "hookEn": "The Nuggets center is trending after another standout game, famous for his no-look passes.",
+      "hookZh": "掘金中锋又打出亮眼比赛,以不看人传球闻名。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Sports",
+      "en": "Ja Morant dunks",
+      "zh": "贾·莫兰特扣篮",
+      "kwEn": "Ja Morant dunk highlights",
+      "kwZh": "莫兰特 扣篮 集锦",
+      "hookEn": "The high-flying Grizzlies guard is trending, and his athletic dunks are a TikTok staple.",
+      "hookZh": "灰熊的飞天后卫上了热搜,他的运动能力和扣篮是TikTok常客。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Sports",
+      "en": "Bucky Irving running back",
+      "zh": "巴基·欧文跑卫",
+      "kwEn": "Bucky Irving highlights",
+      "kwZh": "巴基·欧文 橄榄球 集锦",
+      "hookEn": "The Buccaneers running back stayed on the trending list for about 19 hours.",
+      "hookZh": "海盗队跑卫连续约19小时留在热搜榜上。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Sports",
+      "en": "WWE NXT moments",
+      "zh": "WWE NXT精彩瞬间",
+      "kwEn": "WWE NXT best moments",
+      "kwZh": "WWE NXT 精彩瞬间",
+      "hookEn": "Fans are posting clips from the latest WWE NXT wrestling show.",
+      "hookZh": "粉丝们在分享最新一期WWE NXT摔角节目的片段。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Tech",
+      "en": "PixVerse V7 AI video",
+      "zh": "PixVerse V7 AI视频",
+      "kwEn": "PixVerse V7 AI video",
+      "kwZh": "PixVerse V7 AI视频",
+      "hookEn": "A new version of the AI video generator is trending, and creators are showing off what it makes.",
+      "hookZh": "AI视频生成工具新版本上榜,创作者在展示它生成的效果。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
+    },
+    {
+      "cat": "Comedy",
+      "en": "Hump Day memes",
+      "zh": "周三小高峰梗图",
+      "kwEn": "hump day memes",
+      "kwZh": "周三 hump day 搞笑",
+      "hookEn": "Every Wednesday, \"Hump Day\" jokes and camel memes mark the middle of the work week.",
+      "hookZh": "每周三,大家用\"Hump Day\"和骆驼梗庆祝一周过半。",
+      "source": "https://trends24.in/united-states/",
+      "videos": [],
+      "origin": "x"
     }
   ]
 }
