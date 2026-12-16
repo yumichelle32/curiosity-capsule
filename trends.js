@@ -15,10 +15,11 @@ function clean(data, today) {
   if (!(age >= -1 && age <= 2)) return []; // stale or bogus date
   return data.topics
     .filter((t) => t && CATS[t.cat] && FIELDS.every((f) => typeof t[f] === 'string' && t[f].length > 0 && t[f].length < 200))
-    .slice(0, 12)
+    .slice(0, 30)
     .map((t) => ({
       ...Object.fromEntries(['cat', ...FIELDS].map((k) => [k, t[k]])),
       videos: Array.isArray(t.videos) ? t.videos.filter((v) => typeof v === 'string' && VIDEO.test(v)).slice(0, 3) : [],
+      origin: t.origin === 'x' ? 'x' : 'tiktok',
       hot: true,
     }));
 }

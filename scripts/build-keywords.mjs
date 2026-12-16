@@ -27,6 +27,17 @@ Return ONLY a JSON code block, nothing after it:
 \`\`\``;
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+// Word stems, so "Tide Pools" and "tide pool exploring" share {tide, pool}.
+const stems = (s) => new Set(norm(s).split(' ').filter((w) => w && !['and', 'of', 'the', 'a', 'in'].includes(w))
+  .map((w) => w.replace(/ing$/, '').replace(/s$/, '')));
+// Near-duplicate: same Chinese name, or one name's word stems all appear in the other's.
+const isNearDup = (t, lib) => lib.some((o) => {
+  if (o.zh && t.zh && o.zh === t.zh) return true;
+  const a = stems(t.en), b = stems(o.en);
+  if (!a.size || !b.size) return false;
+  const [small, big] = a.size <= b.size ? [a, b] : [b, a];
+  return [...small].every((w) => big.has(w));
+});
 
 async function main() {
   if (!API_KEY) throw new Error('Set ANTHROPIC_API_KEY, or FOUNDRY_API_KEY and FOUNDRY_RESOURCE');
@@ -43,7 +54,7 @@ async function main() {
   for (const t of topics) {
     if (!CATS.includes(t.cat) || !t.en || !t.zh || !t.kwEn) continue;
     const k = norm(t.en);
-    if (!k || seen.has(k)) continue;
+    if (!k || seen.has(k) || isNearDup(t, [...lib, ...fresh])) continue;
     seen.add(k);
     fresh.push({
       cat: t.cat, en: String(t.en).slice(0, 60), zh: String(t.zh).slice(0, 40),

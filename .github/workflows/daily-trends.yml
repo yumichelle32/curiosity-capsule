@@ -3,7 +3,11 @@ name: Daily trending capsules
 on:
   schedule:
     - cron: '23 0,12 * * *'   # twice a day: 4:23 AM and 4:23 PM Pacific
-  workflow_dispatch:          # lets you run it by hand from the Actions tab
+  workflow_dispatch:
+  # Also run right away when its own script changes.
+  push:
+    branches: [main]
+    paths: ['scripts/generate-trends.mjs', 'scripts/categories.json']          # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 // Runs twice a day (GitHub Actions). Asks Claude, with web search, what is trending
-// on TikTok in the US today, and writes 10 trending topics to docs/trending.json.
+// on TikTok in the US today, and writes 15 trending topics to docs/trending.json.
 // Every installed copy of the app reads that one file.
 // Needs: Node 20+, and one of:
 //   ANTHROPIC_API_KEY                      (key from the Claude Console), or
@@ -77,7 +77,7 @@ Use web search to find what is genuinely trending on TikTok in the United States
 
 For each pick, also search for the most-viewed TikTok videos of it (for example search "site:tiktok.com <trend>") and collect up to 5 links to specific videos, in the form https://www.tiktok.com/@username/video/1234567890123456789. Only use links you actually saw in search results. Never make up or guess a link; leave the list empty if you found none.
 
-Pick the 10 best, covering different kinds of things (not 10 dances). A good pick is fun or interesting to explore by searching it on TikTok, and makes sense to someone who has never seen it.
+Pick the 15 best, covering different kinds of things (not 15 dances). A good pick is fun or interesting to explore by searching it on TikTok, and makes sense to someone who has never seen it.
 Skip: tragedies, violence, crime, disasters, anything sexual, drugs, dangerous challenges, elections and partisan politics, and trends centered on a private (non-public) person.
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
@@ -97,7 +97,7 @@ function logUsage(u = {}) {
   console.log(`Usage so far: ${usageTotal.input} input + ${usageTotal.cacheRead} cached tokens, ${usageTotal.output} output tokens, ${usageTotal.searches} searches, about $${cost.toFixed(3)}`);
 }
 
-export async function callClaude(prompt = PROMPT, maxUses = 15) {
+export async function callClaude(prompt = PROMPT, maxUses = 20) {
   const messages = [{ role: 'user', content: prompt }];
   for (let turn = 0; turn < 5; turn++) {
     const res = await fetch(API_URL, {
@@ -127,6 +127,18 @@ export async function callClaude(prompt = PROMPT, maxUses = 15) {
   throw new Error('Claude did not finish');
 }
 
+// Second source: what is trending on X (Twitter) in the US. These become capsules that open
+// a TikTok search for the same subject.
+const X_PROMPT = () => `Today is ${today}. Use web search to find what is trending on X (Twitter) in the United States in the last 24 hours. Good sources are trend trackers such as trends24.in or getdaytrends.com and news coverage of what is trending on X.
+
+Pick the 10 best that would be fun or interesting to look up on TikTok, and make sense to someone who has not seen them.
+Skip: politics, politicians, elections, government, wars, tragedies, deaths, disasters, crime, violence, anything sexual, drugs, and trends centered on a private (non-public) person.
+
+Return ONLY a JSON code block, nothing after it, in exactly this shape:
+\`\`\`json
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","source":"URL that shows it is trending on X"}]}
+\`\`\``;
+
 export function parseTopics(text) {
   const blocks = [...text.matchAll(/```json\s*([\s\S]*?)```/g)];
   const raw = blocks.length ? blocks[blocks.length - 1][1] : text;
@@ -134,7 +146,7 @@ export function parseTopics(text) {
   return (data.topics || [])
     .filter((t) => t && CATS.includes(t.cat) &&
       FIELDS.every((f) => typeof t[f] === 'string' && t[f].trim() && t[f].length < 200))
-    .slice(0, 10)
+    .slice(0, 15)
     .map((t) => ({ cat: t.cat, ...Object.fromEntries(FIELDS.map((f) => [f, t[f].trim()])), source: String(t.source || ''),
       videos: (Array.isArray(t.videos) ? t.videos : []).map(cleanVideo).filter((v) => VIDEO.test(v)).slice(0, 5),
     }));
@@ -147,6 +159,18 @@ async function main() {
   const stats = { live: 0, dead: 0, unchecked: 0 };
   for (const t of topics) t.videos = (await keepLiveVideos(t.videos, stats)).slice(0, 3);
   console.log('Video links checked:', stats);
+  for (const t of topics) t.origin = 'tiktok';
+  try {
+    const xTopics = parseTopics(await callClaude(X_PROMPT(), 10)).slice(0, 10);
+    const have = new Set(topics.map((t) => t.en.toLowerCase()));
+    for (const t of xTopics) {
+      if (have.has(t.en.toLowerCase())) continue;
+      topics.push({ ...t, videos: [], origin: 'x' });
+    }
+    console.log(`Added ${xTopics.length} topics trending on X.`);
+  } catch (e) {
+    console.log('X trends step failed, continuing without it:', e.message);
+  }
   if (!topics.length) {
     // Keep yesterday's file rather than publishing an empty one; the app ignores stale files anyway.
     console.log('No valid topics today; leaving trending.json unchanged.');

@@ -7,6 +7,10 @@ name: Phone preview (Expo Go)
 
 on:
   workflow_dispatch:
+  # Republish automatically whenever the app's own code changes.
+  push:
+    branches: [main]
+    paths: ['App.js', 'Machine.js', 'topics.js', 'trends.js', 'config.js', 'app.json', 'package.json']
 
 jobs:
   preview:

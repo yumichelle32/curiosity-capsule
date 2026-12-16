@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Animated, Easing, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View,
+  Animated, AppState, Easing, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View,
   useColorScheme, useWindowDimensions,
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
@@ -22,7 +22,7 @@ const STR = {
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
-    search: '搜索词', hot: '今日热门视频', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', copiedHint: '搜索词已复制，没跳到搜索页的话，在搜索框里粘贴就行。', allOut: '能开的话题都开完了，放开几个类别试试。',
+    search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', copiedHint: '搜索词已复制，没跳到搜索页的话，在搜索框里粘贴就行。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
     title: 'Daily curiosity capsule', sub: 'Twist it. Get something your feed would never show you.',
@@ -33,7 +33,7 @@ const STR = {
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
-    search: 'Search', hot: 'Trending video', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", copiedHint: 'Search term copied. If the app opens on its home screen, paste it into search.', allOut: 'Nothing left to open. Turn a few categories back on.',
+    search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", copiedHint: 'Search term copied. If the app opens on its home screen, paste it into search.', allOut: 'Nothing left to open. Turn a few categories back on.',
   },
 };
 
@@ -97,6 +97,16 @@ function AppInner() {
     })();
     loadTrends(today).then(setTrends);
     loadKeywords().then(setPool);
+    lastRefresh.current = Date.now();
+    // Coming back to the app: if the last check was over 30 minutes ago, fetch the newest
+    // trending videos and keywords (the server updates trending twice a day).
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state !== 'active' || Date.now() - lastRefresh.current < 30 * 60 * 1000) return;
+      lastRefresh.current = Date.now();
+      loadTrends(dayKey(), true).then((t) => t.length && setTrends(t));
+      loadKeywords().then((k) => k.length && setPool(k));
+    });
+    return () => sub.remove();
   }, []);
 
   const update = (patch) => setS((cur) => {
@@ -109,15 +119,18 @@ function AppInner() {
   const L = STR[S.lang];
   const cat = (k) => CATS[k][S.lang];
 
-  // Each twist is a coin flip between a trending video and an evergreen topic.
   const pick = (st, hotList) => {
     const hot = hotList.filter((x) => !st.seenHot.includes(x.key));
     // Blind-box draws come from the server's keyword library; the built-in topics are only a fallback.
     const source = pool.length ? pool : TOPICS;
     const allowed = source.filter((x) => !st.exclude.includes(x.cat));
     const unseen = allowed.filter((x) => !st.recent.includes(x.en));
-    const base = unseen.length ? unseen : allowed;
-    const useHot = hot.length && (Math.random() < 0.5 || !base.length);
+    // Everything seen already: draw from the third that was seen longest ago.
+    const oldest = [...allowed].sort((p, q) => st.recent.indexOf(q.en) - st.recent.indexOf(p.en))
+      .slice(0, Math.max(1, Math.ceil(allowed.length / 3)));
+    const base = unseen.length ? unseen : oldest;
+    // About 6 in 10 twists are trending videos, 4 in 10 are explore keywords.
+    const useHot = hot.length && (Math.random() < 0.6 || !base.length);
     const bag = useHot ? hot : base;
     if (!bag.length) return null;
     return bag[Math.floor(Math.random() * bag.length)];
@@ -143,7 +156,8 @@ function AppInner() {
       cur: i, done: false, count: S.count + 1,
       seenHot: i.hot ? [i.key, ...S.seenHot].slice(0, 500) : S.seenHot,
       // Keywords can come back, but not until many others have been drawn.
-      recent: i.hot ? S.recent : [i.en, ...S.recent].slice(0, Math.max(25, Math.floor((pool.length || TOPICS.length) * 0.8))),
+      // A keyword only comes back after every other keyword in the library has been drawn.
+      recent: i.hot ? S.recent : [i.en, ...S.recent].slice(0, Math.max(25, (pool.length || TOPICS.length) - 1)),
     });
     Animated.sequence([
       Animated.timing(knob, { toValue: 1, duration: 650, easing: Easing.out(Easing.back(1.6)), useNativeDriver: true }),
@@ -256,7 +270,7 @@ function AppInner() {
             <View>
               <Pressable onPress={go} accessibilityRole="button" style={({ pressed }) => pressed && { opacity: 0.6 }}>
               <View style={[st.row, { gap: 8 }]}>
-                {t.hot && <View style={[st.tag, { backgroundColor: GOLD }]}><Text style={[st.tagT, { color: '#1b1f3b' }]}>{L.hot}</Text></View>}
+                {t.hot && <View style={[st.tag, { backgroundColor: GOLD }]}><Text style={[st.tagT, { color: '#1b1f3b' }]}>{t.origin === 'x' ? L.hotX : L.hot}</Text></View>}
                 <View style={[st.tag, { backgroundColor: CATS[t.cat].color }]}><Text style={st.tagT}>{cat(t.cat)}</Text></View>
               </View>
               <Text style={[st.topic, { color: C.ink }]}>{S.lang === 'zh' ? t.zh : t.en}</Text>
