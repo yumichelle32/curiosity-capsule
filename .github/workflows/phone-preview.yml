@@ -1,0 +1,45 @@
+name: Phone preview (Expo Go)
+
+# Publishes the app to Expo so you can open it on your own phone in Expo Go,
+# with no computer setup and no Apple Developer account.
+# Needs one secret: EXPO_TOKEN (expo.dev > Account settings > Access tokens).
+# After it finishes, open the run's Summary: it has the link with the QR code.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['App.js', 'Machine.js', 'topics.js', 'trends.js', 'config.js', 'app.json', 'package.json']
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Link the Expo project
+        run: eas init --non-interactive --force
+      - name: Configure updates
+        run: eas update:configure --platform all --non-interactive
+      - name: Publish preview
+        id: publish
+        run: |
+          eas update --branch preview --message "Preview ${GITHUB_SHA::7}" --non-interactive --json > update.json
+          cat update.json
+          node -e "
+            const u = require('./update.json');
+            const g = u[0].group;
+            const pid = require('./app.json').expo.extra.eas.projectId;
+            const link = 'https://expo.dev/preview/update?message=preview&updateRuntimeVersion=' + encodeURIComponent(u[0].runtimeVersion) + '&createdAt=&slug=exp&projectId=' + pid + '&group=' + g;
+            const qr = 'https://qr.expo.dev/eas-update?slug=exp&projectId=' + pid + '&groupId=' + g;
+            require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+              '## Open on your phone\n\n1. Install **Expo Go** from the App Store.\n2. Scan this QR code with the iPhone camera:\n\n![QR](' + qr + ')\n\nUpdate group: ' + g + '\n\nAlso listed on expo.dev under this project > Updates > Preview.\n');
+          "

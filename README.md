@@ -19,6 +19,15 @@ npx expo start
 - 扫码连不上，就用 `npx expo start --tunnel`。
 - Expo Go 提示 SDK 版本不匹配，运行 `npx expo install --fix`。
 
+## 1b. 不用电脑，直接在 iPhone 上试（推荐）
+
+1. 在 expo.dev 注册一个免费账号，到 Account settings → Access tokens 新建一个 token。
+2. 在 GitHub 仓库 Settings → Secrets and variables → Actions 里加 secret：`EXPO_TOKEN`。
+3. 到 Actions 页面运行 "Phone preview (Expo Go)"。跑完后点开这次运行的 Summary，里面有二维码。
+4. iPhone 上装 Expo Go，用相机扫二维码。
+
+以后改了代码推到 GitHub，它会自动重新发布，手机上重新打开就是新版。
+
 ## 2. 上架 App Store 和 Google Play
 
 不需要 Mac，也不需要 Xcode 或 Android Studio。两个平台都在 Expo 的云端打包，在 Windows 上就能完成全部步骤。
