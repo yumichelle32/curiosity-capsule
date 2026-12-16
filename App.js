@@ -289,6 +289,25 @@ function AppInner() {
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
         </Animated.View>
 
+        {/* TEMPORARY: find which TikTok link opens search results. Remove after testing. */}
+        <View style={[box, { marginTop: 18, borderColor: '#e8322b' }]}>
+          <Text style={[st.h3, { color: C.ink }]}>Search link test (badminton)</Text>
+          {[
+            'snssdk1233://search?keyword=badminton',
+            'snssdk1233://search/result?keyword=badminton',
+            'snssdk1233://search/tabs?keyword=badminton',
+            'snssdk1233://search?q=badminton',
+            'tiktok://search?keyword=badminton',
+            'tiktok://search?q=badminton',
+            'https://www.tiktok.com/search?q=badminton',
+            'https://www.tiktok.com/tag/badminton',
+          ].map((u, i) => (
+            <Pressable key={u} onPress={() => Linking.openURL(u).catch((e) => setMsg('Test ' + (i + 1) + ' failed: ' + e.message))} style={[btn, { alignItems: 'flex-start' }]}>
+              <Text style={[st.btnT, { color: C.ink }]}>{i + 1}. {u.replace('badminton', '…')}</Text>
+            </Pressable>
+          ))}
+        </View>
+
         <View style={[box, { marginTop: 18 }]}>
           <Text style={[st.h3, { color: C.ink }]}>{L.platform}</Text>
           <View style={st.chips}>
