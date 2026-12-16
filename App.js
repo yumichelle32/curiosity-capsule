@@ -12,8 +12,7 @@ import { CATS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
 
 const KEY = 'capsule-state-v3';
-// TESTING: raised from 50 so the app can be tested freely. Set back to 50 before release.
-const DAILY_LIMIT = 500;
+const DAILY_LIMIT = 10;
 
 const STR = {
   zh: {
@@ -304,6 +303,11 @@ function AppInner() {
           )}
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
         </Animated.View>
+
+        {/* TEMPORARY for testing: resets today's twist count. Remove before release. */}
+        <Pressable onPress={() => update({ count: 0 })} style={[btn, { marginTop: 14, borderStyle: 'dashed' }]} accessibilityRole="button">
+          <Text style={[st.btnT, { color: C.ink }]}>{S.lang === 'zh' ? '重置今天的次数（测试用）' : "Reset today's twists (test)"}</Text>
+        </Pressable>
 
         <View style={[box, { marginTop: 18 }]}>
           <Text style={[st.h3, { color: C.ink }]}>{L.platform}</Text>
