@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Runs once a day (GitHub Actions). Grows the blind-box keyword library:
 // Claude adds everyday, general topics (tennis, baking, birds...); the app opens a live
 // TikTok search for whichever keyword a capsule lands on, so results change every day.
@@ -9,7 +10,7 @@ import { callClaude, API_KEY } from './generate-trends.mjs';
 const OUT = new URL('../docs/keywords.json', import.meta.url);
 const PER_RUN = Number(process.env.KEYWORDS_PER_RUN || 80);
 const MAX_LIBRARY = 3000;
-const CATS = ['Nature', 'Crafts', 'Science', 'World', 'History', 'Sports', 'Art', 'Odd jobs', 'Food', 'Gaming', 'Beauty'];
+const CATS = JSON.parse(readFileSync(new URL('./categories.json', import.meta.url), 'utf8'));
 
 const prompt = (n, avoid) => `You fill a "blind box" for Curiosity Capsule, an app that sends people to a live TikTok search for something outside their usual feed.
 

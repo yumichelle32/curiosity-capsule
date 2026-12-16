@@ -1,4 +1,5 @@
-// Topic list. Add more rows to grow the capsule machine.
+// Categories shown as the coloured tag on each capsule and in "What do you already watch?".
+// Keep scripts/categories.json in step with this list.
 export const CATS = {
  "Nature": {
   "zh": "自然",
@@ -54,6 +55,56 @@ export const CATS = {
   "zh": "美妆",
   "en": "Beauty",
   "color": "#e0569a"
+ },
+ "Animals": {
+  "zh": "动物",
+  "en": "Animals",
+  "color": "#5b8c2a"
+ },
+ "Music": {
+  "zh": "音乐",
+  "en": "Music",
+  "color": "#b5179e"
+ },
+ "Dance": {
+  "zh": "舞蹈",
+  "en": "Dance",
+  "color": "#f15bb5"
+ },
+ "Space": {
+  "zh": "太空",
+  "en": "Space",
+  "color": "#1d3557"
+ },
+ "Tech": {
+  "zh": "科技",
+  "en": "Tech",
+  "color": "#00838f"
+ },
+ "Vehicles": {
+  "zh": "交通工具",
+  "en": "Vehicles",
+  "color": "#6d4c41"
+ },
+ "Gardening": {
+  "zh": "园艺",
+  "en": "Gardening",
+  "color": "#2e7d32"
+ },
+ "Home & DIY": {
+  "zh": "居家 DIY",
+  "en": "Home & DIY",
+  "color": "#ef6c00"
+ },
+ "Fashion": {
+  "zh": "时尚",
+  "en": "Fashion",
+  "color": "#9c27b0"
+ },
+ "Words": {
+  "zh": "语言文字",
+  "en": "Words",
+  "color": "#546e7a"
  }
 };
 

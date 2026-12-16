@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // Runs every 6 hours (GitHub Actions). Asks Claude, with web search, what is trending
 // on TikTok in the US today, and writes 10 trending topics to docs/trending.json.
 // Every installed copy of the app reads that one file.
@@ -16,7 +17,7 @@ export const API_KEY = FOUNDRY ? process.env.FOUNDRY_API_KEY : process.env.ANTHR
 // On Foundry the model is your deployment's name. Azure-hosted deployments support the basic web search version.
 const MODEL = process.env.TRENDS_MODEL || 'claude-sonnet-5-5';
 const SEARCH_TOOL = FOUNDRY ? 'web_search_20250305' : 'web_search_20260318';
-const CATS = ['Nature', 'Crafts', 'Science', 'World', 'History', 'Sports', 'Art', 'Odd jobs', 'Food', 'Gaming', 'Beauty'];
+const CATS = JSON.parse(readFileSync(new URL('./categories.json', import.meta.url), 'utf8'));
 const FIELDS = ['en', 'zh', 'kwEn', 'kwZh', 'hookEn', 'hookZh'];
 export const VIDEO = /^https:\/\/www\.tiktok\.com\/@[A-Za-z0-9._]{1,40}\/video\/\d{8,25}$/;
 export const cleanVideo = (v) => String(v || '').trim().split(/[?#]/)[0];
