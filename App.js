@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
 import Machine from './Machine';
 import { CATS, TOPICS } from './topics';
-import { loadTrends, loadPool, GOLD } from './trends';
+import { loadTrends, loadKeywords, GOLD } from './trends';
 
 const KEY = 'capsule-state-v3';
 const STR = {
@@ -96,7 +96,7 @@ function AppInner() {
       setS(st);
     })();
     loadTrends(today).then(setTrends);
-    loadPool().then(setPool);
+    loadKeywords().then(setPool);
   }, []);
 
   const update = (patch) => setS((cur) => {
@@ -112,15 +112,15 @@ function AppInner() {
   // Each twist is a coin flip between a trending video and an evergreen topic.
   const pick = (st, hotList) => {
     const hot = hotList.filter((x) => !st.seenHot.includes(x.key));
-    // Blind-box draws come from the random video pool; the built-in topics are only a fallback.
+    // Blind-box draws come from the server's keyword library; the built-in topics are only a fallback.
     const source = pool.length ? pool : TOPICS;
     const allowed = source.filter((x) => !st.exclude.includes(x.cat));
-    const unseen = allowed.filter((x) => (x.key ? !st.seenHot.includes(x.key) : !st.recent.includes(x.en)));
+    const unseen = allowed.filter((x) => !st.recent.includes(x.en));
     const base = unseen.length ? unseen : allowed;
     const useHot = hot.length && (Math.random() < 0.5 || !base.length);
-    const pool = useHot ? hot : base;
-    if (!pool.length) return null;
-    return pool[Math.floor(Math.random() * pool.length)];
+    const bag = useHot ? hot : base;
+    if (!bag.length) return null;
+    return bag[Math.floor(Math.random() * bag.length)];
   };
 
   const twist = async () => {
@@ -141,8 +141,9 @@ function AppInner() {
     knob.setValue(0); drop.setValue(0); cardIn.setValue(0);
     update({
       cur: i, done: false, count: S.count + 1,
-      seenHot: i.key ? [i.key, ...S.seenHot].slice(0, 2000) : S.seenHot,
-      recent: i.hot ? S.recent : [i.en, ...S.recent].slice(0, 25),
+      seenHot: i.hot ? [i.key, ...S.seenHot].slice(0, 500) : S.seenHot,
+      // Keywords can come back, but not until many others have been drawn.
+      recent: i.hot ? S.recent : [i.en, ...S.recent].slice(0, Math.max(25, Math.floor((pool.length || TOPICS.length) * 0.8))),
     });
     Animated.sequence([
       Animated.timing(knob, { toValue: 1, duration: 650, easing: Easing.out(Easing.back(1.6)), useNativeDriver: true }),

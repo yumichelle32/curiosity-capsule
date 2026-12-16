@@ -1,0 +1,57 @@
+// Runs once a day (GitHub Actions). Grows the blind-box keyword library:
+// Claude adds everyday, general topics (tennis, baking, birds...); the app opens a live
+// TikTok search for whichever keyword a capsule lands on, so results change every day.
+// No web search is used here, so each run is cheap.
+
+import { readFile, writeFile } from 'node:fs/promises';
+import { callClaude, API_KEY } from './generate-trends.mjs';
+
+const OUT = new URL('../docs/keywords.json', import.meta.url);
+const PER_RUN = Number(process.env.KEYWORDS_PER_RUN || 80);
+const MAX_LIBRARY = 3000;
+const CATS = ['Nature', 'Crafts', 'Science', 'World', 'History', 'Sports', 'Art', 'Odd jobs', 'Food', 'Gaming', 'Beauty'];
+
+const prompt = (n, avoid) => `You fill a "blind box" for Curiosity Capsule, an app that sends people to a live TikTok search for something outside their usual feed.
+
+Give ${n} everyday, general topics, the kind of word anyone knows, at the level of "tennis", "basketball", "baking", "birds", "pottery", "chess", "camping", "jazz", "origami", "volcanoes". One or two words each. Not too specific (no particular teams, people, brands, places or techniques), and not too broad (not just "sports" or "food").
+Spread them evenly across these areas: ${CATS.join(', ')}. Do not repeat any of these: ${avoid.join('; ') || 'none'}.
+Keep everything family-friendly. Skip violence, sexual content, drugs, dangerous stunts and politics.
+
+For each topic give the name, a one-line hook, and the words to type into TikTok search (usually just the topic itself).
+
+Return ONLY a JSON code block, nothing after it:
+\`\`\`json
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"English name","zh":"中文名","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","kwEn":"TikTok search words","kwZh":"中文搜索词"}]}
+\`\`\``;
+
+const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+async function main() {
+  if (!API_KEY) throw new Error('Set ANTHROPIC_API_KEY, or FOUNDRY_API_KEY and FOUNDRY_RESOURCE');
+  let lib = [];
+  try { lib = JSON.parse(await readFile(OUT, 'utf8')).topics || []; } catch (e) {}
+  const seen = new Set(lib.map((t) => norm(t.en)));
+  // Show Claude a random sample of what exists, so new ones don't repeat it.
+  const sample = lib.map((t) => t.en).slice(0, 600);
+  const text = await callClaude(prompt(PER_RUN, sample), 0);
+  const blocks = [...text.matchAll(/```json\s*([\s\S]*?)```/g)];
+  const topics = JSON.parse(blocks.length ? blocks[blocks.length - 1][1] : text).topics || [];
+  const today = new Date().toISOString().slice(0, 10);
+  const fresh = [];
+  for (const t of topics) {
+    if (!CATS.includes(t.cat) || !t.en || !t.zh || !t.kwEn) continue;
+    const k = norm(t.en);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
+    fresh.push({
+      cat: t.cat, en: String(t.en).slice(0, 60), zh: String(t.zh).slice(0, 40),
+      hookEn: String(t.hookEn || '').slice(0, 160), hookZh: String(t.hookZh || '').slice(0, 80),
+      kwEn: String(t.kwEn).slice(0, 80), kwZh: String(t.kwZh || t.zh).slice(0, 40), added: today,
+    });
+  }
+  const all = [...fresh, ...lib].slice(0, MAX_LIBRARY);
+  await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), topics: all }, null, 2) + '\n');
+  console.log(`Added ${fresh.length} new keywords; library now has ${all.length}.`);
+}
+
+main().catch((e) => { console.error(e.message); process.exit(1); });

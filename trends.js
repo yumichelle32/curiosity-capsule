@@ -43,28 +43,28 @@ export async function loadTrends(today, force = false) {
   return cached;
 }
 
-// The random "blind box" pool: real TikTok videos with 500-10k likes, refreshed daily.
-const PCACHE = 'capsule-pool-v1';
-export async function loadPool() {
-  const pick = (data) => ((data && Array.isArray(data.videos)) ? data.videos : [])
-    .filter((v) => v && typeof v.url === 'string' && VIDEO.test(v.url) && CATS[v.cat] && v.en && v.zh)
-    .map((v) => ({
-      cat: v.cat, en: String(v.en), zh: String(v.zh), hookEn: String(v.hookEn || ''), hookZh: String(v.hookZh || ''),
-      kwEn: String(v.kwEn || v.en), kwZh: String(v.kwZh || v.zh), likes: Number(v.likes) || 0,
-      author: String(v.author || ''), videos: [v.url], key: v.url,
+// The blind-box keyword library, grown daily on the server. Each capsule opens a live
+// TikTok search, so the same keyword shows different videos on different days.
+const KCACHE = 'capsule-keywords-v1';
+export async function loadKeywords() {
+  const pick = (data) => ((data && Array.isArray(data.topics)) ? data.topics : [])
+    .filter((t) => t && CATS[t.cat] && t.en && t.zh && t.kwEn)
+    .map((t) => ({
+      cat: t.cat, en: String(t.en), zh: String(t.zh), hookEn: String(t.hookEn || ''), hookZh: String(t.hookZh || ''),
+      kwEn: String(t.kwEn), kwZh: String(t.kwZh || t.zh), key: 'kw:' + String(t.en).toLowerCase(),
     }));
   let cached = [];
-  try { cached = pick(JSON.parse((await AsyncStorage.getItem(PCACHE)) || 'null')); } catch (e) {}
+  try { cached = pick(JSON.parse((await AsyncStorage.getItem(KCACHE)) || 'null')); } catch (e) {}
   if (!TRENDS_URL) return cached;
   try {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 8000);
-    const res = await fetch(TRENDS_URL.replace(/trending\.json$/, 'pool.json') + '?d=' + new Date().toISOString().slice(0, 13), { signal: ctl.signal });
+    const res = await fetch(TRENDS_URL.replace(/trending\.json$/, 'keywords.json') + '?d=' + new Date().toISOString().slice(0, 10), { signal: ctl.signal });
     clearTimeout(timer);
     const data = await res.json();
     const out = pick(data);
     if (out.length) {
-      AsyncStorage.setItem(PCACHE, JSON.stringify(data)).catch(() => {});
+      AsyncStorage.setItem(KCACHE, JSON.stringify(data)).catch(() => {});
       return out;
     }
   } catch (e) {}

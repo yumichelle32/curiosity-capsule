@@ -1,6 +1,6 @@
-name: Daily video pool
+name: Daily keywords
 
-# Finds random niche TikTok videos with 500-10k likes for the blind box.
+# Adds new random niche keywords to the blind-box library every day.
 on:
   schedule:
     - cron: '7 13 * * *'   # every day 13:07 UTC (5:07 AM Pacific)
@@ -10,27 +10,25 @@ permissions:
   contents: write
 
 jobs:
-  pool:
+  keywords:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Build the video pool
+      - name: Add new keywords
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API }}
           FOUNDRY_API_KEY: ${{ secrets.FOUNDRY_API_KEY }}
           FOUNDRY_RESOURCE: ${{ vars.FOUNDRY_RESOURCE }}
           TRENDS_MODEL: ${{ vars.TRENDS_MODEL }}
-          MIN_LIKES: ${{ vars.MIN_LIKES }}
-          MAX_LIKES: ${{ vars.MAX_LIKES }}
-        run: node scripts/build-pool.mjs
+        run: node scripts/build-keywords.mjs
       - name: Commit if changed
         run: |
           git config user.name "trends-bot"
           git config user.email "trends-bot@users.noreply.github.com"
-          git add docs/pool.json
-          git diff --cached --quiet || git commit -m "Video pool $(date -u +%F)"
+          git add docs/keywords.json
+          git diff --cached --quiet || git commit -m "Keywords $(date -u +%F)"
           git pull --rebase
           git push
