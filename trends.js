@@ -41,3 +41,31 @@ export async function loadTrends(today) {
   } catch (e) {}
   return cached;
 }
+
+// Weekly links to real TikTok videos for the evergreen topics, keyed by topic name.
+const VCACHE = 'capsule-videos-v1';
+export async function loadVideos() {
+  const pick = (data) => {
+    const out = {};
+    for (const [k, list] of Object.entries((data && data.videos) || {})) {
+      if (Array.isArray(list)) out[k] = list.filter((v) => typeof v === 'string' && VIDEO.test(v)).slice(0, 3);
+    }
+    return out;
+  };
+  let cached = {};
+  try { cached = pick(JSON.parse((await AsyncStorage.getItem(VCACHE)) || 'null')); } catch (e) {}
+  if (!TRENDS_URL) return cached;
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 6000);
+    const res = await fetch(TRENDS_URL.replace(/trending\.json$/, 'videos.json') + '?w=' + Date.now().toString().slice(0, 6), { signal: ctl.signal });
+    clearTimeout(timer);
+    const data = await res.json();
+    const out = pick(data);
+    if (Object.keys(out).length) {
+      AsyncStorage.setItem(VCACHE, JSON.stringify(data)).catch(() => {});
+      return out;
+    }
+  } catch (e) {}
+  return cached;
+}

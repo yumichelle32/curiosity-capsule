@@ -9,7 +9,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
 import Machine from './Machine';
 import { CATS, TOPICS } from './topics';
-import { loadTrends, GOLD } from './trends';
+import { loadTrends, loadVideos, GOLD } from './trends';
+import VideoPlayer from './VideoPlayer';
 
 const KEY = 'capsule-state-v2';
 const STR = {
@@ -17,7 +18,7 @@ const STR = {
     title: '每日兴趣盲盒', sub: '每天拧一次，开出一个你平时刷不到的话题。',
     streak: '连续天数', opened: '已开话题', closed: '今天的盲盒还没开',
     closedHint: '点一下扭蛋机，看看今天开出什么。', twist: '拧一下',
-    open: (p) => `打开${p}搜索 →`, video: '在 TikTok 看最火的视频 ▶', more: (p) => `在${p}搜更多`, watched: '我看过了', watchedDone: '✓ 已看过',
+    open: (p) => `打开${p}搜索 →`, video: '▶ 看第一个视频', more: (p) => `在${p}搜更多`, watched: '我看过了', watchedDone: '✓ 已看过',
     swap: (n) => `换一个（剩 ${n} 次）`, copy: '复制搜索词', copied: '✓ 已复制',
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '明天再来开下一个。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
@@ -29,7 +30,7 @@ const STR = {
     title: 'Daily curiosity capsule', sub: 'One twist a day. One topic your feed would never show you.',
     streak: 'Day streak', opened: 'Topics opened', closed: "Today's capsule is still closed",
     closedHint: 'Tap the machine and see what comes out.', twist: 'Twist it',
-    open: (p) => `Search on ${p} →`, video: 'Watch the top video on TikTok ▶', more: (p) => `More on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
+    open: (p) => `Search on ${p} →`, video: '▶ Watch the top video', more: (p) => `More on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
     swap: (n) => `Swap (${n} left)`, copy: 'Copy term', copied: '✓ Copied',
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Come back tomorrow for the next one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
@@ -76,6 +77,8 @@ function AppInner() {
   const tenIn = useRef(new Animated.Value(1)).current;
   const [busy, setBusy] = useState(false);
   const [trends, setTrends] = useState([]);
+  const [vids, setVids] = useState({});
+  const [playing, setPlaying] = useState(null);
 
   useEffect(() => {
     (async () => {
@@ -94,6 +97,7 @@ function AppInner() {
       setS(st);
     })();
     loadTrends(today).then(setTrends);
+    loadVideos().then(setVids);
   }, []);
 
   const update = (patch) => setS((cur) => {
@@ -177,18 +181,13 @@ function AppInner() {
     twist(st);
   };
 
-  const t = S.cur;
+  const withVideos = (x) => (x && !x.hot ? { ...x, videos: vids[x.en] || [] } : x);
+  const t = withVideos(S.cur);
   const P = PLATFORMS[S.platform];
 
   // Trending capsules can carry links to real top videos; those open straight in the TikTok app.
-  const openVideo = async (x) => {
-    const id = (x.videos[0].match(/\/video\/(\d+)/) || [])[1];
-    const urls = Platform.OS === 'web' || !id ? [x.videos[0]] : [`snssdk1233://aweme/detail/${id}`, x.videos[0]];
-    for (const url of urls) {
-      try { await Linking.openURL(url); return; } catch (e) {}
-    }
-    openIt(x);
-  };
+  // Capsules with real video links play the first video right inside the app.
+  const openVideo = (x) => setPlaying(x);
 
   const openIt = async (x = t) => {
     // On desktop there is no phone app to deep-link into, so only web links are used.
@@ -309,7 +308,7 @@ function AppInner() {
         {S.batch && (
           <Animated.View style={[box, { marginTop: 18, opacity: tenIn }]}>
             <Text style={[st.h3, { color: C.ink }]}>{L.tenTitle}</Text>
-            {S.batch.map((x, i) => {
+            {S.batch.map(withVideos).map((x, i) => {
               const seenIt = S.batchDone.includes(x.en);
               return (
                 <View key={x.en} style={[st.tenRow, i > 0 && { borderTopWidth: 1, borderColor: C.line + '33' }]}>
@@ -370,6 +369,8 @@ function AppInner() {
           ))}
         </View>
       </ScrollView>
+      <VideoPlayer topic={playing} lang={S.lang} onClose={() => setPlaying(null)}
+        onSearch={() => { const p = playing; setPlaying(null); openIt(p); }} />
     </SafeAreaView>
   );
 }

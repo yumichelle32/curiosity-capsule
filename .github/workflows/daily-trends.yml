@@ -29,4 +29,5 @@ jobs:
           git config user.email "trends-bot@users.noreply.github.com"
           git add docs/trending.json
           git diff --cached --quiet || git commit -m "Trending capsules $(date -u +%F)"
+          git pull --rebase
           git push

@@ -12,14 +12,14 @@ const FOUNDRY = !!process.env.FOUNDRY_API_KEY;
 const API_URL = FOUNDRY
   ? `https://${process.env.FOUNDRY_RESOURCE}.services.ai.azure.com/anthropic/v1/messages`
   : 'https://api.anthropic.com/v1/messages';
-const API_KEY = FOUNDRY ? process.env.FOUNDRY_API_KEY : process.env.ANTHROPIC_API_KEY;
+export const API_KEY = FOUNDRY ? process.env.FOUNDRY_API_KEY : process.env.ANTHROPIC_API_KEY;
 // On Foundry the model is your deployment's name. Azure-hosted deployments support the basic web search version.
 const MODEL = process.env.TRENDS_MODEL || 'claude-sonnet-5-5';
 const SEARCH_TOOL = FOUNDRY ? 'web_search_20250305' : 'web_search_20260318';
 const CATS = ['Nature', 'Crafts', 'Science', 'World', 'History', 'Sports', 'Art', 'Odd jobs', 'Food', 'Gaming', 'Beauty'];
 const FIELDS = ['en', 'zh', 'kwEn', 'kwZh', 'hookEn', 'hookZh'];
-const VIDEO = /^https:\/\/www\.tiktok\.com\/@[A-Za-z0-9._]{1,40}\/video\/\d{8,25}$/;
-const cleanVideo = (v) => String(v || '').trim().split(/[?#]/)[0];
+export const VIDEO = /^https:\/\/www\.tiktok\.com\/@[A-Za-z0-9._]{1,40}\/video\/\d{8,25}$/;
+export const cleanVideo = (v) => String(v || '').trim().split(/[?#]/)[0];
 
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); // YYYY-MM-DD
 
@@ -37,8 +37,8 @@ Return ONLY a JSON code block, nothing after it, in exactly this shape:
 {"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
 \`\`\``;
 
-async function callClaude() {
-  const messages = [{ role: 'user', content: PROMPT }];
+export async function callClaude(prompt = PROMPT, maxUses = 15) {
+  const messages = [{ role: 'user', content: prompt }];
   for (let turn = 0; turn < 5; turn++) {
     const res = await fetch(API_URL, {
       method: 'POST',
@@ -50,7 +50,7 @@ async function callClaude() {
       body: JSON.stringify({
         model: MODEL,
         max_tokens: 6000,
-        tools: [{ type: SEARCH_TOOL, name: 'web_search', max_uses: 15 }],
+        tools: [{ type: SEARCH_TOOL, name: 'web_search', max_uses: maxUses }],
         messages,
       }),
     });
