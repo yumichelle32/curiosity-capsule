@@ -5,19 +5,46 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 // Plays a TikTok video inside the app with TikTok's official embed player.
 const idOf = (url) => (url.match(/\/video\/(\d+)/) || [])[1];
 
+// Some videos can't be played outside TikTok (creator, region or music-rights settings).
+// This watches the embedded player and reports when it shows "unavailable".
+const WATCH_UNAVAILABLE = `
+  (function () {
+    var n = 0;
+    var t = setInterval(function () {
+      n++;
+      var txt = (document.body && document.body.innerText) || '';
+      if (/currently unavailable|isn't available|not available/i.test(txt)) {
+        clearInterval(t);
+        window.ReactNativeWebView && window.ReactNativeWebView.postMessage('unavailable');
+      }
+      if (n > 40) clearInterval(t);
+    }, 250);
+  })();
+  true;
+`;
+
 let WebView = null;
 if (Platform.OS !== 'web') WebView = require('react-native-webview').WebView;
 
 export default function VideoPlayer({ topic, lang, onClose, onSearch }) {
   const [i, setI] = useState(0);
+  const [dead, setDead] = useState([]);
   const { width, height } = useWindowDimensions();
-  useEffect(() => setI(0), [topic]);
+  useEffect(() => { setI(0); setDead([]); }, [topic]);
   if (!topic) return null;
   const list = topic.videos || [];
   const url = list[i];
   const id = url && idOf(url);
   const zh = lang === 'zh';
   const w = Math.min(width - 24, (height - 220) * (9 / 16));
+  // Skip to the next video that hasn't failed; if every one failed, hand over to TikTok search.
+  const skip = () => {
+    const failed = [...dead, i];
+    setDead(failed);
+    const next = list.findIndex((_, k) => !failed.includes(k));
+    if (next >= 0) setI(next);
+    else onSearch();
+  };
   const openInTikTok = async () => {
     try { await Linking.openURL(`snssdk1233://aweme/detail/${id}`); } catch (e) { Linking.openURL(url).catch(() => {}); }
   };
@@ -39,6 +66,8 @@ export default function VideoPlayer({ topic, lang, onClose, onSearch }) {
               allowsInlineMediaPlayback
               mediaPlaybackRequiresUserAction={false}
               style={{ backgroundColor: '#000' }}
+              injectedJavaScript={WATCH_UNAVAILABLE}
+              onMessage={(e) => e.nativeEvent.data === 'unavailable' && skip()}
               // Taps on links inside the player go to the TikTok app or browser, not inside this view.
               onShouldStartLoadWithRequest={(r) => r.url.includes('/player/') || r.url === 'about:blank' || (Linking.openURL(r.url).catch(() => {}), false)}
             />
