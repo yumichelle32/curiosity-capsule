@@ -10,7 +10,6 @@ import * as Clipboard from 'expo-clipboard';
 import Machine from './Machine';
 import { CATS, TOPICS } from './topics';
 import { loadTrends, loadVideos, GOLD } from './trends';
-import VideoPlayer from './VideoPlayer';
 
 const KEY = 'capsule-state-v3';
 const STR = {
@@ -18,7 +17,7 @@ const STR = {
     title: '每日兴趣盲盒', sub: '拧一下，开出一个你平时刷不到的东西。',
     streak: '连续天数', opened: '已开话题', closed: '今天的盲盒还没开',
     closedHint: '点一下扭蛋机，看看开出什么。', twist: '拧一下',
-    open: (p) => `打开${p}搜索 →`, video: '▶ 看第一个视频', more: (p) => `在${p}搜更多`, watched: '我看过了', watchedDone: '✓ 已看过',
+    open: (p) => `打开${p}搜索 →`, video: '▶ 在 TikTok 看这个视频', more: (p) => `在${p}搜更多`, watched: '我看过了', watchedDone: '✓ 已看过',
     again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: '今天的 50 次用完了，明天再来。', copy: '复制搜索词', copied: '✓ 已复制',
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
@@ -29,7 +28,7 @@ const STR = {
     title: 'Daily curiosity capsule', sub: 'Twist it. Get something your feed would never show you.',
     streak: 'Day streak', opened: 'Topics opened', closed: "Today's capsule is still closed",
     closedHint: 'Tap the machine and see what comes out.', twist: 'Twist it',
-    open: (p) => `Search on ${p} →`, video: '▶ Watch the top video', more: (p) => `More on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
+    open: (p) => `Search on ${p} →`, video: '▶ Watch it on TikTok', more: (p) => `More on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
     again: (n) => `Twist another (${n} left today)`, limit: "You've used all 50 twists today. Come back tomorrow.", copy: 'Copy term', copied: '✓ Copied',
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
@@ -78,7 +77,6 @@ function AppInner() {
   const [busy, setBusy] = useState(false);
   const [trends, setTrends] = useState([]);
   const [vids, setVids] = useState({});
-  const [playing, setPlaying] = useState(null);
   const lastRefresh = useRef(0);
 
   useEffect(() => {
@@ -157,7 +155,23 @@ function AppInner() {
 
   // Trending capsules can carry links to real top videos; those open straight in the TikTok app.
   // Capsules with real video links play the first video right inside the app.
-  const openVideo = (x) => setPlaying(x);
+  const openVideo = async (x) => {
+    const url = x.videos[0];
+    const id = (url.match(/\/video\/(\d+)/) || [])[1];
+    // Straight into the TikTok app on that video; the web page is only the fallback.
+    const urls = Platform.OS === 'web' || !id ? [url] : [`snssdk1233://aweme/detail/${id}`, url];
+    for (const u of urls) {
+      try { await Linking.openURL(u); return; } catch (e) {}
+    }
+    openIt(x);
+  };
+
+  // Tapping anywhere on the capsule card does its main action.
+  const go = () => {
+    if (!t) return;
+    if (t.videos?.length) openVideo(t); else openIt();
+    markDone();
+  };
 
   const openIt = async (x = t) => {
     // On desktop there is no phone app to deep-link into, so only web links are used.
@@ -238,6 +252,7 @@ function AppInner() {
             </View>
           ) : (
             <View>
+              <Pressable onPress={go} accessibilityRole="button" style={({ pressed }) => pressed && { opacity: 0.6 }}>
               <View style={[st.row, { gap: 8 }]}>
                 {t.hot && <View style={[st.tag, { backgroundColor: GOLD }]}><Text style={[st.tagT, { color: '#1b1f3b' }]}>{L.hot}</Text></View>}
                 <View style={[st.tag, { backgroundColor: CATS[t.cat].color }]}><Text style={st.tagT}>{cat(t.cat)}</Text></View>
@@ -245,13 +260,14 @@ function AppInner() {
               <Text style={[st.topic, { color: C.ink }]}>{S.lang === 'zh' ? t.zh : t.en}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{S.lang === 'zh' ? t.hookZh : t.hookEn}</Text>
               <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(t)}</Text>
+              </Pressable>
               {t.videos?.length ? (
                 <>
-                  <Pressable onPress={() => openVideo(t)} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.video}</Text></Pressable>
+                  <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.video}</Text></Pressable>
                   <Pressable onPress={() => openIt()} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.more(P.name)}</Text></Pressable>
                 </>
               ) : (
-                <Pressable onPress={() => openIt()} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
+                <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
               )}
               <View style={st.row}>
                 <Pressable onPress={markDone} style={[btn, st.flex, S.done && st.green]}>
@@ -309,8 +325,6 @@ function AppInner() {
           ))}
         </View>
       </ScrollView>
-      <VideoPlayer topic={playing} lang={S.lang} onClose={() => setPlaying(null)}
-        onSearch={() => { const p = playing; setPlaying(null); openIt(p); }} />
     </SafeAreaView>
   );
 }
