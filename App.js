@@ -12,13 +12,16 @@ import { CATS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
 
 const KEY = 'capsule-state-v3';
+// TESTING: raised from 50 so the app can be tested freely. Set back to 50 before release.
+const DAILY_LIMIT = 500;
+
 const STR = {
   zh: {
     title: '每日兴趣盲盒', sub: '拧一下，开出一个你平时刷不到的东西。',
     streak: '连续天数', opened: '已开话题', closed: '今天的盲盒还没开',
     closedHint: '点一下扭蛋机，看看开出什么。', twist: '拧一下',
     open: (p) => `打开${p}搜索 →`, video: '▶ 在 TikTok 看这个视频', more: (p) => `在${p}搜更多`, watched: '我看过了', watchedDone: '✓ 已看过',
-    again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: '今天的 50 次用完了，明天再来。', copy: '复制搜索词', copied: '✓ 已复制',
+    again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: `今天的 ${DAILY_LIMIT} 次用完了，明天再来。`, copy: '复制搜索词', copied: '✓ 已复制',
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
@@ -29,7 +32,7 @@ const STR = {
     streak: 'Day streak', opened: 'Topics opened', closed: "Today's capsule is still closed",
     closedHint: 'Tap the machine and see what comes out.', twist: 'Twist it',
     open: (p) => `Search on ${p} →`, video: '▶ Watch it on TikTok', more: (p) => `More on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
-    again: (n) => `Twist another (${n} left today)`, limit: "You've used all 50 twists today. Come back tomorrow.", copy: 'Copy term', copied: '✓ Copied',
+    again: (n) => `Twist another (${n} left today)`, limit: `You've used all ${DAILY_LIMIT} twists today. Come back tomorrow.`, copy: 'Copy term', copied: '✓ Copied',
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
@@ -47,7 +50,6 @@ const PLATFORMS = {
 const dayKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-const DAILY_LIMIT = 50;
 
 // Every video of every trending topic is its own gold capsule.
 const hotCapsules = (trends) => trends.flatMap((t) =>
@@ -297,7 +299,7 @@ function AppInner() {
               <Pressable onPress={() => twist()} disabled={left <= 0 || busy} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}>
                 <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.again(left)}</Text>
               </Pressable>
-              <Text style={[st.small, { color: C.soft, marginTop: 12 }]}>{S.done ? L.tipAfter : L.tipBefore}</Text>
+              <Text style={[st.small, { color: C.soft, marginTop: 12 }]}>{left <= 0 ? '' : S.done ? L.tipAfter : L.tipBefore}</Text>
             </View>
           )}
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
