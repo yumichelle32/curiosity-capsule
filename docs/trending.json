@@ -1,129 +1,118 @@
 {
-  "date": "2026-12-15",
-  "generatedAt": "2026-12-16T06:42:21.599Z",
+  "date": "2026-12-16",
+  "generatedAt": "2026-12-16T17:27:17.734Z",
   "topics": [
     {
-      "cat": "Art",
-      "en": "Panem Forever Lip-Sync",
-      "zh": "Panem 永远忠诚",
-      "kwEn": "panem today panem tomorrow panem forever",
-      "kwZh": "饥饿游戏 Panem 口型",
-      "hookEn": "People deadpan the Hunger Games loyalty chant at work or school, as if someone is watching them.",
-      "hookZh": "大家在上班上课时一脸严肃地念《饥饿游戏》的效忠口号,假装有人在监视。",
-      "source": "https://www.alternet.org/alternet-exclusives/hunger-games-ticktok/",
+      "cat": "Film & TV",
+      "en": "Doomsday movie interview meme",
+      "zh": "《末日》电影采访梗",
+      "kwEn": "Avengers Doomsday interview funny",
+      "kwZh": "复联 末日 采访 搞笑",
+      "hookEn": "Awkward and chaotic cast interview clips from the new Avengers movie are being remixed into a fresh meme.",
+      "hookZh": "新复联电影主创的尴尬又混乱的采访片段被做成了最新的梗。",
+      "source": "https://virlo.ai/trends",
       "videos": [
-        "https://www.tiktok.com/@peacock/video/7717442928280489229"
-      ]
-    },
-    {
-      "cat": "Art",
-      "en": "Avril \"I'm With You\" Slow-Mo",
-      "zh": "艾薇儿慢动作对口型",
-      "kwEn": "I'm with you Avril Lavigne trend",
-      "kwZh": "艾薇儿 I'm With You 慢动作",
-      "hookEn": "Slow, sincere lip-syncs of the 2002 hit while kids, pets and coworkers cause chaos behind the singer.",
-      "hookZh": "认真慢动作对口型 2002 年的名曲,背后孩子、宠物和同事一片混乱。",
-      "source": "https://newengen.com/insights/tiktok-trends/",
-      "videos": [
-        "https://www.tiktok.com/@avrillavigne/video/7708073216161434893",
-        "https://www.tiktok.com/@captaintoddb/video/7710334198871117064",
-        "https://www.tiktok.com/@captaintoddb/video/7715528905448361223"
+        "https://www.tiktok.com/@kalildogg/video/7715567741981281550",
+        "https://www.tiktok.com/@entertainmenttonight/video/7718514510121700621"
       ]
     },
     {
       "cat": "Gaming",
-      "en": "Huss Huss Huss Locked In",
-      "zh": "Huss Huss 专注梗",
+      "en": "Huss Huss Huss: locked in",
+      "zh": "“Huss Huss Huss”专注挑战",
       "kwEn": "huss huss huss locked in",
-      "kwZh": "huss huss 专注 梗",
-      "hookEn": "A chant from a Roblox-style animation that students, gym-goers and dogs use to say they're the only one locked in.",
-      "hookZh": "来自类 Roblox 动画的口头禅,学生、健身党甚至狗狗都用它宣告自己最专注。",
+      "kwZh": "huss huss huss 专注",
+      "hookEn": "A Roblox-style animation line, \"nobody is locked in except me\", turns into a chant for showing off your focus.",
+      "hookZh": "源自Roblox风格动画的台词“这个镇上只有我进入状态”，成了展示专注力的口号。",
       "source": "https://newengen.com/insights/tiktok-trends/",
-      "videos": [
-        "https://www.tiktok.com/@matheogoose/video/7710009307680525598",
-        "https://www.tiktok.com/@mr_lindsay_sped/video/7712966781530426638",
-        "https://www.tiktok.com/@cosmic_252/video/7624985512109034765"
-      ]
+      "videos": []
     },
     {
-      "cat": "Sports",
-      "en": "Copy the Monkey Challenge",
+      "cat": "Comedy",
+      "en": "Copy the Monkey challenge",
       "zh": "模仿猴子挑战",
-      "kwEn": "copy the monkey challenge Mambo No 5",
-      "kwZh": "模仿玩具猴 Mambo No.5",
-      "hookEn": "Groups toss a stuffed monkey or Elf on the Shelf to Mambo No. 5 and everyone copies how it lands.",
-      "hookZh": "大家把毛绒猴或圣诞小精灵抛出去,随着 Mambo No. 5 模仿它落地的姿势。",
-      "source": "https://newengen.com/insights/tiktok-trends/",
+      "kwEn": "copy the monkey challenge",
+      "kwZh": "模仿猴子 挑战",
+      "hookEn": "Groups toss a stuffed monkey or an Elf on the Shelf and everyone must copy exactly how it lands.",
+      "hookZh": "大家抛出毛绒猴子或圣诞精灵玩偶，然后所有人必须模仿它落地的姿势。",
+      "source": "https://newengen.com/tiktok-trends/",
       "videos": []
-    },
-    {
-      "cat": "Art",
-      "en": "Boom Clap Confetti Pop",
-      "zh": "Boom Clap 彩带爆破",
-      "kwEn": "boom clap confetti pop trend",
-      "kwZh": "Boom Clap 彩带 对口型特效",
-      "hookEn": "A CapCut lip-sync effect where confetti bursts on the beat. It's easy to make and satisfying to watch.",
-      "hookZh": "用剪映模板做的踩点对口型特效,彩带随节拍炸开,简单又解压。",
-      "source": "https://www.tiktok.com/discover/boom-trend",
-      "videos": [
-        "https://www.tiktok.com/@z6dos3/video/7690825161808874782"
-      ]
     },
     {
       "cat": "Sports",
-      "en": "Kung Fu Water Bottle Balance",
-      "zh": "功夫水瓶平衡挑战",
-      "kwEn": "kung fu water bottle challenge",
-      "kwZh": "功夫 水瓶 挑战",
-      "hookEn": "Couples and families balance or kick water bottles to a kung fu soundtrack, and the bottles don't always survive.",
-      "hookZh": "情侣和家人随着功夫配乐平衡或踢水瓶,结果常常翻车。",
-      "source": "https://newengen.com/insights/tiktok-trends/",
-      "videos": [
-        "https://www.tiktok.com/@sheerluxe/video/7714028739394309398"
-      ]
-    },
-    {
-      "cat": "Beauty",
-      "en": "Wearing vs Styling Outfits",
-      "zh": "穿 vs 搭配对比",
-      "kwEn": "wearing vs styling outfit",
-      "kwZh": "穿衣 vs 搭配 对比",
-      "hookEn": "Same clothes, two looks: a before-and-after format that has racked up tens of millions of views.",
-      "hookZh": "同一件衣服两种穿法,前后对比的形式已经收获数千万播放。",
-      "source": "https://virlo.ai/trending/memes",
+      "en": "Kung Fu bottle stacking",
+      "zh": "功夫叠水瓶",
+      "kwEn": "kung fu fighting bottle stack",
+      "kwZh": "功夫 叠水瓶 挑战",
+      "hookEn": "Friends and families take turns stacking water bottles upside down, then back away with dramatic kung fu moves.",
+      "hookZh": "朋友和家人轮流把水瓶倒着叠起来，然后做出夸张的功夫动作后退。",
+      "source": "https://newengen.com/tiktok-trends/",
       "videos": []
     },
     {
-      "cat": "Food",
-      "en": "Diet Coke Advent Countdown",
-      "zh": "健怡可乐倒数日历",
-      "kwEn": "Diet Coke advent calendar",
-      "kwZh": "健怡可乐 降临节日历",
-      "hookEn": "A daily advent-calendar series built around Diet Coke. Its Day 2 post passed 1.3M views.",
-      "hookZh": "围绕健怡可乐的每日降临节倒数系列,第二天的视频就超过 130 万播放。",
+      "cat": "Dance",
+      "en": "Housewife choreography",
+      "zh": "《Housewife》舞蹈",
+      "kwEn": "housewife Tate McRae dance",
+      "kwZh": "Housewife Tate McRae 舞蹈",
+      "hookEn": "A confident, catchy dance set to Tate McRae's song \"Housewife\" is peaking, with hundreds of thousands of videos.",
+      "hookZh": "配合Tate McRae的《Housewife》的自信舞蹈正处于热度高峰，已有数十万条视频。",
+      "source": "https://www.socialpilot.co/blog/tiktok-trends",
+      "videos": []
+    },
+    {
+      "cat": "Home & DIY",
+      "en": "Elf on the Shelf ideas",
+      "zh": "圣诞精灵玩偶创意",
+      "kwEn": "elf on the shelf ideas",
+      "kwZh": "圣诞精灵 Elf on the Shelf 创意",
+      "hookEn": "Parents share elaborate daily elf setups, and the top clips have tens of millions of views.",
+      "hookZh": "家长们分享每天花样百出的圣诞精灵布置，热门视频播放量达数千万。",
       "source": "https://virlo.ai/trends",
       "videos": []
     },
     {
-      "cat": "Odd jobs",
-      "en": "\"But I'm Also…\" Job Reveal",
-      "zh": "“但我还是…”职业反转",
-      "kwEn": "but I'm also trend",
-      "kwZh": "but I'm also 职业 趋势",
-      "hookEn": "Someone names their day job, then flashes all the other roles and talents they also have.",
-      "hookZh": "先报出自己的本职工作,再闪现一连串你想不到的另一重身份和才能。",
-      "source": "https://www.epidemicsound.com/blog/latest-tiktok-trends/",
+      "cat": "Psychology",
+      "en": "Losing our baby faces",
+      "zh": "我们的婴儿脸正在消失",
+      "kwEn": "losing our baby faces together",
+      "kwZh": "一起失去婴儿肥 变老 对比",
+      "hookEn": "Friends, couples and families compare old and new photos and joke about growing out of their baby faces together.",
+      "hookZh": "朋友、情侣和家人对比新旧照片，调侃大家一起告别婴儿脸。",
+      "source": "https://virlo.ai/trends",
       "videos": []
     },
     {
-      "cat": "Crafts",
-      "en": "Brr Basket Gifting",
-      "zh": "寒冬礼物篮",
-      "kwEn": "brr basket",
-      "kwZh": "Brr basket 冬日礼物篮",
-      "hookEn": "People pack cozy winter-themed gift baskets and show off every item inside.",
-      "hookZh": "大家把保暖舒适的冬日小物装进礼物篮,逐一展示。",
-      "source": "https://www.socialpilot.co/blog/tiktok-trends",
+      "cat": "Music",
+      "en": "Avril Lavigne slow-motion trend",
+      "zh": "艾薇儿慢动作模仿",
+      "kwEn": "Avril Lavigne I'm With You slow motion",
+      "kwZh": "艾薇儿 I'm With You 慢动作",
+      "hookEn": "People recreate the moody \"I'm With You\" music video in slow motion.",
+      "hookZh": "大家用慢动作重现艾薇儿《I'm With You》MV 里忧郁的画面。",
+      "source": "https://virlo.ai/trends",
+      "videos": []
+    },
+    {
+      "cat": "Beauty",
+      "en": "Glow-up recognition trend",
+      "zh": "“你还认得我吗”蜕变",
+      "kwEn": "tell me baby do you recognize me glow up",
+      "kwZh": "蜕变 变美 前后对比",
+      "hookEn": "Creators show a dramatic before-and-after glow-up set to a song asking if you still recognize them.",
+      "hookZh": "创作者配合“你还认得我吗”的歌曲，展示前后反差巨大的蜕变。",
+      "source": "https://virlo.ai/trends",
+      "videos": []
+    },
+    {
+      "cat": "Money",
+      "en": "Holiday shopping cha-ching",
+      "zh": "节日购物刷卡声",
+      "kwEn": "how my life sounds when I leave the house",
+      "kwZh": "出门购物 刷卡声 节日",
+      "hookEn": "A credit-card swipe sound becomes a punchline for showing off everything bought this holiday season.",
+      "hookZh": "刷卡的声音成了笑点，大家用它来晒节日期间买的所有东西。",
+      "source": "https://later.com/blog/tiktok-trends/",
       "videos": []
     }
   ]
