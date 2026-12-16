@@ -105,6 +105,66 @@ export const CATS = {
   "zh": "语言文字",
   "en": "Words",
   "color": "#546e7a"
+ },
+ "News": {
+  "zh": "社会新闻",
+  "en": "News",
+  "color": "#37474f"
+ },
+ "Money": {
+  "zh": "经济理财",
+  "en": "Money",
+  "color": "#2e7d5b"
+ },
+ "Health": {
+  "zh": "健康",
+  "en": "Health",
+  "color": "#d32f2f"
+ },
+ "Psychology": {
+  "zh": "心理学",
+  "en": "Psychology",
+  "color": "#8e24aa"
+ },
+ "Environment": {
+  "zh": "环境",
+  "en": "Environment",
+  "color": "#43a047"
+ },
+ "Architecture": {
+  "zh": "建筑",
+  "en": "Architecture",
+  "color": "#795548"
+ },
+ "Film & TV": {
+  "zh": "影视",
+  "en": "Film & TV",
+  "color": "#c62828"
+ },
+ "Books": {
+  "zh": "书籍",
+  "en": "Books",
+  "color": "#5d4037"
+ },
+ "Learning": {
+  "zh": "学习",
+  "en": "Learning",
+  "color": "#1565c0"
+ },
+ "Business": {
+  "zh": "商业",
+  "en": "Business",
+  "color": "#455a64"
+ },
+ "Travel": {
+  "zh": "旅行",
+  "en": "Travel",
+  "color": "#0277bd"
+ },
+ "Comedy": {
+  "zh": "喜剧",
+  "en": "Comedy",
+  "color": "#f9a825"
  }
 };
 

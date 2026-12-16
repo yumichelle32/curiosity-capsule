@@ -8,7 +8,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { callClaude, API_KEY } from './generate-trends.mjs';
 
 const OUT = new URL('../docs/keywords.json', import.meta.url);
-const PER_RUN = Number(process.env.KEYWORDS_PER_RUN || 80);
+const PER_RUN = Number(process.env.KEYWORDS_PER_RUN || 100);
 const MAX_LIBRARY = 3000;
 const CATS = JSON.parse(readFileSync(new URL('./categories.json', import.meta.url), 'utf8'));
 
@@ -17,6 +17,7 @@ const prompt = (n, avoid) => `You fill a "blind box" for Curiosity Capsule, an a
 Give ${n} everyday, general topics, the kind of word anyone knows, at the level of "tennis", "basketball", "baking", "birds", "pottery", "chess", "camping", "jazz", "origami", "volcanoes". One or two words each. Not too specific (no particular teams, people, brands, places or techniques), and not too broad (not just "sports" or "food").
 Spread them evenly across these areas: ${CATS.join(', ')}. Do not repeat any of these: ${avoid.join('; ') || 'none'}.
 Keep everything family-friendly. Skip violence, sexual content, drugs, dangerous stunts and politics.
+For News, think breaking news and everyday society news at the level of a subject ("breaking news", "local news", "weather alerts", "community heroes", "consumer news", "traffic"): no parties, politicians, elections or campaigns, and no specific tragedy or crime.
 
 For each topic give the name, a one-line hook, and the words to type into TikTok search (usually just the topic itself).
 
