@@ -15,7 +15,7 @@ function clean(data, today) {
   if (!(age >= -1 && age <= 2)) return []; // stale or bogus date
   return data.topics
     .filter((t) => t && CATS[t.cat] && FIELDS.every((f) => typeof t[f] === 'string' && t[f].length > 0 && t[f].length < 200))
-    .slice(0, 5)
+    .slice(0, 12)
     .map((t) => ({
       ...Object.fromEntries(['cat', ...FIELDS].map((k) => [k, t[k]])),
       videos: Array.isArray(t.videos) ? t.videos.filter((v) => typeof v === 'string' && VIDEO.test(v)).slice(0, 3) : [],
@@ -23,14 +23,15 @@ function clean(data, today) {
     }));
 }
 
-export async function loadTrends(today) {
+// force: skip any cached copy and ask the server for the newest list.
+export async function loadTrends(today, force = false) {
   let cached = [];
   try { cached = clean(JSON.parse((await AsyncStorage.getItem(CACHE)) || 'null'), today); } catch (e) {}
   if (!TRENDS_URL) return cached;
   try {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 6000);
-    const res = await fetch(`${TRENDS_URL}?d=${today}`, { signal: ctl.signal });
+    const res = await fetch(`${TRENDS_URL}?${force ? 't=' + Date.now() : 'd=' + today}`, { signal: ctl.signal, cache: force ? 'no-store' : 'default' });
     clearTimeout(timer);
     const data = await res.json();
     const list = clean(data, today);

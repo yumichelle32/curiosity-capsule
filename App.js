@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Animated, Easing, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View,
   useColorScheme, useWindowDimensions,
@@ -12,31 +12,29 @@ import { CATS, TOPICS } from './topics';
 import { loadTrends, loadVideos, GOLD } from './trends';
 import VideoPlayer from './VideoPlayer';
 
-const KEY = 'capsule-state-v2';
+const KEY = 'capsule-state-v3';
 const STR = {
   zh: {
-    title: '每日兴趣盲盒', sub: '每天拧一次，开出一个你平时刷不到的话题。',
+    title: '每日兴趣盲盒', sub: '拧一下，开出一个你平时刷不到的东西。',
     streak: '连续天数', opened: '已开话题', closed: '今天的盲盒还没开',
-    closedHint: '点一下扭蛋机，看看今天开出什么。', twist: '拧一下',
+    closedHint: '点一下扭蛋机，看看开出什么。', twist: '拧一下',
     open: (p) => `打开${p}搜索 →`, video: '▶ 看第一个视频', more: (p) => `在${p}搜更多`, watched: '我看过了', watchedDone: '✓ 已看过',
-    swap: (n) => `换一个（剩 ${n} 次）`, copy: '复制搜索词', copied: '✓ 已复制',
-    tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '明天再来开下一个。',
+    again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: '今天的 50 次用完了，明天再来。', copy: '复制搜索词', copied: '✓ 已复制',
+    tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
-    search: '搜索词', hot: '今日热点',
-    ten: '开十个', tenSub: '5 个新东西 + 5 个今日热点', tenTitle: '今天的十连', tenUsed: '今天的十连已经开过了，明天再来。', go: '去看', fewHot: '今天的热点还没到齐，空位用新东西补上了。', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', copiedHint: '搜索词已复制，没跳到搜索页的话，在搜索框里粘贴就行。', allOut: '能开的话题都开完了，放开几个类别试试。',
+    search: '搜索词', hot: '今日热门视频', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', copiedHint: '搜索词已复制，没跳到搜索页的话，在搜索框里粘贴就行。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
-    title: 'Daily curiosity capsule', sub: 'One twist a day. One topic your feed would never show you.',
+    title: 'Daily curiosity capsule', sub: 'Twist it. Get something your feed would never show you.',
     streak: 'Day streak', opened: 'Topics opened', closed: "Today's capsule is still closed",
     closedHint: 'Tap the machine and see what comes out.', twist: 'Twist it',
     open: (p) => `Search on ${p} →`, video: '▶ Watch the top video', more: (p) => `More on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
-    swap: (n) => `Swap (${n} left)`, copy: 'Copy term', copied: '✓ Copied',
-    tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Come back tomorrow for the next one.',
+    again: (n) => `Twist another (${n} left today)`, limit: "You've used all 50 twists today. Come back tomorrow.", copy: 'Copy term', copied: '✓ Copied',
+    tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
-    search: 'Search', hot: 'Trending today',
-    ten: 'Open 10', tenSub: '5 new things + 5 trending today', tenTitle: "Today's 10-pack", tenUsed: 'You opened your 10-pack today. Come back tomorrow.', go: 'Watch', fewHot: "Not enough trends today, so new topics fill the gaps.", openFail: "Couldn't open it. The search term is copied, paste it in the app.", copiedHint: 'Search term copied. If the app opens on its home screen, paste it into search.', allOut: 'Nothing left to open. Turn a few categories back on.',
+    search: 'Search', hot: 'Trending video', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", copiedHint: 'Search term copied. If the app opens on its home screen, paste it into search.', allOut: 'Nothing left to open. Turn a few categories back on.',
   },
 };
 
@@ -50,13 +48,16 @@ const PLATFORMS = {
 const dayKey = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
-const seeded = (seed) => {
-  let s = seed % 2147483647 || 7;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-};
+const DAILY_LIMIT = 50;
+
+// Every video of every trending topic is its own gold capsule.
+const hotCapsules = (trends) => trends.flatMap((t) =>
+  t.videos?.length
+    ? t.videos.map((v, i) => ({ ...t, key: v, videos: [v, ...t.videos.filter((_, j) => j !== i)] }))
+    : [{ ...t, key: 'topic:' + t.en }]);
 
 const initial = (today) => ({
-  date: today, cur: null, prev: null, rerolls: 0, done: false, hist: [], batch: null, batchDone: [],
+  date: today, cur: null, count: 0, done: false, hist: [], seenHot: [], recent: [],
   exclude: ['Food', 'Gaming', 'Beauty'], platform: 'tiktok', lang: null,
 });
 
@@ -74,11 +75,11 @@ function AppInner() {
   const knob = useRef(new Animated.Value(0)).current;
   const drop = useRef(new Animated.Value(0)).current;
   const cardIn = useRef(new Animated.Value(1)).current;
-  const tenIn = useRef(new Animated.Value(1)).current;
   const [busy, setBusy] = useState(false);
   const [trends, setTrends] = useState([]);
   const [vids, setVids] = useState({});
   const [playing, setPlaying] = useState(null);
+  const lastRefresh = useRef(0);
 
   useEffect(() => {
     (async () => {
@@ -87,7 +88,7 @@ function AppInner() {
         const raw = await AsyncStorage.getItem(KEY);
         if (raw) st = { ...st, ...JSON.parse(raw) };
       } catch (e) {}
-      if (st.date !== today) st = { ...st, date: today, cur: null, prev: null, rerolls: 0, done: false, batch: null, batchDone: [] };
+      if (st.date !== today) st = { ...st, date: today, cur: null, count: 0, done: false };
       if (!st.lang) {
         const loc = Intl.DateTimeFormat().resolvedOptions().locale || 'en';
         st.lang = loc.startsWith('zh') ? 'zh' : 'en';
@@ -110,75 +111,44 @@ function AppInner() {
   const L = STR[S.lang];
   const cat = (k) => CATS[k][S.lang];
 
-  // Half of today's twists land on a gold "trending today" capsule when there is one.
-  const pick = (st) => {
-    const seen = new Set(st.hist.map((h) => h.en));
-    const usable = (list) => {
-      const ok = list.filter((x) => (x.hot || !st.exclude.includes(x.cat)) && x.en !== st.prev);
-      const fresh = ok.filter((x) => !seen.has(x.en));
-      return fresh.length ? fresh : ok;
-    };
-    const hot = usable(trends), base = usable(TOPICS);
-    const r = seeded(+today.replace(/-/g, '') + st.rerolls * 977);
-    const pool = hot.length && (r() < 0.5 || !base.length) ? hot : base;
+  // Each twist is a coin flip between a trending video and an evergreen topic.
+  const pick = (st, hotList) => {
+    const hot = hotList.filter((x) => !st.seenHot.includes(x.key));
+    const allowed = TOPICS.filter((x) => !st.exclude.includes(x.cat));
+    const notRecent = allowed.filter((x) => !st.recent.includes(x.en));
+    const base = notRecent.length ? notRecent : allowed;
+    const useHot = hot.length && (Math.random() < 0.5 || !base.length);
+    const pool = useHot ? hot : base;
     if (!pool.length) return null;
-    return pool[Math.floor(r() * pool.length)];
+    return pool[Math.floor(Math.random() * pool.length)];
   };
 
-  const twist = (st = S) => {
-    if (busy || st.cur) return;
-    const i = pick(st);
-    if (!i) { setMsg(L.allOut); return; }
+  const twist = async () => {
+    if (busy || S.count >= DAILY_LIMIT) return;
     setBusy(true); setMsg(''); setCopied(false);
+    let hotList = hotCapsules(trends);
+    // All trending videos watched: ask the server for the newest list before picking.
+    if (trends.length && !hotList.some((x) => !S.seenHot.includes(x.key)) && Date.now() - lastRefresh.current > 10 * 60 * 1000) {
+      lastRefresh.current = Date.now();
+      setMsg(L.refreshing);
+      const fresh = await loadTrends(today, true);
+      setTrends(fresh);
+      hotList = hotCapsules(fresh);
+      setMsg('');
+    }
+    const i = pick(S, hotList);
+    if (!i) { setBusy(false); setMsg(L.allOut); return; }
     knob.setValue(0); drop.setValue(0); cardIn.setValue(0);
-    update({ ...st, cur: i, done: false });
+    update({
+      cur: i, done: false, count: S.count + 1,
+      seenHot: i.hot ? [i.key, ...S.seenHot].slice(0, 500) : S.seenHot,
+      recent: i.hot ? S.recent : [i.en, ...S.recent].slice(0, 25),
+    });
     Animated.sequence([
       Animated.timing(knob, { toValue: 1, duration: 650, easing: Easing.out(Easing.back(1.6)), useNativeDriver: true }),
       Animated.timing(drop, { toValue: 1, duration: 600, easing: Easing.bounce, useNativeDriver: true }),
       Animated.spring(cardIn, { toValue: 1, friction: 6, useNativeDriver: true }),
     ]).start(() => setBusy(false));
-  };
-
-  // The 10-pack: up to 5 trending capsules plus new evergreen topics, once a day.
-  const openTen = () => {
-    if (busy || S.batch) return;
-    const seen = new Set(S.hist.map((h) => h.en));
-    const r = seeded(+today.replace(/-/g, '') * 7 + 31);
-    const shuffle = (a) => a.map((x) => [r(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
-    // Category filters apply to evergreen topics only; trending is what everyone is watching.
-    const fresh = (list) => {
-      const ok = list.filter((x) => (x.hot || !S.exclude.includes(x.cat)) && x.en !== S.cur?.en);
-      const f = ok.filter((x) => !seen.has(x.en));
-      return shuffle(f.length >= 5 ? f : [...f, ...ok.filter((x) => seen.has(x.en))]);
-    };
-    const hot = fresh(trends).slice(0, 5);
-    const base = fresh(TOPICS).slice(0, 10 - hot.length);
-    const batch = [];
-    for (let i = 0; i < 10; i++) {
-      if (hot[i]) batch.push(hot[i]);
-      if (base[i]) batch.push(base[i]);
-    }
-    setBusy(true); setMsg(hot.length < 5 ? L.fewHot : '');
-    knob.setValue(0); tenIn.setValue(0);
-    update({ batch, batchDone: [] });
-    Animated.sequence([
-      Animated.timing(knob, { toValue: 3, duration: 1300, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }),
-      Animated.timing(tenIn, { toValue: 1, duration: 400, useNativeDriver: true }),
-    ]).start(() => { setBusy(false); knob.setValue(0); });
-  };
-
-  const watchBatch = (x) => {
-    if (S.batchDone.includes(x.en)) return;
-    update({
-      batchDone: [...S.batchDone, x.en],
-      hist: [{ d: today, en: x.en, zh: x.zh, cat: x.cat, hot: !!x.hot }, ...S.hist],
-    });
-  };
-
-  const swap = () => {
-    const st = { ...S, rerolls: S.rerolls + 1, prev: S.cur.en, cur: null };
-    setS(st);
-    twist(st);
   };
 
   const withVideos = (x) => (x && !x.hot ? { ...x, videos: vids[x.en] || [] } : x);
@@ -227,7 +197,8 @@ function AppInner() {
   })();
 
   const mW = Math.min(width - 32, 300);
-  const left = Math.max(1 - S.rerolls, 0);
+  const left = Math.max(DAILY_LIMIT - S.count, 0);
+  const hotLeft = hotCapsules(trends).filter((x) => !S.seenHot.includes(x.key)).length;
   const box = [st.box, { backgroundColor: C.card, borderColor: C.line, shadowColor: C.line }];
   const btn = [st.btn, { backgroundColor: C.card, borderColor: C.line }];
 
@@ -255,13 +226,7 @@ function AppInner() {
         </View>
 
         <Pressable onPress={() => twist()} style={{ alignSelf: 'center', marginVertical: 8 }} accessibilityRole="button" accessibilityLabel={L.twist}>
-          <Machine width={mW} knob={knob} drop={drop} hot={trends.length} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} />
-        </Pressable>
-
-        <Pressable onPress={openTen} disabled={busy || !!S.batch}
-          style={[st.btn, st.gold, { marginTop: 0, marginBottom: 16, paddingVertical: 8 }, S.batch && { opacity: 0.45 }]} accessibilityRole="button">
-          <Text style={[st.btnT, { color: '#1b1f3b', fontSize: 18 }]}>{L.ten}</Text>
-          <Text style={[st.small, { color: '#1b1f3b' }]}>{S.batch ? L.tenUsed : L.tenSub}</Text>
+          <Machine width={mW} knob={knob} drop={drop} hot={Math.min(hotLeft, 4)} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} />
         </Pressable>
 
         <Animated.View style={[box, { opacity: cardIn, transform: [{ scale: cardIn.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }] }]}>
@@ -269,7 +234,7 @@ function AppInner() {
             <View>
               <Text style={[st.topic, { color: C.soft }]}>{L.closed}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{L.closedHint}</Text>
-              <Pressable onPress={() => twist()} style={[st.btn, st.red]}><Text style={[st.btnT, { color: '#fff' }]}>{L.twist}</Text></Pressable>
+              <Pressable onPress={() => twist()} disabled={busy || left <= 0} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}><Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.twist}</Text></Pressable>
             </View>
           ) : (
             <View>
@@ -296,39 +261,14 @@ function AppInner() {
                   <Text style={[st.btnT, { color: C.ink }]}>{copied ? L.copied : L.copy}</Text>
                 </Pressable>
               </View>
-              <Pressable onPress={swap} disabled={left <= 0 || S.done || busy} style={[btn, (left <= 0 || S.done) && { opacity: 0.4 }]}>
-                <Text style={[st.btnT, { color: C.ink }]}>{L.swap(left)}</Text>
+              <Pressable onPress={() => twist()} disabled={left <= 0 || busy} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}>
+                <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.again(left)}</Text>
               </Pressable>
               <Text style={[st.small, { color: C.soft, marginTop: 12 }]}>{S.done ? L.tipAfter : L.tipBefore}</Text>
             </View>
           )}
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
         </Animated.View>
-
-        {S.batch && (
-          <Animated.View style={[box, { marginTop: 18, opacity: tenIn }]}>
-            <Text style={[st.h3, { color: C.ink }]}>{L.tenTitle}</Text>
-            {S.batch.map(withVideos).map((x, i) => {
-              const seenIt = S.batchDone.includes(x.en);
-              return (
-                <View key={x.en} style={[st.tenRow, i > 0 && { borderTopWidth: 1, borderColor: C.line + '33' }]}>
-                  <View style={[st.dot, { borderColor: C.line, backgroundColor: x.hot ? GOLD : CATS[x.cat].color }]} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={[st.capT, { color: C.ink }]}>{S.lang === 'zh' ? x.zh : x.en}</Text>
-                    <Text style={[st.small, { color: C.soft }]}>{x.hot ? L.hot + ' · ' : ''}{cat(x.cat)}</Text>
-                    <Text style={[st.small, { color: C.ink, marginTop: 2 }]}>{S.lang === 'zh' ? x.hookZh : x.hookEn}</Text>
-                  </View>
-                  <View style={{ gap: 6 }}>
-                    <Pressable onPress={() => (x.videos?.length ? openVideo(x) : openIt(x))} style={[st.mini, st.black]}><Text style={[st.miniT, { color: '#fff' }]}>{x.videos?.length ? '▶' : L.go}</Text></Pressable>
-                    <Pressable onPress={() => watchBatch(x)} style={[st.mini, { borderColor: C.line }, seenIt && st.green]}>
-                      <Text style={[st.miniT, { color: seenIt ? '#fff' : C.ink }]}>✓</Text>
-                    </Pressable>
-                  </View>
-                </View>
-              );
-            })}
-          </Animated.View>
-        )}
 
         <View style={[box, { marginTop: 18 }]}>
           <Text style={[st.h3, { color: C.ink }]}>{L.platform}</Text>
@@ -399,10 +339,6 @@ const st = StyleSheet.create({
   red: { backgroundColor: '#e8322b', borderColor: '#b9221d' },
   black: { backgroundColor: '#111', borderColor: '#111' },
   green: { backgroundColor: '#16a36a', borderColor: '#0e7a4e' },
-  gold: { backgroundColor: '#f5b301', borderColor: '#1b1f3b' },
-  tenRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
-  mini: { borderWidth: 2, borderRadius: 10, minWidth: 64, minHeight: 36, paddingHorizontal: 10, alignItems: 'center', justifyContent: 'center' },
-  miniT: { fontSize: 14, fontWeight: '700' },
   row: { flexDirection: 'row', gap: 10 },
   flex: { flex: 1 },
   h3: { fontSize: 17, fontWeight: '800', marginBottom: 6 },

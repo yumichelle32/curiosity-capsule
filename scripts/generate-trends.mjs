@@ -1,5 +1,5 @@
-// Runs once a day (GitHub Actions). Asks Claude, with web search, what is trending
-// on TikTok in the US today, and writes 5 capsules to docs/trending.json.
+// Runs every 6 hours (GitHub Actions). Asks Claude, with web search, what is trending
+// on TikTok in the US today, and writes 10 trending topics to docs/trending.json.
 // Every installed copy of the app reads that one file.
 // Needs: Node 20+, and one of:
 //   ANTHROPIC_API_KEY                      (key from the Claude Console), or
@@ -29,7 +29,7 @@ Use web search to find what is genuinely trending on TikTok in the United States
 
 For each pick, also search for the most-viewed TikTok videos of it (for example search "site:tiktok.com <trend>") and collect up to 3 links to specific videos, in the form https://www.tiktok.com/@username/video/1234567890123456789. Only use links you actually saw in search results. Never make up or guess a link; leave the list empty if you found none.
 
-Pick the 5 best, covering different kinds of things (not 5 dances). A good pick is fun or interesting to explore by searching it on TikTok, and makes sense to someone who has never seen it.
+Pick the 10 best, covering different kinds of things (not 10 dances). A good pick is fun or interesting to explore by searching it on TikTok, and makes sense to someone who has never seen it.
 Skip: tragedies, violence, crime, disasters, anything sexual, drugs, dangerous challenges, elections and partisan politics, and trends centered on a private (non-public) person.
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
@@ -73,7 +73,7 @@ export function parseTopics(text) {
   return (data.topics || [])
     .filter((t) => t && CATS.includes(t.cat) &&
       FIELDS.every((f) => typeof t[f] === 'string' && t[f].trim() && t[f].length < 200))
-    .slice(0, 5)
+    .slice(0, 10)
     .map((t) => ({ cat: t.cat, ...Object.fromEntries(FIELDS.map((f) => [f, t[f].trim()])), source: String(t.source || ''),
       videos: (Array.isArray(t.videos) ? t.videos : []).map(cleanVideo).filter((v) => VIDEO.test(v)).slice(0, 3),
     }));
