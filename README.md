@@ -26,7 +26,7 @@ npx expo start
 3. 到 Actions 页面运行 "Phone preview (Expo Go)"。跑完后点开这次运行的 Summary，里面有二维码。
 4. iPhone 上装 Expo Go，用相机扫二维码。
 
-以后改了代码推到 GitHub，它会自动重新发布，手机上重新打开就是新版。
+以后改了代码，再运行一次这个流程，手机上重新打开就是新版。
 
 ## 2. 上架 App Store 和 Google Play
 

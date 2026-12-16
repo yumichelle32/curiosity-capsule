@@ -7,9 +7,6 @@ name: Phone preview (Expo Go)
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['App.js', 'Machine.js', 'topics.js', 'trends.js', 'config.js', 'app.json', 'package.json']
 
 jobs:
   preview:
@@ -38,7 +35,6 @@ jobs:
             const u = require('./update.json');
             const g = u[0].group;
             const pid = require('./app.json').expo.extra.eas.projectId;
-            const link = 'https://expo.dev/preview/update?message=preview&updateRuntimeVersion=' + encodeURIComponent(u[0].runtimeVersion) + '&createdAt=&slug=exp&projectId=' + pid + '&group=' + g;
             const qr = 'https://qr.expo.dev/eas-update?slug=exp&projectId=' + pid + '&groupId=' + g;
             require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY,
               '## Open on your phone\n\n1. Install **Expo Go** from the App Store.\n2. Scan this QR code with the iPhone camera:\n\n![QR](' + qr + ')\n\nUpdate group: ' + g + '\n\nAlso listed on expo.dev under this project > Updates > Preview.\n');
