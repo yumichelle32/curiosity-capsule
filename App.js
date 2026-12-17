@@ -306,6 +306,26 @@ function AppInner() {
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
         </Animated.View>
 
+        {/* TEMPORARY: which TikTok links still work when TikTok is already open in the background. Remove after testing. */}
+        <View style={[box, { marginTop: 18, borderColor: '#e8322b' }]}>
+          <Text style={[st.h3, { color: C.ink }]}>Background link test</Text>
+          <Text style={[st.small, { color: C.soft, marginBottom: 6 }]}>Open TikTok first, then come back and tap one. Repeat for each.</Text>
+          {[
+            ['S1 search', 'snssdk1233://search?keyword=caves'],
+            ['S2 search', 'https://www.tiktok.com/search?q=caves'],
+            ['S3 hashtag', 'https://www.tiktok.com/tag/caves'],
+            ['S4 search', 'tiktok://search?keyword=caves'],
+            ['V1 video', 'snssdk1233://aweme/detail/%V'],
+            ['V2 video', 'https://www.tiktok.com/@%U/video/%V'],
+            ['V3 video', 'tiktok://aweme/detail/%V'],
+            ['V4 video', 'https://m.tiktok.com/v/%V.html'],
+          ].map(([label, u]) => (
+            <Pressable key={label} onPress={() => Linking.openURL(u.replace('%V', '7614775817482030357').replace('%U', 'davidguison')).catch((e) => setMsg(label + ' failed: ' + e.message))} style={[btn, { alignItems: 'flex-start' }]}>
+              <Text style={[st.btnT, { color: C.ink }]}>{label}</Text>
+            </Pressable>
+          ))}
+        </View>
+
         {/* TEMPORARY for testing: resets today's twist count. Remove before release. */}
         <Pressable onPress={() => update({ count: 0 })} style={[btn, { marginTop: 14, borderStyle: 'dashed' }]} accessibilityRole="button">
           <Text style={[st.btnT, { color: C.ink }]}>{S.lang === 'zh' ? '重置今天的次数（测试用）' : "Reset today's twists (test)"}</Text>
