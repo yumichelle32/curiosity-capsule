@@ -643,26 +643,6 @@
     },
     {
       "cat": "News",
-      "en": "Local News",
-      "zh": "本地新闻",
-      "hookEn": "What's happening in neighborhoods and towns.",
-      "hookZh": "街坊小镇里正在发生的事。",
-      "kwEn": "local news",
-      "kwZh": "本地新闻",
-      "added": "2026-12-16"
-    },
-    {
-      "cat": "News",
-      "en": "Traffic Reports",
-      "zh": "路况播报",
-      "hookEn": "Live updates on roads, jams and detours.",
-      "hookZh": "道路、拥堵和绕行的实时消息。",
-      "kwEn": "traffic report",
-      "kwZh": "路况播报",
-      "added": "2026-12-16"
-    },
-    {
-      "cat": "News",
       "en": "Good News",
       "zh": "暖心新闻",
       "hookEn": "Uplifting stories that brighten your day.",
@@ -2169,16 +2149,6 @@
       "hookZh": "会走、会跳舞、有时还会可爱摔倒的机器。",
       "kwEn": "robots",
       "kwZh": "机器人",
-      "added": "2026-12-16"
-    },
-    {
-      "cat": "Science",
-      "en": "Weather",
-      "zh": "天气",
-      "hookEn": "Clouds, rainbows and storms explained and captured on camera.",
-      "hookZh": "云、彩虹和风暴的奥秘与精彩画面。",
-      "kwEn": "weather",
-      "kwZh": "天气",
       "added": "2026-12-16"
     },
     {

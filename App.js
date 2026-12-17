@@ -39,11 +39,14 @@ const STR = {
   },
 };
 
+// Quotes, hashtags and other symbols can make TikTok's search come up empty, so they are removed.
+const cleanKw = (s) => String(s || '').replace(/[“”"'‘’#@!?,.:;()\[\]{}|*~^`<>]/g, ' ').replace(/\s+/g, ' ').trim();
+
 const PLATFORMS = {
   // snssdk1233://search?keyword= opens TikTok's in-app search results (tested on iPhone, Dec 2026); the web address is the fallback.
-  tiktok: { name: 'TikTok', urls: (t) => [`snssdk1233://search?keyword=${encodeURIComponent(t.kwEn)}`, `https://www.tiktok.com/search?q=${encodeURIComponent(t.kwEn)}`], kw: (t) => t.kwEn },
-  douyin: { name: '抖音', urls: (t) => [`snssdk1128://search/result?keyword=${encodeURIComponent(t.kwZh)}`, `https://www.douyin.com/search/${encodeURIComponent(t.kwZh)}`], kw: (t) => t.kwZh },
-  youtube: { name: 'YouTube', urls: (t) => [`https://www.youtube.com/results?search_query=${encodeURIComponent(t.kwEn + ' shorts')}`], kw: (t) => t.kwEn },
+  tiktok: { name: 'TikTok', urls: (t) => [`snssdk1233://search?keyword=${encodeURIComponent(cleanKw(t.kwEn))}`, `https://www.tiktok.com/search?q=${encodeURIComponent(cleanKw(t.kwEn))}`], kw: (t) => cleanKw(t.kwEn) },
+  douyin: { name: '抖音', urls: (t) => [`snssdk1128://search/result?keyword=${encodeURIComponent(cleanKw(t.kwZh))}`, `https://www.douyin.com/search/${encodeURIComponent(cleanKw(t.kwZh))}`], kw: (t) => cleanKw(t.kwZh) },
+  youtube: { name: 'YouTube', urls: (t) => [`https://www.youtube.com/results?search_query=${encodeURIComponent(cleanKw(t.kwEn) + ' shorts')}`], kw: (t) => cleanKw(t.kwEn) },
 };
 
 const dayKey = (d = new Date()) =>
@@ -51,10 +54,9 @@ const dayKey = (d = new Date()) =>
 
 
 // Every video of every trending topic is its own gold capsule.
-const hotCapsules = (trends) => trends.flatMap((t) =>
-  t.videos?.length
-    ? t.videos.map((v, i) => ({ ...t, key: v, videos: [v, ...t.videos.filter((_, j) => j !== i)] }))
-    : [{ ...t, key: 'topic:' + t.en }]);
+// One gold capsule per trending topic; opening it plays the topic's best video if it has one.
+const hotCapsules = (trends) => trends.map((t) => ({ ...t, key: 'topic:' + t.en.toLowerCase() }));
+
 
 const initial = (today) => ({
   date: today, cur: null, count: 0, done: false, hist: [], seenHot: [], recent: [],
