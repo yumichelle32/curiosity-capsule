@@ -19,7 +19,7 @@ const STR = {
     title: '每日兴趣盲盒', sub: '拧一下，开出一个你平时刷不到的东西。',
     streak: '连续天数', opened: '已开话题', closed: '今天的盲盒还没开',
     closedHint: '点一下扭蛋机，看看开出什么。', twist: '拧一下',
-    open: (p) => `打开${p}搜索 →`, video: '▶ 在 TikTok 看这个视频', more: (p) => `在${p}搜这个话题`, videoHint: '如果 TikTok 停在原来的页面，点上面的搜索。', watched: '我看过了', watchedDone: '✓ 已看过',
+    open: (p) => `打开${p}搜索 →`, video: '▶ 在 TikTok 看这个视频', more: (p) => `在${p}搜这个话题`, watched: '我看过了', watchedDone: '✓ 已看过',
     again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: `今天的 ${DAILY_LIMIT} 次用完了，明天再来。`, copy: '复制搜索词', copied: '✓ 已复制',
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
@@ -30,7 +30,7 @@ const STR = {
     title: 'Daily curiosity capsule', sub: 'Twist it. Get something your feed would never show you.',
     streak: 'Day streak', opened: 'Topics opened', closed: "Today's capsule is still closed",
     closedHint: 'Tap the machine and see what comes out.', twist: 'Twist it',
-    open: (p) => `Search on ${p} →`, video: '▶ Watch it on TikTok', more: (p) => `Search it on ${p}`, videoHint: 'If TikTok stays on its old screen, use the search above.', watched: 'I watched it', watchedDone: '✓ Watched',
+    open: (p) => `Search on ${p} →`, video: '▶ Watch it on TikTok', more: (p) => `Search it on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
     again: (n) => `Twist another (${n} left today)`, limit: `You've used all ${DAILY_LIMIT} twists today. Come back tomorrow.`, copy: 'Copy term', copied: '✓ Copied',
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
@@ -285,7 +285,6 @@ function AppInner() {
                 <>
                   <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.video}</Text></Pressable>
                   <Pressable onPress={() => openIt()} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.more(P.name)}</Text></Pressable>
-                  <Text style={[st.small, { color: C.soft, marginTop: 6 }]}>{L.videoHint}</Text>
                 </>
               ) : (
                 <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
