@@ -173,31 +173,20 @@ function AppInner() {
   const P = PLATFORMS[S.platform];
 
   // Trending capsules can carry links to real top videos; those open straight in the TikTok app.
-  // Capsules with real video links play the first video right inside the app.
-  const openVideo = async (x) => {
-    const url = x.videos[0];
-    const id = (url.match(/\/video\/(\d+)/) || [])[1];
-    // Straight into the TikTok app on that video; the web page is only the fallback.
-    const urls = Platform.OS === 'web' || !id ? [url] : [`snssdk1233://aweme/detail/${id}`, url];
-    for (const u of urls) {
-      try { await Linking.openURL(u); return; } catch (e) {}
-    }
-    openIt(x);
-  };
-
   // Tapping anywhere on the capsule card does its main action.
   const go = () => {
     if (!t) return;
-    if (t.videos?.length) openVideo(t); else openIt();
+    // Always a search: TikTok ignores links to a single video when it is already open in the
+    // background, but search links (snssdk1233://search?keyword=) work in both cases.
+    openIt();
     markDone();
   };
 
   const openIt = async (x = t) => {
     // On desktop there is no phone app to deep-link into, so only web links are used.
     const urls = Platform.OS === 'web' ? P.urls(x).filter((u) => u.startsWith('http')) : P.urls(x);
-    // Copy the search term first, so it can be pasted if the app opens on its home screen.
-    Clipboard.setStringAsync(P.kw(x)).catch(() => {});
-    if (Platform.OS !== 'web') setMsg(L.copiedHint);
+    // No automatic copy to the clipboard here: TikTok reads the clipboard when it opens,
+    // which can stop it from following the link.
     for (const url of urls) {
       try { await Linking.openURL(url); return; } catch (e) {}
     }
@@ -281,14 +270,7 @@ function AppInner() {
               {t.likes > 0 && <Text style={[st.small, { color: C.soft }]}>♥ {t.likes >= 1000 ? (t.likes / 1000).toFixed(1) + 'k' : t.likes}{t.author ? ` · @${t.author}` : ''}</Text>}
               <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(t)}</Text>
               </Pressable>
-              {t.videos?.length ? (
-                <>
-                  <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.video}</Text></Pressable>
-                  <Pressable onPress={() => openIt()} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.more(P.name)}</Text></Pressable>
-                </>
-              ) : (
-                <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
-              )}
+              <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
               <View style={st.row}>
                 <Pressable onPress={markDone} style={[btn, st.flex, S.done && st.green]}>
                   <Text style={[st.btnT, { color: S.done ? '#fff' : C.ink }]}>{S.done ? L.watchedDone : L.watched}</Text>
@@ -305,26 +287,6 @@ function AppInner() {
           )}
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
         </Animated.View>
-
-        {/* TEMPORARY: which TikTok links still work when TikTok is already open in the background. Remove after testing. */}
-        <View style={[box, { marginTop: 18, borderColor: '#e8322b' }]}>
-          <Text style={[st.h3, { color: C.ink }]}>Background link test</Text>
-          <Text style={[st.small, { color: C.soft, marginBottom: 6 }]}>Open TikTok first, then come back and tap one. Repeat for each.</Text>
-          {[
-            ['S1 search', 'snssdk1233://search?keyword=caves'],
-            ['S2 search', 'https://www.tiktok.com/search?q=caves'],
-            ['S3 hashtag', 'https://www.tiktok.com/tag/caves'],
-            ['S4 search', 'tiktok://search?keyword=caves'],
-            ['V1 video', 'snssdk1233://aweme/detail/%V'],
-            ['V2 video', 'https://www.tiktok.com/@%U/video/%V'],
-            ['V3 video', 'tiktok://aweme/detail/%V'],
-            ['V4 video', 'https://m.tiktok.com/v/%V.html'],
-          ].map(([label, u]) => (
-            <Pressable key={label} onPress={() => Linking.openURL(u.replace('%V', '7614775817482030357').replace('%U', 'davidguison')).catch((e) => setMsg(label + ' failed: ' + e.message))} style={[btn, { alignItems: 'flex-start' }]}>
-              <Text style={[st.btnT, { color: C.ink }]}>{label}</Text>
-            </Pressable>
-          ))}
-        </View>
 
         {/* TEMPORARY for testing: resets today's twist count. Remove before release. */}
         <Pressable onPress={() => update({ count: 0 })} style={[btn, { marginTop: 14, borderStyle: 'dashed' }]} accessibilityRole="button">
