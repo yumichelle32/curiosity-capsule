@@ -69,6 +69,13 @@ export async function keepLiveVideos(urls, stats) {
   return out;
 }
 
+// Spanish search must not be the English one, or Spanish users see the same English videos.
+// Fallback: the English term plus "en español", which TikTok matches to Spanish-language videos.
+function spanishSearch(t) {
+  const en = String(t.kwEn || '').trim(), es = String(t.kwEs || '').trim();
+  return (es && es.toLowerCase() !== en.toLowerCase() ? es : `${en} en español`).slice(0, 80);
+}
+
 const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }); // YYYY-MM-DD
 
 const PROMPT = `Today is ${today}. You pick "trending today" capsules for Curiosity Capsule, an app that shows people one topic a day from outside their usual TikTok feed.
@@ -84,7 +91,7 @@ Skip: tragedies, violence, crime, disasters, anything sexual, drugs, dangerous c
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what the videos actually show, using only what your sources say","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"what a Spanish speaker would type in TikTok search to find this same English-language US trend (keep names, song titles and hashtags as they are)","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what the videos actually show, using only what your sources say","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"Spanish TikTok search for the same trend: keep the tag, song or name as it is and add one or two Spanish words, for example \"boom clap sonido\" or \"eyetrend reto\"","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
 \`\`\``;
 
 // Prints what each call used and roughly cost, at Claude Sonnet 5.5 list prices
@@ -138,7 +145,7 @@ Skip: politics, politicians, elections, government, wars, tragedies, deaths, dis
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"what a Spanish speaker would type in TikTok search to find this same English-language US trend (keep names, song titles and hashtags as they are)","source":"URL that shows it is trending on X"}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"Spanish TikTok search for the same trend: keep the tag, song or name as it is and add one or two Spanish words, for example \"boom clap sonido\" or \"eyetrend reto\"","source":"URL that shows it is trending on X"}]}
 \`\`\``;
 
 export function parseTopics(text) {
@@ -150,7 +157,7 @@ export function parseTopics(text) {
       FIELDS.every((f) => typeof t[f] === 'string' && t[f].trim() && t[f].length < 200))
     .slice(0, 15)
     .map((t) => ({ cat: t.cat, ...Object.fromEntries(FIELDS.map((f) => [f, t[f].trim()])), source: String(t.source || ''),
-      es: String(t.es || '').trim().slice(0, 120), kwEs: String(t.kwEs || '').trim().slice(0, 80), hookEs: String(t.hookEs || '').trim().slice(0, 240),
+      es: String(t.es || '').trim().slice(0, 120), kwEs: spanishSearch(t), hookEs: String(t.hookEs || '').trim().slice(0, 240),
       videos: (Array.isArray(t.videos) ? t.videos : []).map(cleanVideo).filter((v) => VIDEO.test(v)).slice(0, 5),
     }));
 }
