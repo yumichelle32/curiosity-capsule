@@ -10,6 +10,7 @@ import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import Machine from './Machine';
 import BadEgg, { GoldEgg } from './BadEgg';
+import EggFx from './EggFx';
 import { CATS, GROUPS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
 
@@ -112,6 +113,13 @@ function AppInner() {
   const knob = useRef(new Animated.Value(0)).current;
   const drop = useRef(new Animated.Value(0)).current;
   const cardIn = useRef(new Animated.Value(1)).current;
+  const fxP = useRef(new Animated.Value(0)).current;
+  const [fx, setFx] = useState(null); // { type: 'gold' | 'bad', color } while its animation plays
+  const playFx = (type, color) => {
+    fxP.stopAnimation(); fxP.setValue(0); setFx({ type, color });
+    Animated.timing(fxP, { toValue: 1, duration: type === 'gold' ? 1100 : 1300, easing: Easing.out(Easing.quad), useNativeDriver: true })
+      .start(({ finished }) => finished && setFx(null));
+  };
   const shake = useRef(new Animated.Value(0)).current;
   const pop = useRef(new Animated.Value(1)).current;
   const [busy, setBusy] = useState(false);
@@ -273,6 +281,10 @@ function AppInner() {
   const toggleFav = (x) => {
     if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
     if (!isFav(x) && (S.favs || []).length >= MAX_GOLD) { setMsg(L.goldFull(MAX_GOLD)); return; }
+    if (!isFav(x)) {
+      playFx('gold');
+      if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    }
     update({ favs: isFav(x) ? S.favs.filter((f) => f.id !== idOf(x)) : [snap(x), ...(S.favs || [])] });
   };
   // Removing is meant for the rare thing someone can't stand: it asks first and is capped,
@@ -281,7 +293,11 @@ function AppInner() {
   const MAX_GOLD = 20;
   const hideIt = (x) => {
     setAskHide(null);
-    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+    playFx('bad', x.hot ? GOLD : CATS[x.cat]?.color || '#999');
+    if (Platform.OS !== 'web') {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+      setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}), 550); // the crack
+    }
     update({ hidden: [{ ...snap(x), at: Date.now() }, ...(S.hidden || []).filter((h) => h.id !== idOf(x))].slice(0, 500),
       favs: (S.favs || []).filter((f) => f.id !== idOf(x)) });
     setUndo(snap(x));
@@ -410,6 +426,7 @@ function AppInner() {
             </View>
           )}
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
+          <EggFx type={fx?.type} p={fxP} color={fx?.color} line={C.line} />
         </Animated.View>
 
         {TEST_TOOLS && (
