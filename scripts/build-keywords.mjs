@@ -14,16 +14,16 @@ const CATS = JSON.parse(readFileSync(new URL('./categories.json', import.meta.ur
 
 const prompt = (n, avoid) => `You fill a "blind box" for Curiosity Capsule, an app that sends people to a live TikTok search for something outside their usual feed.
 
-Give ${n} everyday, general topics, the kind of word anyone knows, at the level of "tennis", "basketball", "baking", "birds", "pottery", "chess", "camping", "jazz", "origami", "volcanoes". One or two words each. Not too specific (no particular teams, people, brands, places or techniques), and not too broad (not just "sports" or "food").
-Spread them evenly across these areas: ${CATS.join(', ')}. Do not repeat any of these: ${avoid.join('; ') || 'none'}.
+Give ${n} everyday, general topics that are fun to WATCH on TikTok: things with lots of visual, satisfying, funny or impressive videos, at the level of "tennis", "basketball", "baking", "birds", "pottery", "chess", "camping", "jazz", "origami", "volcanoes", "otters", "glassblowing". One or two words each. Not too specific (no particular teams, people, brands, places or techniques), and not too broad (not just "sports" or "food").
+Never abstract, school-subject or news-desk topics such as "tech and society", "biology", "inflation", "workplace news", "study tips", "financial literacy", "motivation", "customer service": they make boring search results. Ask yourself: would searching this on TikTok show something people stop scrolling for? If not, skip it.
+Spread them evenly across these areas: ${CATS.filter((c) => c !== 'News').join(', ')}. Do not repeat any of these: ${avoid.join('; ') || 'none'}.
 Keep everything family-friendly. Skip violence, sexual content, drugs, dangerous stunts and politics.
-For News, think society news at the level of a subject that matters beyond one town ("social trends", "workplace news", "education news", "consumer rights", "housing costs", "tech and society", "public health news", "good news"): no local news, traffic, weather, parties, politicians, elections or campaigns, and no specific tragedy or crime.
 
 For each topic give the name, a one-line hook, and the words to type into TikTok search (usually just the topic itself).
 
 Return ONLY a JSON code block, nothing after it:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"English name","zh":"中文名","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","es":"nombre en español","hookEs":"una frase corta en español","kwEs":"términos de búsqueda en TikTok en español","kwEn":"TikTok search words","kwZh":"中文搜索词"}]}
+{"topics":[{"cat":"one of ${CATS.filter((c) => c !== 'News').join(' | ')}","en":"English name","zh":"中文名","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","es":"nombre en español","hookEs":"una frase corta en español","kwEs":"términos de búsqueda en TikTok en español","kwEn":"TikTok search words","kwZh":"中文搜索词"}]}
 \`\`\``;
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
