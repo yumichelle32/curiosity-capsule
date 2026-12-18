@@ -47,8 +47,10 @@ const cleanKw = (s) => String(s || '').replace(/[‘’]/g, "'").replace(/[“�
 const PLATFORMS = {
   // snssdk1233://search?keyword= opens TikTok's in-app search results (tested on iPhone, Dec 2026); the web address is the fallback.
   tiktok: { name: 'TikTok', urls: (t) => [`snssdk1233://search?keyword=${encodeURIComponent(cleanKw(t.kwEn))}`, `https://www.tiktok.com/search?q=${encodeURIComponent(cleanKw(t.kwEn))}`], kw: (t) => cleanKw(t.kwEn) },
-  douyin: { name: '抖音', urls: (t) => [`snssdk1128://search/result?keyword=${encodeURIComponent(cleanKw(t.kwZh))}`, `https://www.douyin.com/search/${encodeURIComponent(cleanKw(t.kwZh))}`], kw: (t) => cleanKw(t.kwZh) },
+  // Instagram has no search link; its app opens hashtag pages (words joined, no spaces).
+  instagram: { name: 'Instagram', urls: (t) => [`instagram://tag?name=${encodeURIComponent(cleanKw(t.kwEn).replace(/[^A-Za-z0-9]/g, '').toLowerCase())}`, `https://www.instagram.com/explore/tags/${encodeURIComponent(cleanKw(t.kwEn).replace(/[^A-Za-z0-9]/g, '').toLowerCase())}/`], kw: (t) => '#' + cleanKw(t.kwEn).replace(/[^A-Za-z0-9]/g, '').toLowerCase() },
   youtube: { name: 'YouTube', urls: (t) => [`https://www.youtube.com/results?search_query=${encodeURIComponent(cleanKw(t.kwEn) + ' shorts')}`], kw: (t) => cleanKw(t.kwEn) },
+  x: { name: 'X', urls: (t) => [`twitter://search?query=${encodeURIComponent(cleanKw(t.kwEn))}`, `https://x.com/search?q=${encodeURIComponent(cleanKw(t.kwEn))}`], kw: (t) => cleanKw(t.kwEn) },
 };
 
 const dayKey = (d = new Date()) =>
@@ -96,8 +98,8 @@ function AppInner() {
       if (!st.lang) {
         const loc = Intl.DateTimeFormat().resolvedOptions().locale || 'en';
         st.lang = loc.startsWith('zh') ? 'zh' : 'en';
-        if (st.lang === 'zh' && st.platform === 'tiktok' && !st.platformChosen) st.platform = 'douyin';
       }
+      if (!PLATFORMS[st.platform]) st.platform = 'tiktok';
       if (st.cur) drop.setValue(1);
       setS(st);
     })();
@@ -193,7 +195,8 @@ function AppInner() {
   };
 
   const t = S.cur;
-  const P = PLATFORMS[S.platform];
+  // A platform saved by an older version (e.g. Douyin) falls back to TikTok.
+  const P = PLATFORMS[S.platform] || PLATFORMS.tiktok;
 
   // Trending capsules can carry links to real top videos; those open straight in the TikTok app.
   const openVideo = async (x) => {
