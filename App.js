@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import Machine from './Machine';
-import BadEgg from './BadEgg';
+import BadEgg, { GoldEgg } from './BadEgg';
 import { CATS, GROUPS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
 
@@ -37,8 +37,8 @@ const STR = {
     again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: `今天的 ${DAILY_LIMIT} 次用完了，明天再来。`,
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '跳过你常看的（可选）', prefsHint: '大部分扭蛋是热门。这里只影响探索类扭蛋：点掉你已经刷很多的类别。', settings: '设置',
-    platform: '去哪里看', coll: '开过的扭蛋', collEmpty: '开过的话题会出现在这里，点一下可以再去搜。',
-    save: '♡ 收藏', saved: '♥ 已收藏', hide: '✕ 讨厌，放进坏蛋', hideAsk: '只用在你真的很讨厌的东西上。它会消失 3 个月，之后偶尔还会再出现。确定吗？', hideYes: '确定，放进坏蛋', cancel: '取消', hideFull: (n) => `${n} 颗坏蛋已经放满了。先在下面恢复一颗，才能放新的。`, hiddenMsg: '已放进坏蛋，3 个月内不会再出现。', undo: '撤销', favs: '我的收藏', favsEmpty: '在扭蛋上点「♡ 收藏」，就会存在这里。点一下就能再去搜。', hiddenTitle: '坏蛋', hiddenHint: '讨厌的扭蛋会变成坏蛋，最多放 20 颗。3 个月后会自动变回好蛋，点一颗可以马上恢复。',
+    platform: '去哪里看', coll: '今天开过的', collEmpty: '',
+    save: '★ 放进金蛋', saved: '★ 已放金蛋', goldFull: (n) => `${n} 颗金蛋已经放满了。先在下面长按一颗拿出来，才能放新的。`, hide: '✕ 讨厌，放进坏蛋', hideAsk: '只用在你真的很讨厌的东西上。它会消失 3 个月，之后偶尔还会再出现。确定吗？', hideYes: '确定，放进坏蛋', cancel: '取消', hideFull: (n) => `${n} 颗坏蛋已经放满了。先在下面恢复一颗，才能放新的。`, hiddenMsg: '已放进坏蛋，3 个月内不会再出现。', undo: '撤销', favs: '金蛋', favsEmpty: '特别喜欢的扭蛋放进金蛋，最多 20 颗。点一颗再去搜，长按拿出来。', hiddenTitle: '坏蛋', hiddenHint: '讨厌的扭蛋会变成坏蛋，最多放 20 颗。3 个月后会自动变回好蛋，点一颗可以马上恢复。',
     language: '语言', reset: '重置今天的次数（测试版）', privacy: '隐私政策', support: '帮助与反馈',
     search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', xNote: '这是 X 上的热门，原帖在 X 上。', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
@@ -50,9 +50,9 @@ const STR = {
     again: (n) => `Twist another (${n} left today)`, limit: `You've used all ${DAILY_LIMIT} twists today. Come back tomorrow.`,
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'Skip what you already watch (optional)', prefsHint: 'Most capsules are trending. This only changes the explore ones: turn off a group you already see all the time.', settings: 'Settings',
-    platform: 'Watch on', coll: 'Opened capsules', collEmpty: 'Topics you open land here. Tap one to search it again.',
+    platform: 'Watch on', coll: 'Opened today', collEmpty: '',
     search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', xNote: 'This is trending on X. See the original posts there.', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
-    save: '♡ Save', saved: '♥ Saved', hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, make it a bad egg', cancel: 'Cancel', hideFull: (n) => `All ${n} bad egg spots are full. Bring one back below to add another.`, hiddenMsg: "Into the bad eggs. You won't see it for 3 months.", undo: 'Undo', favs: 'Favorites', favsEmpty: 'Tap ♡ Save on a capsule to keep it here. Tap one to search it again.', hiddenTitle: 'Bad eggs', hiddenHint: 'Capsules you hate turn into bad eggs, up to 20. After 3 months they turn good again. Tap one to bring it back now.',
+    save: '★ Golden egg', saved: '★ Golden!', goldFull: (n) => `All ${n} golden spots are full. Long-press one below to free a spot.`, hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, make it a bad egg', cancel: 'Cancel', hideFull: (n) => `All ${n} bad egg spots are full. Bring one back below to add another.`, hiddenMsg: "Into the bad eggs. You won't see it for 3 months.", undo: 'Undo', favs: 'Golden eggs', favsEmpty: 'Keep the capsules you love most here, up to 20. Tap one to search it again, long-press to take it out.', hiddenTitle: 'Bad eggs', hiddenHint: 'Capsules you hate turn into bad eggs, up to 20. After 3 months they turn good again. Tap one to bring it back now.',
     language: 'Language', reset: "Reset today's twists (test version)", privacy: 'Privacy policy', support: 'Help & feedback',
   },
   es: {
@@ -63,9 +63,9 @@ const STR = {
     again: (n) => `Girar otra (quedan ${n} hoy)`, limit: `Ya usaste tus ${DAILY_LIMIT} giros de hoy. Vuelve mañana.`,
     tipBefore: 'Con dos o tres videos basta. El algoritmo notará que te interesa.', tipAfter: '¡Bien! Gira otra.',
     prefs: 'Omite lo que ya ves (opcional)', prefsHint: 'La mayoría de las cápsulas son tendencias. Esto solo cambia las de explorar: desactiva un grupo que ya ves todo el tiempo.', settings: 'Ajustes',
-    platform: 'Ver en', coll: 'Cápsulas abiertas', collEmpty: 'Aquí aparecen los temas que abres. Toca uno para buscarlo otra vez.',
+    platform: 'Ver en', coll: 'Abiertas hoy', collEmpty: '',
     search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', xNote: 'Esto es tendencia en X. Mira las publicaciones originales allí.', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
-    save: '♡ Guardar', saved: '♥ Guardado', hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, rómpela', cancel: 'Cancelar', hideFull: (n) => `Los ${n} espacios de cápsulas rotas están llenos. Recupera una abajo para romper otra.`, hiddenMsg: 'A las cápsulas rotas. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Favoritos', favsEmpty: 'Toca ♡ Guardar en una cápsula para guardarla aquí. Toca una para buscarla otra vez.', hiddenTitle: 'Cápsulas rotas', hiddenHint: 'Las cápsulas que odias se rompen, hasta 20. A los 3 meses vuelven a estar bien. Toca una para recuperarla ya.',
+    save: '★ Huevo de oro', saved: '★ ¡De oro!', goldFull: (n) => `Los ${n} huevos de oro están llenos. Mantén pulsado uno abajo para liberar un espacio.`, hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, rómpela', cancel: 'Cancelar', hideFull: (n) => `Los ${n} espacios de cápsulas rotas están llenos. Recupera una abajo para romper otra.`, hiddenMsg: 'A las cápsulas rotas. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Huevos de oro', favsEmpty: 'Guarda aquí las cápsulas que más te gustan, hasta 20. Toca una para buscarla otra vez y mantén pulsado para sacarla.', hiddenTitle: 'Cápsulas rotas', hiddenHint: 'Las cápsulas que odias se rompen, hasta 20. A los 3 meses vuelven a estar bien. Toca una para recuperarla ya.',
     language: 'Idioma', reset: 'Reiniciar giros de hoy (versión de prueba)', privacy: 'Política de privacidad', support: 'Ayuda y comentarios',
   },
 };
@@ -272,11 +272,13 @@ function AppInner() {
   const isFav = (x) => (S.favs || []).some((f) => f.id === idOf(x));
   const toggleFav = (x) => {
     if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
-    update({ favs: isFav(x) ? S.favs.filter((f) => f.id !== idOf(x)) : [snap(x), ...(S.favs || [])].slice(0, 300) });
+    if (!isFav(x) && (S.favs || []).length >= MAX_GOLD) { setMsg(L.goldFull(MAX_GOLD)); return; }
+    update({ favs: isFav(x) ? S.favs.filter((f) => f.id !== idOf(x)) : [snap(x), ...(S.favs || [])] });
   };
   // Removing is meant for the rare thing someone can't stand: it asks first and is capped,
   // so the app can't slowly turn into a new filter bubble.
   const MAX_HIDDEN = 20;
+  const MAX_GOLD = 20;
   const hideIt = (x) => {
     setAskHide(null);
     if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
@@ -416,21 +418,19 @@ function AppInner() {
           </Pressable>
         )}
 
-        <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.favs}</Text>
-        {(S.favs || []).length === 0 && <Text style={[st.small, { color: C.soft }]}>{L.favsEmpty}</Text>}
-        <View style={st.grid}>
-          {(S.favs || []).map((f) => (
-            <Pressable key={f.id} onPress={() => openIt(f)} style={[st.cap, { backgroundColor: C.card, borderColor: C.line }]} accessibilityRole="button">
-              <View style={[st.dot, { borderColor: C.line, backgroundColor: f.hot ? GOLD : CATS[f.cat]?.color || '#999' }]} />
-              <View style={{ flex: 1 }}>
-                <Text style={[st.capT, { color: C.ink }]}>{nameOf(f)}</Text>
-                <Text style={[st.small, { color: C.soft }]}>{L.search}: {P.kw(withQ(f, P))}</Text>
-              </View>
-              <Pressable onPress={() => toggleFav(f)} hitSlop={10} accessibilityRole="button" accessibilityLabel={L.saved}>
-                <Text style={{ fontSize: 22, color: '#e8322b' }}>♥</Text>
+        <View style={[box, { marginTop: 26 }]}>
+          <Text style={[st.h3, { color: C.ink }]}>{L.favs} {(S.favs || []).length}/{MAX_GOLD}</Text>
+          <Text style={[st.small, { color: C.soft, marginBottom: 8 }]}>{L.favsEmpty}</Text>
+          <View style={st.eggs}>
+            {Array.from({ length: MAX_GOLD }, (_, i) => (S.favs || [])[i]).map((f, i) => f ? (
+              <Pressable key={f.id} onPress={() => openIt(f)} onLongPress={() => toggleFav(f)} style={st.egg} accessibilityRole="button" accessibilityLabel={nameOf(f)}>
+                <GoldEgg size={44} line={C.line} />
+                <Text numberOfLines={1} style={[st.eggT, { color: C.ink }]}>{nameOf(f)}</Text>
               </Pressable>
-            </Pressable>
-          ))}
+            ) : (
+              <View key={'g' + i} style={st.egg}><BadEgg size={44} line={C.line} /></View>
+            ))}
+          </View>
         </View>
 
         <View style={[box, { marginTop: 18 }]}>
@@ -448,10 +448,9 @@ function AppInner() {
           </View>
         </View>
 
-        <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.coll}</Text>
-        {S.hist.length === 0 && <Text style={[st.small, { color: C.soft }]}>{L.collEmpty}</Text>}
+        {S.hist.some((h) => h.d === today) && <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.coll}</Text>}
         <View style={st.grid}>
-          {S.hist.map((h, i) => (
+          {S.hist.filter((h) => h.d === today).map((h, i) => (
             // Tap an opened capsule to search it again (older entries only saved the name).
             <Pressable key={h.d + i} onPress={() => openIt({ ...h, kwEn: h.kwEn || h.en })} style={[st.cap, { backgroundColor: C.card, borderColor: C.line }]} accessibilityRole="button">
               <View style={[st.dot, { borderColor: C.line, backgroundColor: h.hot ? GOLD : CATS[h.cat]?.color || '#999' }]} />
@@ -460,7 +459,7 @@ function AppInner() {
                 <Text style={[st.small, { color: C.soft }]}>{h.d}</Text>
               </View>
               <Pressable onPress={() => toggleFav({ ...h, kwEn: h.kwEn || h.en })} hitSlop={10} accessibilityRole="button" accessibilityLabel={isFav(h) ? L.saved : L.save}>
-                <Text style={{ fontSize: 22, color: isFav(h) ? '#e8322b' : C.soft }}>{isFav(h) ? '♥' : '♡'}</Text>
+                <Text style={{ fontSize: 22, color: isFav(h) ? '#f5b301' : C.soft }}>{isFav(h) ? '★' : '☆'}</Text>
               </Pressable>
             </Pressable>
           ))}

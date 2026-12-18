@@ -33,3 +33,15 @@ function BadEgg({ size = 48, color, line = INK }) {
 }
 
 export default memo(BadEgg);
+
+// A "golden egg": a shiny gold capsule with a sparkle, for favorites.
+export const GoldEgg = memo(function GoldEgg({ size = 48, line = INK }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 48 48">
+      <Path d="M6 24 A18 18 0 0 1 42 24 Z" fill="#f5b301" stroke={line} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M6 24 A18 18 0 0 0 42 24 Z" fill="#ffe680" stroke={line} strokeWidth={2} strokeLinejoin="round" />
+      <Path d="M13 15 Q16 11 21 10" fill="none" stroke="#fff" strokeWidth={2.5} strokeLinecap="round" opacity={0.85} />
+      <Path d="M31 11 L32.5 15 L36.5 16.5 L32.5 18 L31 22 L29.5 18 L25.5 16.5 L29.5 15 Z" fill="#fff" stroke={line} strokeWidth={1} strokeLinejoin="round" />
+    </Svg>
+  );
+});
