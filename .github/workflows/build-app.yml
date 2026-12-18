@@ -6,11 +6,12 @@ name: Build app for the stores
 # Secrets needed (Settings > Secrets and variables > Actions):
 #   EXPO_TOKEN            access token from expo.dev > Account settings > Access tokens
 #   ASC_API_KEY_P8        contents of the App Store Connect API key file (.p8)
-#   ASC_KEY_ID            that key's Key ID
-#   ASC_ISSUER_ID         the Issuer ID shown on the same page
-#   APPLE_TEAM_ID         your Apple Developer Team ID
-# Variable needed (Variables tab):
-#   ASC_APP_ID            the app's Apple ID number from App Store Connect > App Information
+# The IDs below are not secret (they are useless without the .p8 key file).
+env:
+  ASC_KEY_ID: C3PST28T9R                              # App Store Connect API key "EAS build"
+  ASC_ISSUER_ID: 19f24cd7-9629-499f-a078-f94e46ba0ab6
+  APPLE_TEAM_ID: 6755VVF95H
+  ASC_APP_ID: '6848932674'                            # Curiosity Capsule in App Store Connect
 
 on:
   workflow_dispatch:
@@ -47,13 +48,11 @@ jobs:
           printf '%s' "${{ secrets.ASC_API_KEY_P8 }}" > "$RUNNER_TEMP/asc_key.p8"
           echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc_key.p8" >> "$GITHUB_ENV"
           node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios={ascAppId:process.env.ASC_APP_ID};require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
-        env:
-          ASC_APP_ID: ${{ vars.ASC_APP_ID }}
       - name: Build
         env:
-          EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
-          EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          EXPO_ASC_KEY_ID: ${{ env.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ env.ASC_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: ${{ env.APPLE_TEAM_ID }}
           EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
         run: >
           eas build --platform ${{ inputs.platform }} --profile production
