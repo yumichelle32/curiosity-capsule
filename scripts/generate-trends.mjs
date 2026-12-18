@@ -139,11 +139,13 @@ export async function callClaude(prompt = PROMPT, maxUses = 20) {
 const X_PROMPT = () => `Today is ${today}. Use web search to find what is trending on X (Twitter) in the United States in the last 24 hours. Good sources are trend trackers such as trends24.in or getdaytrends.com and news coverage of what is trending on X.
 
 Pick the 10 best that would be fun or interesting to look up on TikTok, and make sense to someone who has not seen them.
+Only pick trends that also have plenty of TikTok videos (sports moments, shows, movies, music, celebrities, viral clips, big events). Skip trends that are just text posts or jokes on X, like "Dear Santa" or "Happy Friday Eve".
+The search words (kwEn) must name the specific story in 2-5 words, so a search shows this story and not everything about the name: "Jokic Lakers trade", not "Jokic"; "Luka 31 point quarter", not "Luka Doncic".
 Skip: politics, politicians, elections, government, wars, tragedies, deaths, disasters, crime, violence, anything sexual, drugs, and trends centered on a private (non-public) person.
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"Spanish TikTok search for the same trend: keep the tag, song or name as it is and add one or two Spanish words, for example \"boom clap sonido\" or \"eyetrend reto\"","source":"URL that shows it is trending on X"}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"2-5 words naming this specific story, used to search both TikTok and X","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"Spanish TikTok search for the same trend: keep the tag, song or name as it is and add one or two Spanish words, for example \"boom clap sonido\" or \"eyetrend reto\"","source":"URL that shows it is trending on X"}]}
 \`\`\``;
 
 export function parseTopics(text) {
