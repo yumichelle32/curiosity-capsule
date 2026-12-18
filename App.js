@@ -7,6 +7,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
+import * as Haptics from 'expo-haptics';
 import Machine from './Machine';
 import { CATS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
@@ -77,6 +78,8 @@ function AppInner() {
   const knob = useRef(new Animated.Value(0)).current;
   const drop = useRef(new Animated.Value(0)).current;
   const cardIn = useRef(new Animated.Value(1)).current;
+  const shake = useRef(new Animated.Value(0)).current;
+  const pop = useRef(new Animated.Value(1)).current;
   const [busy, setBusy] = useState(false);
   const [trends, setTrends] = useState([]);
   const [pool, setPool] = useState([]);
@@ -154,7 +157,7 @@ function AppInner() {
     }
     const i = pick(S, hotList);
     if (!i) { setBusy(false); setMsg(L.allOut); return; }
-    knob.setValue(0); drop.setValue(0); cardIn.setValue(0);
+    knob.setValue(0); drop.setValue(0); pop.setValue(0); cardIn.setValue(0);
     update({
       cur: i, done: false, count: S.count + 1,
       seenHot: i.hot ? [i.key, ...S.seenHot].slice(0, 500) : S.seenHot,
@@ -162,11 +165,31 @@ function AppInner() {
       // A keyword only comes back after every other keyword in the library has been drawn.
       recent: i.hot ? S.recent : [i.en, ...S.recent].slice(0, Math.max(25, (pool.length || TOPICS.length) - 1)),
     });
+    // 1. Knob spins three times while the machine shakes, with a click you can feel on each tick.
+    const buzz = (fn) => { if (Platform.OS !== 'web') fn().catch(() => {}); };
+    const ticks = setInterval(() => buzz(() => Haptics.selectionAsync()), 110);
+    const wobble = (to, ms) => Animated.timing(shake, { toValue: to, duration: ms, useNativeDriver: true });
     Animated.sequence([
-      Animated.timing(knob, { toValue: 1, duration: 650, easing: Easing.out(Easing.back(1.6)), useNativeDriver: true }),
-      Animated.timing(drop, { toValue: 1, duration: 600, easing: Easing.bounce, useNativeDriver: true }),
-      Animated.spring(cardIn, { toValue: 1, friction: 6, useNativeDriver: true }),
-    ]).start(() => setBusy(false));
+      Animated.parallel([
+        Animated.timing(knob, { toValue: 3, duration: 1150, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }),
+        Animated.sequence([wobble(1, 70), wobble(-1, 140), wobble(1, 140), wobble(-0.8, 140), wobble(0.8, 140), wobble(-0.5, 140), wobble(0.4, 140), wobble(0, 100)]),
+      ]),
+    ]).start(() => {
+      clearInterval(ticks);
+      // 2. Capsule drops and bounces in the chute.
+      Animated.timing(drop, { toValue: 1, duration: 650, easing: Easing.bounce, useNativeDriver: true }).start(() => {
+        buzz(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
+        // 3. It pops open with a burst; gold (trending) capsules hit harder.
+        setTimeout(() => {
+          buzz(() => (i.hot ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success) : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy)));
+          Animated.parallel([
+            Animated.timing(pop, { toValue: 1, duration: i.hot ? 900 : 700, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+            // 4. The card springs up out of the capsule.
+            Animated.sequence([Animated.delay(180), Animated.spring(cardIn, { toValue: 1, friction: 5, tension: 70, useNativeDriver: true })]),
+          ]).start(() => setBusy(false));
+        }, 120);
+      });
+    });
   };
 
   const t = S.cur;
@@ -255,10 +278,10 @@ function AppInner() {
         </View>
 
         <Pressable onPress={() => twist()} style={{ alignSelf: 'center', marginVertical: 8 }} accessibilityRole="button" accessibilityLabel={L.twist}>
-          <Machine width={mW} knob={knob} drop={drop} hot={Math.min(hotLeft, 4)} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} />
+          <Machine width={mW} knob={knob} drop={drop} shake={shake} pop={pop} hot={Math.min(hotLeft, 4)} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} />
         </Pressable>
 
-        <Animated.View style={[box, { opacity: cardIn, transform: [{ scale: cardIn.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }] }]}>
+        <Animated.View style={[box, { opacity: cardIn, transform: [{ translateY: cardIn.interpolate({ inputRange: [0, 1], outputRange: [-60, 0] }) }, { scale: cardIn.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}>
           {!t ? (
             <View>
               <Text style={[st.topic, { color: C.soft }]}>{L.closed}</Text>

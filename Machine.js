@@ -49,13 +49,46 @@ const Body = memo(({ width, hot }) => (
   </Svg>
 ));
 
-export default function Machine({ width, knob, drop, color, hot = 0 }) {
+// Confetti pieces for the opening burst, spread evenly around a circle.
+const BURST = Array.from({ length: 32 }, (_, i) => {
+  const a = (i / 32) * Math.PI * 2 + (i % 2) * 0.1;
+  const d = 85 + (i % 5) * 22;
+  return { dx: Math.cos(a) * d, dy: Math.sin(a) * d - 40, size: 8 + (i % 3) * 3, round: i % 3 !== 0 };
+});
+
+export default function Machine({ width, knob, drop, shake, pop, color, hot = 0 }) {
   const k = width / 300;
+  const gold = color === GOLD;
   const rotate = knob.interpolate({ inputRange: [0, 3], outputRange: ['0deg', '1080deg'] });
   const translateY = drop.interpolate({ inputRange: [0, 1], outputRange: [0, 120 * k] });
   const opacity = drop.interpolate({ inputRange: [0, 0.02, 1], outputRange: [0, 1, 1] });
+  // Whole machine wobbles while the knob turns.
+  const wobble = shake.interpolate({ inputRange: [-1, 1], outputRange: ['-2.5deg', '2.5deg'] });
+  const wobbleX = shake.interpolate({ inputRange: [-1, 1], outputRange: [-4, 4] });
+  // Capsule halves fly apart when it opens.
+  const topY = pop.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, -22 * k, -16 * k] });
+  const topRot = pop.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '-28deg'] });
+  const botY = pop.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 10 * k, 6 * k] });
+  const botRot = pop.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '14deg'] });
+  const flash = pop.interpolate({ inputRange: [0, 0.15, 0.6, 1], outputRange: [0, 1, 0.3, 0] });
+  const flashScale = pop.interpolate({ inputRange: [0, 1], outputRange: [0.3, gold ? 3.2 : 2.2] });
+  const cx = 150 * k, cy = 415 * k; // where the capsule lands
+  const pieceColors = gold ? [GOLD, '#fff3b0', '#ffffff', '#ffb300'] : COLORS;
+  const R = 16 * k;
+  const half = (top) => (
+    <Svg width={R * 2 + 4} height={R + 4} viewBox={`${-R - 2} ${top ? -R - 2 : -2} ${R * 2 + 4} ${R + 4}`}>
+      {top ? (
+        <>
+          <Path d={`M${-R} 0A${R} ${R} 0 0 1 ${R} 0Z`} fill={color} stroke={INK} strokeWidth={2.5} />
+          <Ellipse cx={-R * 0.4} cy={-R * 0.5} rx={R * 0.25} ry={R * 0.14} fill="#fff" opacity={0.7} />
+        </>
+      ) : (
+        <Path d={`M${-R} 0A${R} ${R} 0 0 0 ${R} 0Z`} fill={gold ? '#ffe680' : '#fff'} stroke={INK} strokeWidth={2.5} />
+      )}
+    </Svg>
+  );
   return (
-    <View style={{ width, height: width * (470 / 300) }}>
+    <Animated.View style={{ width, height: width * (470 / 300), transform: [{ translateX: wobbleX }, { rotate: wobble }] }}>
       <Body width={width} hot={hot} />
       {/* knob */}
       <Animated.View pointerEvents="none" style={{
@@ -65,16 +98,36 @@ export default function Machine({ width, knob, drop, color, hot = 0 }) {
       }}>
         <View style={{ width: 20 * k, height: 20 * k, borderRadius: 10 * k, backgroundColor: INK }} />
       </Animated.View>
-      {/* capsule that drops into the chute */}
       {color && (
-        <Animated.View pointerEvents="none" style={{
-          position: 'absolute', left: 130 * k, top: 275 * k, opacity, transform: [{ translateY }],
-        }}>
-          <Svg width={40 * k} height={40 * k} viewBox="130 275 40 40">
-            <Capsule x={150} y={295} R={16} color={color} />
-          </Svg>
-        </Animated.View>
+        <>
+          {/* light flash behind the capsule as it opens */}
+          <Animated.View pointerEvents="none" style={{
+            position: 'absolute', left: cx - 30 * k, top: cy - 30 * k, width: 60 * k, height: 60 * k, borderRadius: 30 * k,
+            backgroundColor: gold ? '#fff3b0' : '#ffffff', opacity: flash, transform: [{ scale: flashScale }],
+          }} />
+          {/* the capsule: drops into the chute, then its halves pop apart */}
+          <Animated.View pointerEvents="none" style={{
+            position: 'absolute', left: cx - R - 2, top: 295 * k - R - 2, opacity, transform: [{ translateY }],
+          }}>
+            <Animated.View style={{ transform: [{ translateY: topY }, { rotate: topRot }] }}>{half(true)}</Animated.View>
+            <Animated.View style={{ marginTop: -2, transform: [{ translateY: botY }, { rotate: botRot }] }}>{half(false)}</Animated.View>
+          </Animated.View>
+          {/* confetti burst */}
+          {BURST.map((b, i) => (
+            <Animated.View key={i} pointerEvents="none" style={{
+              position: 'absolute', left: cx - b.size / 2, top: cy - b.size / 2,
+              width: b.size * (b.round ? 1 : 1.8), height: b.size, borderRadius: b.round ? b.size : 1.5,
+              backgroundColor: pieceColors[i % pieceColors.length],
+              opacity: pop.interpolate({ inputRange: [0, 0.05, 0.7, 1], outputRange: [0, 1, 1, 0] }),
+              transform: [
+                { translateX: pop.interpolate({ inputRange: [0, 1], outputRange: [0, b.dx * k * (gold ? 1.3 : 1)] }) },
+                { translateY: pop.interpolate({ inputRange: [0, 0.6, 1], outputRange: [0, b.dy * k * (gold ? 1.3 : 1), b.dy * k * (gold ? 1.3 : 1) + 22 * k] }) },
+                { rotate: pop.interpolate({ inputRange: [0, 1], outputRange: ['0deg', `${(i % 2 ? 1 : -1) * 240}deg`] }) },
+              ],
+            }} />
+          ))}
+        </>
       )}
-    </View>
+    </Animated.View>
   );
 }
