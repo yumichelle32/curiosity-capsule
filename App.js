@@ -19,23 +19,23 @@ const STR = {
     title: '每日兴趣盲盒', sub: '拧一下，开出一个你平时刷不到的东西。',
     streak: '连续天数', opened: '已开话题', closed: '今天的盲盒还没开',
     closedHint: '点一下扭蛋机，看看开出什么。', twist: '拧一下',
-    open: (p) => `打开${p}搜索 →`, video: '▶ 在 TikTok 看这个视频', more: (p) => `在${p}搜这个话题`, watched: '我看过了', watchedDone: '✓ 已看过',
-    again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: `今天的 ${DAILY_LIMIT} 次用完了，明天再来。`, copy: '复制搜索词', copied: '✓ 已复制',
+    open: (p) => `打开${p}搜索 →`, video: '▶ 在 TikTok 看这个视频', more: (p) => `在${p}搜这个话题`,
+    again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: `今天的 ${DAILY_LIMIT} 次用完了，明天再来。`,
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
-    search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', copiedHint: '搜索词已复制，没跳到搜索页的话，在搜索框里粘贴就行。', allOut: '能开的话题都开完了，放开几个类别试试。',
+    search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
     title: 'Daily curiosity capsule', sub: 'Twist it. Get something your feed would never show you.',
     streak: 'Day streak', opened: 'Topics opened', closed: "Today's capsule is still closed",
     closedHint: 'Tap the machine and see what comes out.', twist: 'Twist it',
-    open: (p) => `Search on ${p} →`, video: '▶ Watch it on TikTok', more: (p) => `Search it on ${p}`, watched: 'I watched it', watchedDone: '✓ Watched',
-    again: (n) => `Twist another (${n} left today)`, limit: `You've used all ${DAILY_LIMIT} twists today. Come back tomorrow.`, copy: 'Copy term', copied: '✓ Copied',
+    open: (p) => `Search on ${p} →`, video: '▶ Watch it on TikTok', more: (p) => `Search it on ${p}`,
+    again: (n) => `Twist another (${n} left today)`, limit: `You've used all ${DAILY_LIMIT} twists today. Come back tomorrow.`,
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
-    search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", copiedHint: 'Search term copied. If the app opens on its home screen, paste it into search.', allOut: 'Nothing left to open. Turn a few categories back on.',
+    search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
   },
 };
 
@@ -73,7 +73,6 @@ function AppInner() {
   const { width } = useWindowDimensions();
   const today = dayKey();
   const [S, setS] = useState(null);
-  const [copied, setCopied] = useState(false);
   const [msg, setMsg] = useState('');
   const knob = useRef(new Animated.Value(0)).current;
   const drop = useRef(new Animated.Value(0)).current;
@@ -142,7 +141,7 @@ function AppInner() {
 
   const twist = async () => {
     if (busy || S.count >= DAILY_LIMIT) return;
-    setBusy(true); setMsg(''); setCopied(false);
+    setBusy(true); setMsg('');
     let hotList = hotCapsules(trends);
     // All trending videos watched: ask the server for the newest list before picking.
     if (trends.length && !hotList.some((x) => !S.seenHot.includes(x.key)) && Date.now() - lastRefresh.current > 10 * 60 * 1000) {
@@ -206,10 +205,6 @@ function AppInner() {
     setMsg(L.openFail);
   };
 
-  const copyIt = async () => {
-    await Clipboard.setStringAsync(P.kw(t));
-    setCopied(true);
-  };
 
   const markDone = () => {
     if (S.done) return;
@@ -290,14 +285,6 @@ function AppInner() {
               ) : (
                 <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
               )}
-              <View style={st.row}>
-                <Pressable onPress={markDone} style={[btn, st.flex, S.done && st.green]}>
-                  <Text style={[st.btnT, { color: S.done ? '#fff' : C.ink }]}>{S.done ? L.watchedDone : L.watched}</Text>
-                </Pressable>
-                <Pressable onPress={copyIt} style={[btn, st.flex]}>
-                  <Text style={[st.btnT, { color: C.ink }]}>{copied ? L.copied : L.copy}</Text>
-                </Pressable>
-              </View>
               <Pressable onPress={() => twist()} disabled={left <= 0 || busy} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}>
                 <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.again(left)}</Text>
               </Pressable>
