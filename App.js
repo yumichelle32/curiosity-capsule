@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated, AppState, Easing, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View,
   useColorScheme, useWindowDimensions,
@@ -16,6 +16,7 @@ import { captureRef } from 'react-native-view-shot';
 import * as Sharing from 'expo-sharing';
 import { CATS, GROUPS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
+import { THEMES, THEME_KEYS, themeFor } from './themes';
 
 const KEY = 'capsule-state-v3';
 const DAILY_LIMIT = 10;
@@ -46,6 +47,7 @@ const STR = {
     save: '★ 放进金蛋', saved: '★ 已放金蛋', goldFull: (n) => `${n} 颗金蛋已经放满了。先在下面长按一颗拿出来，才能放新的。`, hide: '✕ 讨厌，放进坏蛋', hideAsk: '只用在你真的很讨厌的东西上。它会消失 3 个月，之后偶尔还会再出现。确定吗？', hideYes: '确定，放进坏蛋', cancel: '取消', hideFull: (n) => `${n} 颗坏蛋已经放满了。先在下面恢复一颗，才能放新的。`, hiddenMsg: '已放进坏蛋，3 个月内不会再出现。', undo: '撤销', favs: '金蛋', favsEmpty: '在特别喜欢的扭蛋上点「★ 放进金蛋」，最多 10 颗。', favsHint: '点一下再去搜 · 长按拿出来', hiddenTitle: '坏蛋', hiddenHint: '讨厌的扭蛋会变成坏蛋，最多放 20 颗。3 个月后会自动变回好蛋，点一颗可以马上恢复。',
     welcome: (n, b, max) => n <= 1 ? '欢迎回来！明天再来，就能多拿 1 次扭蛋。' : `连续第 ${n} 天！今天多送你 ${b} 次扭蛋 🎁${max ? ' 已经是最多的奖励了，继续保持！' : ' 明天再来还会更多。'}`,
     rareTitle: 'Bravo！', rareSub: '抽到大热门了！', rareBadge: '★ 大热门', share: '分享', shareFooter: '你会扭到什么？ · Curiosity Capsule', shareFail: '没能生成图片，再试一次。',
+    theme: '外观',
     language: '语言', reset: '重置今天的次数（测试版）', privacy: '隐私政策', support: '帮助与反馈',
     search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', xNote: '这是 X 上的热门，原帖在 X 上。', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
@@ -62,6 +64,7 @@ const STR = {
     save: '★ Golden egg', saved: '★ Golden!', goldFull: (n) => `All ${n} golden spots are full. Long-press one below to free a spot.`, hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, make it a bad egg', cancel: 'Cancel', hideFull: (n) => `All ${n} bad egg spots are full. Bring one back below to add another.`, hiddenMsg: "Into the bad eggs. You won't see it for 3 months.", undo: 'Undo', favs: 'Golden eggs', favsEmpty: 'Tap ★ Golden egg on a capsule you love. Up to 10.', favsHint: 'Tap to search again · hold to take out', hiddenTitle: 'Bad eggs', hiddenHint: 'Capsules you hate turn into bad eggs, up to 20. After 3 months they turn good again. Tap one to bring it back now.',
     welcome: (n, b, max) => n <= 1 ? 'Welcome! Come back tomorrow for a bonus twist.' : `Day ${n} in a row! +${b} bonus twist${b > 1 ? 's' : ''} today 🎁${max ? ' That is the max bonus. Keep it going!' : ' Come back tomorrow for even more.'}`,
     rareTitle: 'Bravo!', rareSub: 'You got a big trend!', rareBadge: '★ Big trend', share: 'Share', shareFooter: 'What will you get? · Curiosity Capsule', shareFail: "Couldn't make the picture. Try again.",
+    theme: 'Look',
     language: 'Language', reset: "Reset today's twists (test version)", privacy: 'Privacy policy', support: 'Help & feedback',
   },
   es: {
@@ -77,6 +80,7 @@ const STR = {
     save: '★ Huevo de oro', saved: '★ ¡De oro!', goldFull: (n) => `Los ${n} huevos de oro están llenos. Mantén pulsado uno abajo para liberar un espacio.`, hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, rómpela', cancel: 'Cancelar', hideFull: (n) => `Los ${n} espacios de cápsulas rotas están llenos. Recupera una abajo para romper otra.`, hiddenMsg: 'A las cápsulas rotas. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Huevos de oro', favsEmpty: 'Toca ★ Huevo de oro en una cápsula que te encante. Hasta 10.', favsHint: 'Toca para buscar · mantén pulsado para sacar', hiddenTitle: 'Cápsulas rotas', hiddenHint: 'Las cápsulas que odias se rompen, hasta 20. A los 3 meses vuelven a estar bien. Toca una para recuperarla ya.',
     welcome: (n, b, max) => n <= 1 ? '¡Bienvenido! Vuelve mañana y gana un giro extra.' : `¡Día ${n} seguido! +${b} giro${b > 1 ? 's' : ''} extra hoy 🎁${max ? ' Ya tienes el máximo. ¡Sigue así!' : ' Vuelve mañana y habrá más.'}`,
     rareTitle: '¡Bravo!', rareSub: '¡Te salió una gran tendencia!', rareBadge: '★ Gran tendencia', share: 'Compartir', shareFooter: '¿Qué te saldrá a ti? · Curiosity Capsule', shareFail: 'No se pudo crear la imagen. Inténtalo otra vez.',
+    theme: 'Apariencia',
     language: 'Idioma', reset: 'Reiniciar giros de hoy (versión de prueba)', privacy: 'Política de privacidad', support: 'Ayuda y comentarios',
   },
 };
@@ -113,9 +117,10 @@ const initial = (today) => ({
 function AppInner() {
   const scheme = useColorScheme();
   const dark = scheme === 'dark';
-  const C = dark
-    ? { bg: '#141a33', ink: '#f4f1e6', soft: '#b9bdd6', card: '#1f2747', line: '#3a4470' }
-    : { bg: '#ffd23f', ink: '#1b1f3b', soft: '#5a4a12', card: '#fffaf0', line: '#1b1f3b' };
+  const [themeKey, setThemeKey] = useState('sunny');
+  const T = themeFor(themeKey, dark);
+  const C = T.C;
+  const st = useMemo(() => makeStyles(T), [themeKey, dark]);
   const { width } = useWindowDimensions();
   const today = dayKey();
   const [S, setS] = useState(null);
@@ -165,6 +170,7 @@ function AppInner() {
       // Hidden capsules come back after HIDE_DAYS, so nobody builds a permanent bubble.
       st.hidden = (st.hidden || []).filter((h) => !h.at || Date.now() - h.at < HIDE_DAYS * 864e5);
       if (st.cur) drop.setValue(1);
+      setThemeKey(THEMES[st.theme] ? st.theme : 'sunny');
       setS(st);
     })();
     loadTrends(today).then(setTrends);
@@ -364,7 +370,7 @@ function AppInner() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'left', 'right']}>
-      <StatusBar style={dark ? 'light' : 'dark'} />
+      <StatusBar style={T.isDark ? 'light' : 'dark'} />
       <ScrollView contentContainerStyle={st.wrap}>
         <View style={st.head}>
           <View style={{ flex: 1 }}>
@@ -400,7 +406,7 @@ function AppInner() {
             <View>
               <Text style={[st.topic, { color: C.soft }]}>{L.closed}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{L.closedHint}</Text>
-              <Pressable onPress={() => twist()} disabled={busy || left <= 0} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}><Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit(limit) : L.twist}</Text></Pressable>
+              <Pressable onPress={() => twist()} disabled={busy || left <= 0} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}><Text style={[st.btnT, { color: T.onPrimary }]}>{left <= 0 ? L.limit(limit) : L.twist}</Text></Pressable>
             </View>
           ) : (
             <View>
@@ -424,14 +430,14 @@ function AppInner() {
               )}
               <View style={[st.row, { marginTop: 4 }]}>
                 <Pressable onPress={() => toggleFav(t)} style={[btn, { flex: 1, marginTop: 0 }]} accessibilityRole="button">
-                  <Text style={[st.btnT, { color: C.ink, fontSize: 15 }]}>{isFav(t) ? L.saved : L.save}</Text>
+                  <Text style={[st.btnT, { color: C.ink, fontSize: T.fs * 15 }]}>{isFav(t) ? L.saved : L.save}</Text>
                 </Pressable>
                 <Pressable onPress={() => setAskHide(idOf(t))} style={[btn, { flex: 1, marginTop: 0 }]} accessibilityRole="button">
-                  <Text style={[st.btnT, { color: C.ink, fontSize: 15 }]}>{L.hide}</Text>
+                  <Text style={[st.btnT, { color: C.ink, fontSize: T.fs * 15 }]}>{L.hide}</Text>
                 </Pressable>
                 {Platform.OS !== 'web' && (
                   <Pressable onPress={shareIt} style={[btn, { marginTop: 0, width: 52, paddingHorizontal: 0 }]} accessibilityRole="button" accessibilityLabel={L.share}>
-                    <Text style={[st.btnT, { color: C.ink, fontSize: 20 }]}>↗</Text>
+                    <Text style={[st.btnT, { color: C.ink, fontSize: T.fs * 20 }]}>↗</Text>
                   </Pressable>
                 )}
               </View>
@@ -444,10 +450,10 @@ function AppInner() {
                       <Text style={[st.small, { color: C.ink, marginBottom: 8 }]}>{L.hideAsk}</Text>
                       <View style={st.row}>
                         <Pressable onPress={() => hideIt(t)} style={[btn, { flex: 1, marginTop: 0, backgroundColor: C.ink }]} accessibilityRole="button">
-                          <Text style={[st.btnT, { color: C.card, fontSize: 15 }]}>{L.hideYes}</Text>
+                          <Text style={[st.btnT, { color: C.card, fontSize: T.fs * 15 }]}>{L.hideYes}</Text>
                         </Pressable>
                         <Pressable onPress={() => setAskHide(null)} style={[btn, { flex: 1, marginTop: 0 }]} accessibilityRole="button">
-                          <Text style={[st.btnT, { color: C.ink, fontSize: 15 }]}>{L.cancel}</Text>
+                          <Text style={[st.btnT, { color: C.ink, fontSize: T.fs * 15 }]}>{L.cancel}</Text>
                         </Pressable>
                       </View>
                     </>
@@ -463,7 +469,7 @@ function AppInner() {
                 </View>
               )}
               <Pressable onPress={() => twist()} disabled={left <= 0 || busy} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}>
-                <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit(limit) : L.again(left)}</Text>
+                <Text style={[st.btnT, { color: T.onPrimary }]}>{left <= 0 ? L.limit(limit) : L.again(left)}</Text>
               </Pressable>
               <Text style={[st.small, { color: C.soft, marginTop: 12 }]}>{left <= 0 ? '' : S.done ? L.tipAfter : L.tipBefore}</Text>
             </View>
@@ -496,7 +502,7 @@ function AppInner() {
                     </Pressable>
                   ))}
                 </ScrollView>
-                <Text style={[st.small, { color: C.soft, fontSize: 12 }]}>{L.favsHint}</Text>
+                <Text style={[st.small, { color: C.soft, fontSize: T.fs * 12 }]}>{L.favsHint}</Text>
               </>
             )}
           </View>
@@ -548,6 +554,15 @@ function AppInner() {
         </Pressable>
         {showSettings && (
         <View style={[box, { marginTop: 12 }]}>
+          <Text style={[st.h3, { color: C.ink }]}>{L.theme}</Text>
+          <View style={[st.chips, { marginBottom: 16 }]}>
+            {THEME_KEYS.map((k) => (
+              <Pressable key={k} onPress={() => { setThemeKey(k); update({ theme: k }); }} accessibilityRole="button"
+                style={[st.chip, { borderColor: C.line, backgroundColor: themeKey === k ? C.ink : 'transparent' }]}>
+                <Text style={[st.chipT, { color: themeKey === k ? C.bg : C.ink }]}>{THEMES[k].emoji} {THEMES[k].name[S.lang] || THEMES[k].name.en}</Text>
+              </Pressable>
+            ))}
+          </View>
           <Text style={[st.h3, { color: C.ink }]}>{L.language}</Text>
           <View style={[st.chips, { marginBottom: 16 }]}>
             {LANGS.map((l) => (
@@ -606,44 +621,48 @@ export default function App() {
   return <SafeAreaProvider><AppInner /></SafeAreaProvider>;
 }
 
-const st = StyleSheet.create({
+const makeStyles = (T) => {
+  const f = (n) => Math.round(n * T.fs);
+  const r = (n) => Math.round(n * T.radius);
+  return StyleSheet.create({
   eggs: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
   strip: { paddingVertical: 14 },
   stripHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   stripRow: { gap: 6, paddingVertical: 8 },
   egg: { width: 58, alignItems: 'center' },
-  eggT: { fontSize: 10, fontWeight: '600', width: 56, textAlign: 'center' },
-  welcome: { marginTop: 12, borderWidth: 2, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 14, borderStyle: 'dashed' },
-  welcomeT: { fontSize: 15, fontWeight: '700', lineHeight: 21 },
+  eggT: { fontSize: f(10), fontWeight: '600', width: 56, textAlign: 'center' },
+  welcome: { marginTop: 12, borderWidth: 2, borderRadius: r(16), paddingVertical: 10, paddingHorizontal: 14, borderStyle: 'dashed' },
+  welcomeT: { fontSize: f(15), fontWeight: '700', lineHeight: f(21) },
   offscreen: { position: 'absolute', left: -2000, top: 0 },
   footer: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 32 },
   wrap: { padding: 16, paddingBottom: 48, width: '100%', maxWidth: 560, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  h1: { fontSize: 32, fontWeight: '800', letterSpacing: -0.5, lineHeight: 36 },
-  sub: { fontSize: 16, marginTop: 4 },
+  h1: { fontSize: f(32), fontWeight: '800', letterSpacing: -0.5, lineHeight: f(36) },
+  sub: { fontSize: f(16), marginTop: 4 },
   langBtn: { minWidth: 48, paddingHorizontal: 12 },
   pills: { flexDirection: 'row', gap: 10, marginTop: 14 },
-  pill: { borderWidth: 2, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 14, alignItems: 'center' },
-  pillN: { fontSize: 24, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  small: { fontSize: 13 },
-  box: { borderWidth: 2, borderRadius: 22, padding: 20, shadowOffset: { width: 5, height: 5 }, shadowOpacity: 1, shadowRadius: 0 },
+  pill: { borderWidth: 2, borderRadius: r(14), paddingVertical: 6, paddingHorizontal: 14, alignItems: 'center' },
+  pillN: { fontSize: f(24), fontWeight: '800', fontVariant: ['tabular-nums'] },
+  small: { fontSize: f(13) },
+  box: { borderWidth: 2, borderRadius: r(22), padding: 20, shadowOffset: { width: T.shadow, height: T.shadow }, shadowOpacity: T.shadow ? 1 : 0, shadowRadius: 0 },
   tag: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 3 },
-  tagT: { color: '#fff', fontWeight: '700', fontSize: 14 },
-  topic: { fontSize: 34, fontWeight: '800', letterSpacing: -0.5, marginTop: 10, marginBottom: 6 },
-  hook: { fontSize: 17, lineHeight: 24, marginBottom: 12 },
-  btn: { borderWidth: 2, borderRadius: 14, minHeight: 48, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
-  btnT: { fontSize: 16, fontWeight: '700' },
-  red: { backgroundColor: '#e8322b', borderColor: '#b9221d' },
-  black: { backgroundColor: '#111', borderColor: '#111' },
-  green: { backgroundColor: '#16a36a', borderColor: '#0e7a4e' },
+  tagT: { color: '#fff', fontWeight: '700', fontSize: f(14) },
+  topic: { fontSize: f(34), fontWeight: '800', letterSpacing: -0.5, marginTop: 10, marginBottom: 6 },
+  hook: { fontSize: f(17), lineHeight: f(24), marginBottom: 12 },
+  btn: { borderWidth: 2, borderRadius: r(14), minHeight: Math.round(48 * Math.max(T.fs, 1)), paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
+  btnT: { fontSize: f(16), fontWeight: '700' },
+  red: { backgroundColor: T.primary, borderColor: T.primaryLine },
+  black: { backgroundColor: T.second, borderColor: T.second },
+  green: { backgroundColor: T.good, borderColor: T.goodLine },
   row: { flexDirection: 'row', gap: 10 },
   flex: { flex: 1 },
-  h3: { fontSize: 17, fontWeight: '800', marginBottom: 6 },
+  h3: { fontSize: f(17), fontWeight: '800', marginBottom: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { borderWidth: 2, borderRadius: 999, paddingHorizontal: 12, minHeight: 40, justifyContent: 'center' },
-  chipT: { fontSize: 14, fontWeight: '600' },
+  chipT: { fontSize: f(14), fontWeight: '600' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 8 },
-  cap: { width: '48%', flexGrow: 1, borderWidth: 2, borderRadius: 16, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  cap: { width: '48%', flexGrow: 1, borderWidth: 2, borderRadius: r(16), padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
   dot: { width: 20, height: 20, borderRadius: 10, borderWidth: 2 },
-  capT: { fontSize: 15, fontWeight: '700' },
-});
+  capT: { fontSize: f(15), fontWeight: '700' },
+  });
+};
