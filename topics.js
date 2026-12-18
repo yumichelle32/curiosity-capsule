@@ -509,3 +509,104 @@ export const TOPICS = [
   "hookEn": "What did makeup actually look like in 1750?"
  }
 ];
+
+// The 33 categories in 8 groups, so the skip list stays short.
+export const GROUPS = [
+ {
+  "k": "nature",
+  "en": "Nature & animals",
+  "es": "Naturaleza y animales",
+  "zh": "自然和动物",
+  "cats": [
+   "Nature",
+   "Animals",
+   "Gardening",
+   "Environment"
+  ]
+ },
+ {
+  "k": "science",
+  "en": "Science & tech",
+  "es": "Ciencia y tecnología",
+  "zh": "科学和科技",
+  "cats": [
+   "Science",
+   "Space",
+   "Tech",
+   "Vehicles"
+  ]
+ },
+ {
+  "k": "arts",
+  "en": "Art & style",
+  "es": "Arte y estilo",
+  "zh": "艺术和时尚",
+  "cats": [
+   "Art",
+   "Crafts",
+   "Architecture",
+   "Fashion",
+   "Beauty"
+  ]
+ },
+ {
+  "k": "food",
+  "en": "Food",
+  "es": "Comida",
+  "zh": "美食",
+  "cats": [
+   "Food"
+  ]
+ },
+ {
+  "k": "play",
+  "en": "Sports & games",
+  "es": "Deportes y juegos",
+  "zh": "运动和游戏",
+  "cats": [
+   "Sports",
+   "Gaming"
+  ]
+ },
+ {
+  "k": "fun",
+  "en": "Music, film & comedy",
+  "es": "Música, cine y humor",
+  "zh": "音乐、影视和搞笑",
+  "cats": [
+   "Music",
+   "Dance",
+   "Film & TV",
+   "Comedy",
+   "Books"
+  ]
+ },
+ {
+  "k": "world",
+  "en": "World & history",
+  "es": "Mundo e historia",
+  "zh": "世界和历史",
+  "cats": [
+   "World",
+   "History",
+   "Travel",
+   "Words",
+   "News"
+  ]
+ },
+ {
+  "k": "life",
+  "en": "Life & work",
+  "es": "Vida y trabajo",
+  "zh": "生活和工作",
+  "cats": [
+   "Odd jobs",
+   "Home & DIY",
+   "Money",
+   "Health",
+   "Psychology",
+   "Learning",
+   "Business"
+  ]
+ }
+];

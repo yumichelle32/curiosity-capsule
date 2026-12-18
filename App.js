@@ -10,7 +10,7 @@ import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import Machine from './Machine';
 import BadEgg from './BadEgg';
-import { CATS, TOPICS } from './topics';
+import { CATS, GROUPS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
 
 const KEY = 'capsule-state-v3';
@@ -36,7 +36,7 @@ const STR = {
     open: (p) => `打开${p}搜索 →`, video: '▶ 在 TikTok 看这个视频', more: (p) => `在${p}搜这个话题`,
     again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: `今天的 ${DAILY_LIMIT} 次用完了，明天再来。`,
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
-    prefs: '你平时常刷什么？', prefsHint: '点掉你平时已经刷很多的类别，扭蛋就会带你去看别的东西。',
+    prefs: '跳过你常看的（可选）', prefsHint: '大部分扭蛋是热门。这里只影响探索类扭蛋：点掉你已经刷很多的类别。', settings: '设置',
     platform: '去哪里看', coll: '开过的扭蛋', collEmpty: '开过的话题会出现在这里，点一下可以再去搜。',
     save: '♡ 收藏', saved: '♥ 已收藏', hide: '✕ 讨厌，放进坏蛋', hideAsk: '只用在你真的很讨厌的东西上。它会消失 3 个月，之后偶尔还会再出现。确定吗？', hideYes: '确定，放进坏蛋', cancel: '取消', hideFull: (n) => `${n} 颗坏蛋已经放满了。先在下面恢复一颗，才能放新的。`, hiddenMsg: '已放进坏蛋，3 个月内不会再出现。', undo: '撤销', favs: '我的收藏', favsEmpty: '在扭蛋上点「♡ 收藏」，就会存在这里。点一下就能再去搜。', hiddenTitle: '坏蛋', hiddenHint: '讨厌的扭蛋会变成坏蛋，最多放 20 颗。3 个月后会自动变回好蛋，点一颗可以马上恢复。',
     language: '语言', reset: '重置今天的次数（测试版）', privacy: '隐私政策', support: '帮助与反馈',
@@ -49,7 +49,7 @@ const STR = {
     open: (p) => `Search on ${p} →`, video: '▶ Watch it on TikTok', more: (p) => `Search it on ${p}`,
     again: (n) => `Twist another (${n} left today)`, limit: `You've used all ${DAILY_LIMIT} twists today. Come back tomorrow.`,
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
-    prefs: 'What do you already watch?', prefsHint: 'Turn off what you already watch a lot, so your capsules take you somewhere new.',
+    prefs: 'Skip what you already watch (optional)', prefsHint: 'Most capsules are trending. This only changes the explore ones: turn off a group you already see all the time.', settings: 'Settings',
     platform: 'Watch on', coll: 'Opened capsules', collEmpty: 'Topics you open land here. Tap one to search it again.',
     search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', xNote: 'This is trending on X. See the original posts there.', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
     save: '♡ Save', saved: '♥ Saved', hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, make it a bad egg', cancel: 'Cancel', hideFull: (n) => `All ${n} bad egg spots are full. Bring one back below to add another.`, hiddenMsg: "Into the bad eggs. You won't see it for 3 months.", undo: 'Undo', favs: 'Favorites', favsEmpty: 'Tap ♡ Save on a capsule to keep it here. Tap one to search it again.', hiddenTitle: 'Bad eggs', hiddenHint: 'Capsules you hate turn into bad eggs, up to 20. After 3 months they turn good again. Tap one to bring it back now.',
@@ -62,7 +62,7 @@ const STR = {
     open: (p) => `Buscar en ${p} →`, video: '▶ Verlo en TikTok', more: (p) => `Buscarlo en ${p}`,
     again: (n) => `Girar otra (quedan ${n} hoy)`, limit: `Ya usaste tus ${DAILY_LIMIT} giros de hoy. Vuelve mañana.`,
     tipBefore: 'Con dos o tres videos basta. El algoritmo notará que te interesa.', tipAfter: '¡Bien! Gira otra.',
-    prefs: '¿Qué ves normalmente?', prefsHint: 'Desactiva lo que ya ves mucho, para que tus cápsulas te lleven a algo nuevo.',
+    prefs: 'Omite lo que ya ves (opcional)', prefsHint: 'La mayoría de las cápsulas son tendencias. Esto solo cambia las de explorar: desactiva un grupo que ya ves todo el tiempo.', settings: 'Ajustes',
     platform: 'Ver en', coll: 'Cápsulas abiertas', collEmpty: 'Aquí aparecen los temas que abres. Toca uno para buscarlo otra vez.',
     search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', xNote: 'Esto es tendencia en X. Mira las publicaciones originales allí.', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
     save: '♡ Guardar', saved: '♥ Guardado', hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, rómpela', cancel: 'Cancelar', hideFull: (n) => `Los ${n} espacios de cápsulas rotas están llenos. Recupera una abajo para romper otra.`, hiddenMsg: 'A las cápsulas rotas. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Favoritos', favsEmpty: 'Toca ♡ Guardar en una cápsula para guardarla aquí. Toca una para buscarla otra vez.', hiddenTitle: 'Cápsulas rotas', hiddenHint: 'Las cápsulas que odias se rompen, hasta 20. A los 3 meses vuelven a estar bien. Toca una para recuperarla ya.',
@@ -96,7 +96,7 @@ const hotCapsules = (trends) => trends.map((t) => ({ ...t, key: 'topic:' + t.en.
 
 const initial = (today) => ({
   date: today, cur: null, count: 0, done: false, hist: [], seenHot: [], recent: [], favs: [], hidden: [],
-  exclude: ['Food', 'Gaming', 'Beauty'], platform: 'tiktok', lang: null,
+  exclude: [], platform: 'tiktok', lang: null,
 });
 
 function AppInner() {
@@ -115,6 +115,7 @@ function AppInner() {
   const shake = useRef(new Animated.Value(0)).current;
   const pop = useRef(new Animated.Value(1)).current;
   const [busy, setBusy] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
   const [undo, setUndo] = useState(null);
   const [askHide, setAskHide] = useState(null); // capsule waiting for "never again" confirmation // capsule just hidden, so it can be brought back
   const [trends, setTrends] = useState([]);
@@ -290,9 +291,10 @@ function AppInner() {
     update({ done: true, hist: [{ d: today, ...snap(t) }, ...S.hist].slice(0, 500) });
   };
 
-  const toggleCat = (k) => {
-    const ex = S.exclude.includes(k) ? S.exclude.filter((x) => x !== k) : [...S.exclude, k];
-    if (ex.length > Object.keys(CATS).length - 2) return;
+  const groupOff = (g) => g.cats.every((c) => S.exclude.includes(c));
+  const toggleGroup = (g) => {
+    const ex = groupOff(g) ? S.exclude.filter((x) => !g.cats.includes(x)) : [...new Set([...S.exclude, ...g.cats])];
+    if (GROUPS.every((x) => x.cats.every((c) => ex.includes(c)))) return; // keep at least one group on
     update({ exclude: ex });
   };
 
@@ -414,7 +416,61 @@ function AppInner() {
           </Pressable>
         )}
 
+        <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.favs}</Text>
+        {(S.favs || []).length === 0 && <Text style={[st.small, { color: C.soft }]}>{L.favsEmpty}</Text>}
+        <View style={st.grid}>
+          {(S.favs || []).map((f) => (
+            <Pressable key={f.id} onPress={() => openIt(f)} style={[st.cap, { backgroundColor: C.card, borderColor: C.line }]} accessibilityRole="button">
+              <View style={[st.dot, { borderColor: C.line, backgroundColor: f.hot ? GOLD : CATS[f.cat]?.color || '#999' }]} />
+              <View style={{ flex: 1 }}>
+                <Text style={[st.capT, { color: C.ink }]}>{nameOf(f)}</Text>
+                <Text style={[st.small, { color: C.soft }]}>{L.search}: {P.kw(withQ(f, P))}</Text>
+              </View>
+              <Pressable onPress={() => toggleFav(f)} hitSlop={10} accessibilityRole="button" accessibilityLabel={L.saved}>
+                <Text style={{ fontSize: 22, color: '#e8322b' }}>♥</Text>
+              </Pressable>
+            </Pressable>
+          ))}
+        </View>
+
         <View style={[box, { marginTop: 18 }]}>
+          <Text style={[st.h3, { color: C.ink, marginTop: 0 }]}>{L.hiddenTitle} {(S.hidden || []).length}/{MAX_HIDDEN}</Text>
+          <Text style={[st.small, { color: C.soft, marginBottom: 8 }]}>{L.hiddenHint}</Text>
+          <View style={st.eggs}>
+            {Array.from({ length: MAX_HIDDEN }, (_, i) => (S.hidden || [])[i]).map((h, i) => h ? (
+              <Pressable key={h.id} onPress={() => unhide(h.id)} style={st.egg} accessibilityRole="button" accessibilityLabel={nameOf(h)}>
+                <BadEgg size={44} color={h.hot ? GOLD : CATS[h.cat]?.color || '#999'} line={C.line} />
+                <Text numberOfLines={1} style={[st.eggT, { color: C.ink }]}>{nameOf(h)}</Text>
+              </Pressable>
+            ) : (
+              <View key={'empty' + i} style={st.egg}><BadEgg size={44} line={C.line} /></View>
+            ))}
+          </View>
+        </View>
+
+        <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.coll}</Text>
+        {S.hist.length === 0 && <Text style={[st.small, { color: C.soft }]}>{L.collEmpty}</Text>}
+        <View style={st.grid}>
+          {S.hist.map((h, i) => (
+            // Tap an opened capsule to search it again (older entries only saved the name).
+            <Pressable key={h.d + i} onPress={() => openIt({ ...h, kwEn: h.kwEn || h.en })} style={[st.cap, { backgroundColor: C.card, borderColor: C.line }]} accessibilityRole="button">
+              <View style={[st.dot, { borderColor: C.line, backgroundColor: h.hot ? GOLD : CATS[h.cat]?.color || '#999' }]} />
+              <View style={{ flex: 1 }}>
+                <Text style={[st.capT, { color: C.ink }]}>{nameOf(h)}</Text>
+                <Text style={[st.small, { color: C.soft }]}>{h.d}</Text>
+              </View>
+              <Pressable onPress={() => toggleFav({ ...h, kwEn: h.kwEn || h.en })} hitSlop={10} accessibilityRole="button" accessibilityLabel={isFav(h) ? L.saved : L.save}>
+                <Text style={{ fontSize: 22, color: isFav(h) ? '#e8322b' : C.soft }}>{isFav(h) ? '♥' : '♡'}</Text>
+              </Pressable>
+            </Pressable>
+          ))}
+        </View>
+
+        <Pressable onPress={() => setShowSettings(!showSettings)} style={[btn, { marginTop: 26 }]} accessibilityRole="button">
+          <Text style={[st.btnT, { color: C.ink }]}>⚙ {L.settings} {showSettings ? '▲' : '▼'}</Text>
+        </Pressable>
+        {showSettings && (
+        <View style={[box, { marginTop: 12 }]}>
           <Text style={[st.h3, { color: C.ink }]}>{L.language}</Text>
           <View style={[st.chips, { marginBottom: 16 }]}>
             {LANGS.map((l) => (
@@ -436,64 +492,18 @@ function AppInner() {
           <Text style={[st.h3, { color: C.ink, marginTop: 16 }]}>{L.prefs}</Text>
           <Text style={[st.small, { color: C.soft, marginBottom: 10 }]}>{L.prefsHint}</Text>
           <View style={st.chips}>
-            {Object.keys(CATS).map((k) => {
-              const off = S.exclude.includes(k);
+            {GROUPS.map((g) => {
+              const off = groupOff(g);
               return (
-                <Pressable key={k} onPress={() => toggleCat(k)}
+                <Pressable key={g.k} onPress={() => toggleGroup(g)}
                   style={[st.chip, { borderColor: C.line, backgroundColor: off ? C.ink : 'transparent' }]}>
-                  <Text style={[st.chipT, { color: off ? C.bg : C.ink, textDecorationLine: off ? 'line-through' : 'none' }]}>{cat(k)}</Text>
+                  <Text style={[st.chipT, { color: off ? C.bg : C.ink, textDecorationLine: off ? 'line-through' : 'none' }]}>{g[S.lang] || g.en}</Text>
                 </Pressable>
               );
             })}
           </View>
-          <Text style={[st.h3, { color: C.ink, marginTop: 16 }]}>{L.hiddenTitle} {(S.hidden || []).length}/{MAX_HIDDEN}</Text>
-          <Text style={[st.small, { color: C.soft, marginBottom: 8 }]}>{L.hiddenHint}</Text>
-          <View style={st.eggs}>
-            {Array.from({ length: MAX_HIDDEN }, (_, i) => (S.hidden || [])[i]).map((h, i) => h ? (
-              <Pressable key={h.id} onPress={() => unhide(h.id)} style={st.egg} accessibilityRole="button" accessibilityLabel={nameOf(h)}>
-                <BadEgg size={44} color={h.hot ? GOLD : CATS[h.cat]?.color || '#999'} line={C.line} />
-                <Text numberOfLines={1} style={[st.eggT, { color: C.ink }]}>{nameOf(h)}</Text>
-              </Pressable>
-            ) : (
-              <View key={'empty' + i} style={st.egg}><BadEgg size={44} line={C.line} /></View>
-            ))}
-          </View>
         </View>
-
-        <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.favs}</Text>
-        {(S.favs || []).length === 0 && <Text style={[st.small, { color: C.soft }]}>{L.favsEmpty}</Text>}
-        <View style={st.grid}>
-          {(S.favs || []).map((f) => (
-            <Pressable key={f.id} onPress={() => openIt(f)} style={[st.cap, { backgroundColor: C.card, borderColor: C.line }]} accessibilityRole="button">
-              <View style={[st.dot, { borderColor: C.line, backgroundColor: f.hot ? GOLD : CATS[f.cat]?.color || '#999' }]} />
-              <View style={{ flex: 1 }}>
-                <Text style={[st.capT, { color: C.ink }]}>{nameOf(f)}</Text>
-                <Text style={[st.small, { color: C.soft }]}>{L.search}: {P.kw(withQ(f, P))}</Text>
-              </View>
-              <Pressable onPress={() => toggleFav(f)} hitSlop={10} accessibilityRole="button" accessibilityLabel={L.saved}>
-                <Text style={{ fontSize: 22, color: '#e8322b' }}>♥</Text>
-              </Pressable>
-            </Pressable>
-          ))}
-        </View>
-
-        <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.coll}</Text>
-        {S.hist.length === 0 && <Text style={[st.small, { color: C.soft }]}>{L.collEmpty}</Text>}
-        <View style={st.grid}>
-          {S.hist.map((h, i) => (
-            // Tap an opened capsule to search it again (older entries only saved the name).
-            <Pressable key={h.d + i} onPress={() => openIt({ ...h, kwEn: h.kwEn || h.en })} style={[st.cap, { backgroundColor: C.card, borderColor: C.line }]} accessibilityRole="button">
-              <View style={[st.dot, { borderColor: C.line, backgroundColor: h.hot ? GOLD : CATS[h.cat]?.color || '#999' }]} />
-              <View style={{ flex: 1 }}>
-                <Text style={[st.capT, { color: C.ink }]}>{nameOf(h)}</Text>
-                <Text style={[st.small, { color: C.soft }]}>{h.d}</Text>
-              </View>
-              <Pressable onPress={() => toggleFav({ ...h, kwEn: h.kwEn || h.en })} hitSlop={10} accessibilityRole="button" accessibilityLabel={isFav(h) ? L.saved : L.save}>
-                <Text style={{ fontSize: 22, color: isFav(h) ? '#e8322b' : C.soft }}>{isFav(h) ? '♥' : '♡'}</Text>
-              </Pressable>
-            </Pressable>
-          ))}
-        </View>
+        )}
 
         <View style={st.footer}>
           <Pressable onPress={() => Linking.openURL(SITE + 'privacy.html')} accessibilityRole="link" hitSlop={8}>
