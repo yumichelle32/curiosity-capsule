@@ -132,6 +132,7 @@ function AppInner() {
   const shareRef = useRef(null);
   const [fx, setFx] = useState(null); // { type: 'gold' | 'bad', color } while its animation plays
   const playFx = (type, color) => {
+    if (!T.motion) return; // the Large text look keeps things calm
     fxP.stopAnimation(); fxP.setValue(0); setFx({ type, color });
     const ms = { gold: 1100, bad: 1300, rare: 2000 }[type];
     Animated.timing(fxP, { toValue: 1, duration: ms, easing: type === 'rare' ? Easing.linear : Easing.out(Easing.quad), useNativeDriver: true })
@@ -430,10 +431,10 @@ function AppInner() {
               )}
               <View style={[st.row, { marginTop: 4 }]}>
                 <Pressable onPress={() => toggleFav(t)} style={[btn, { flex: 1, marginTop: 0 }]} accessibilityRole="button">
-                  <Text style={[st.btnT, { color: C.ink, fontSize: T.fs * 15 }]}>{isFav(t) ? L.saved : L.save}</Text>
+                  <Text style={[st.btnT, { color: C.ink, fontSize: T.fs * 15 }]} {...(Platform.OS === 'web' ? {} : { numberOfLines: 1, adjustsFontSizeToFit: true })}>{isFav(t) ? L.saved : L.save}</Text>
                 </Pressable>
                 <Pressable onPress={() => setAskHide(idOf(t))} style={[btn, { flex: 1, marginTop: 0 }]} accessibilityRole="button">
-                  <Text style={[st.btnT, { color: C.ink, fontSize: T.fs * 15 }]}>{L.hide}</Text>
+                  <Text style={[st.btnT, { color: C.ink, fontSize: T.fs * 15 }]} {...(Platform.OS === 'web' ? {} : { numberOfLines: 1, adjustsFontSizeToFit: true })}>{L.hide}</Text>
                 </Pressable>
                 {Platform.OS !== 'web' && (
                   <Pressable onPress={shareIt} style={[btn, { marginTop: 0, width: 52, paddingHorizontal: 0 }]} accessibilityRole="button" accessibilityLabel={L.share}>
