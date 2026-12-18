@@ -19,7 +19,7 @@ function clean(data, today) {
     .map((t) => ({
       ...Object.fromEntries(['cat', ...FIELDS].map((k) => [k, t[k]])),
       // Spanish is optional: older files and failed translations fall back to English.
-      es: typeof t.es === 'string' ? t.es.slice(0, 120) : '', hookEs: typeof t.hookEs === 'string' ? t.hookEs.slice(0, 240) : '',
+      es: typeof t.es === 'string' ? t.es.slice(0, 120) : '', kwEs: typeof t.kwEs === 'string' ? t.kwEs.slice(0, 80) : '', hookEs: typeof t.hookEs === 'string' ? t.hookEs.slice(0, 240) : '',
       videos: Array.isArray(t.videos) ? t.videos.filter((v) => typeof v === 'string' && VIDEO.test(v)).slice(0, 3) : [],
       origin: t.origin === 'x' ? 'x' : 'tiktok',
       hot: true,
@@ -55,7 +55,7 @@ export async function loadKeywords() {
     .map((t) => ({
       cat: t.cat, en: String(t.en), zh: String(t.zh), hookEn: String(t.hookEn || ''), hookZh: String(t.hookZh || ''),
       kwEn: String(t.kwEn), kwZh: String(t.kwZh || t.zh), key: 'kw:' + String(t.en).toLowerCase(),
-      es: String(t.es || ''), hookEs: String(t.hookEs || ''),
+      es: String(t.es || ''), hookEs: String(t.hookEs || ''), kwEs: String(t.kwEs || ''),
     }));
   let cached = [];
   try { cached = pick(JSON.parse((await AsyncStorage.getItem(KCACHE)) || 'null')); } catch (e) {}

@@ -64,11 +64,11 @@ const cleanKw = (s) => String(s || '').replace(/[‘’]/g, "'").replace(/[“�
 
 const PLATFORMS = {
   // snssdk1233://search?keyword= opens TikTok's in-app search results (tested on iPhone, Dec 2026); the web address is the fallback.
-  tiktok: { name: 'TikTok', urls: (t) => [`snssdk1233://search?keyword=${encodeURIComponent(cleanKw(t.kwEn))}`, `https://www.tiktok.com/search?q=${encodeURIComponent(cleanKw(t.kwEn))}`], kw: (t) => cleanKw(t.kwEn) },
+  tiktok: { name: 'TikTok', urls: (t) => [`snssdk1233://search?keyword=${encodeURIComponent(cleanKw(t.q))}`, `https://www.tiktok.com/search?q=${encodeURIComponent(cleanKw(t.q))}`], kw: (t) => cleanKw(t.q) },
   // Instagram has no search link; its app opens hashtag pages (words joined, no spaces).
-  instagram: { name: 'Instagram', urls: (t) => [`instagram://tag?name=${encodeURIComponent(cleanKw(t.kwEn).replace(/[^A-Za-z0-9]/g, '').toLowerCase())}`, `https://www.instagram.com/explore/tags/${encodeURIComponent(cleanKw(t.kwEn).replace(/[^A-Za-z0-9]/g, '').toLowerCase())}/`], kw: (t) => '#' + cleanKw(t.kwEn).replace(/[^A-Za-z0-9]/g, '').toLowerCase() },
-  youtube: { name: 'YouTube', urls: (t) => [`https://www.youtube.com/results?search_query=${encodeURIComponent(cleanKw(t.kwEn) + ' shorts')}`], kw: (t) => cleanKw(t.kwEn) },
-  x: { name: 'X', urls: (t) => [`twitter://search?query=${encodeURIComponent(cleanKw(t.kwEn))}`, `https://x.com/search?q=${encodeURIComponent(cleanKw(t.kwEn))}`], kw: (t) => cleanKw(t.kwEn) },
+  instagram: { name: 'Instagram', urls: (t) => [`instagram://tag?name=${encodeURIComponent(cleanKw(t.q).replace(/[\s'\-&+\/=%$]/g, '').toLowerCase())}`, `https://www.instagram.com/explore/tags/${encodeURIComponent(cleanKw(t.q).replace(/[\s'\-&+\/=%$]/g, '').toLowerCase())}/`], kw: (t) => '#' + cleanKw(t.q).replace(/[\s'\-&+\/=%$]/g, '').toLowerCase() },
+  youtube: { name: 'YouTube', urls: (t) => [`https://www.youtube.com/results?search_query=${encodeURIComponent(cleanKw(t.q) + ' shorts')}`], kw: (t) => cleanKw(t.q) },
+  x: { name: 'X', urls: (t) => [`twitter://search?query=${encodeURIComponent(cleanKw(t.q))}`, `https://x.com/search?q=${encodeURIComponent(cleanKw(t.q))}`], kw: (t) => cleanKw(t.q) },
 };
 
 const dayKey = (d = new Date()) =>
@@ -145,6 +145,8 @@ function AppInner() {
   const L = STR[S.lang];
   const cat = (k) => CATS[k][S.lang] || CATS[k].en;
   // Topic text in the chosen language; English when a translation is missing.
+  // What to type in the search box: Spanish term for Spanish users, English otherwise.
+  const withQ = (x) => ({ ...x, q: (S.lang === 'es' && x.kwEs) || x.kwEn });
   const nameOf = (x) => (S.lang === 'zh' ? x.zh : S.lang === 'es' ? x.es : x.en) || x.en;
   const hookOf = (x) => (S.lang === 'zh' ? x.hookZh : S.lang === 'es' ? x.hookEs : x.hookEn) || x.hookEn;
 
@@ -240,7 +242,8 @@ function AppInner() {
     markDone();
   };
 
-  const openIt = async (x = t, plat = P) => {
+  const openIt = async (x0 = t, plat = P) => {
+    const x = withQ(x0);
     // On desktop there is no phone app to deep-link into, so only web links are used.
     const urls = Platform.OS === 'web' ? plat.urls(x).filter((u) => u.startsWith('http')) : plat.urls(x);
     // No automatic copy to the clipboard here: TikTok reads the clipboard when it opens,
@@ -322,7 +325,7 @@ function AppInner() {
               <Text style={[st.topic, { color: C.ink }]}>{nameOf(t)}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{hookOf(t)}</Text>
               {t.likes > 0 && <Text style={[st.small, { color: C.soft }]}>♥ {t.likes >= 1000 ? (t.likes / 1000).toFixed(1) + 'k' : t.likes}{t.author ? ` · @${t.author}` : ''}</Text>}
-              <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(t)}</Text>
+              <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(withQ(t))}</Text>
               </Pressable>
               {t.videos?.length ? (
                 <>

@@ -23,7 +23,7 @@ For each topic give the name, a one-line hook, and the words to type into TikTok
 
 Return ONLY a JSON code block, nothing after it:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"English name","zh":"中文名","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","es":"nombre en español","hookEs":"una frase corta en español","kwEn":"TikTok search words","kwZh":"中文搜索词"}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"English name","zh":"中文名","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","es":"nombre en español","hookEs":"una frase corta en español","kwEs":"términos de búsqueda en TikTok en español","kwEn":"TikTok search words","kwZh":"中文搜索词"}]}
 \`\`\``;
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -66,23 +66,23 @@ async function main() {
       cat: t.cat, en: String(t.en).slice(0, 60), zh: String(t.zh).slice(0, 40),
       hookEn: String(t.hookEn || '').slice(0, 160), hookZh: String(t.hookZh || '').slice(0, 80),
       kwEn: String(t.kwEn).slice(0, 80), kwZh: String(t.kwZh || t.zh).slice(0, 40), added: today,
-      es: String(t.es || '').slice(0, 60), hookEs: String(t.hookEs || '').slice(0, 160),
+      es: String(t.es || '').slice(0, 60), kwEs: String(t.kwEs || '').slice(0, 80), hookEs: String(t.hookEs || '').slice(0, 160),
     });
   }
-  // Older entries were written before Spanish was added: translate up to 400 per run.
-  const todo = lib.filter((t) => !t.es).slice(0, 400);
+  // Older entries were written before Spanish was added: translate up to 500 per run.
+  const todo = lib.filter((t) => !t.es || !t.kwEs).slice(0, 500);
   for (let i = 0; i < todo.length; i += 100) {
     const batch = todo.slice(i, i + 100);
     try {
-      const reply = await callClaude(`Translate each topic name and hook into natural, short Latin American Spanish for a US audience.
-Return ONLY a JSON code block: {"items":[{"i":0,"es":"nombre","hookEs":"frase"}]} with one item per input, same i.
+      const reply = await callClaude(`Translate each topic name and hook into natural, short Latin American Spanish for a US audience, and give kwEs: what a Spanish speaker would type in TikTok search to find videos on it.
+Return ONLY a JSON code block: {"items":[{"i":0,"es":"nombre","hookEs":"frase","kwEs":"búsqueda"}]} with one item per input, same i.
 
-${JSON.stringify(batch.map((t, i) => ({ i, en: t.en, hookEn: t.hookEn })))}`, 0);
+${JSON.stringify(batch.map((t, i) => ({ i, en: t.en, hookEn: t.hookEn, kwEn: t.kwEn })))}`, 0);
       const m = [...reply.matchAll(/```json\s*([\s\S]*?)```/g)];
       const items = JSON.parse(m.length ? m[m.length - 1][1] : reply).items || [];
       for (const it of items) {
         const t = batch[it.i];
-        if (t && it.es) { t.es = String(it.es).slice(0, 60); t.hookEs = String(it.hookEs || '').slice(0, 160); }
+        if (t && it.es) { t.es = String(it.es).slice(0, 60); t.hookEs = String(it.hookEs || '').slice(0, 160); t.kwEs = String(it.kwEs || '').slice(0, 80); }
       }
       console.log(`Translated ${items.length} older keywords to Spanish.`);
     } catch (e) {
