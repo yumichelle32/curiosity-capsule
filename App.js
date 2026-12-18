@@ -25,7 +25,7 @@ const STR = {
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
-    search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
+    search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
     title: 'Daily curiosity capsule', sub: 'Twist it. Get something your feed would never show you.',
@@ -36,7 +36,7 @@ const STR = {
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
-    search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
+    search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
   },
 };
 
@@ -219,15 +219,15 @@ function AppInner() {
     markDone();
   };
 
-  const openIt = async (x = t) => {
+  const openIt = async (x = t, plat = P) => {
     // On desktop there is no phone app to deep-link into, so only web links are used.
-    const urls = Platform.OS === 'web' ? P.urls(x).filter((u) => u.startsWith('http')) : P.urls(x);
+    const urls = Platform.OS === 'web' ? plat.urls(x).filter((u) => u.startsWith('http')) : plat.urls(x);
     // No automatic copy to the clipboard here: TikTok reads the clipboard when it opens,
     // which can stop it from following the link.
     for (const url of urls) {
       try { await Linking.openURL(url); return; } catch (e) {}
     }
-    await Clipboard.setStringAsync(P.kw(x));
+    await Clipboard.setStringAsync(plat.kw(x));
     setMsg(L.openFail);
   };
 
@@ -310,6 +310,10 @@ function AppInner() {
                 </>
               ) : (
                 <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
+              )}
+              {/* A trend from X can also be seen where it started. */}
+              {t.origin === 'x' && S.platform !== 'x' && (
+                <Pressable onPress={() => openIt(t, PLATFORMS.x)} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.onX}</Text></Pressable>
               )}
               <Pressable onPress={() => twist()} disabled={left <= 0 || busy} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}>
                 <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.again(left)}</Text>
