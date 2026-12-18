@@ -82,7 +82,7 @@ Skip: tragedies, violence, crime, disasters, anything sexual, drugs, dangerous c
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
 \`\`\``;
 
 // Prints what each call used and roughly cost, at Claude Sonnet 5.5 list prices
@@ -136,7 +136,7 @@ Skip: politics, politicians, elections, government, wars, tragedies, deaths, dis
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","source":"URL that shows it is trending on X"}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","source":"URL that shows it is trending on X"}]}
 \`\`\``;
 
 export function parseTopics(text) {
@@ -148,6 +148,7 @@ export function parseTopics(text) {
       FIELDS.every((f) => typeof t[f] === 'string' && t[f].trim() && t[f].length < 200))
     .slice(0, 15)
     .map((t) => ({ cat: t.cat, ...Object.fromEntries(FIELDS.map((f) => [f, t[f].trim()])), source: String(t.source || ''),
+      es: String(t.es || '').trim().slice(0, 120), hookEs: String(t.hookEs || '').trim().slice(0, 240),
       videos: (Array.isArray(t.videos) ? t.videos : []).map(cleanVideo).filter((v) => VIDEO.test(v)).slice(0, 5),
     }));
 }

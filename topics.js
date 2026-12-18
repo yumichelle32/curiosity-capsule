@@ -4,167 +4,200 @@ export const CATS = {
  "Nature": {
   "zh": "自然",
   "en": "Nature",
-  "color": "#16a36a"
+  "color": "#16a36a",
+  "es": "Naturaleza"
  },
  "Crafts": {
   "zh": "手艺",
   "en": "Crafts",
-  "color": "#e07a1f"
+  "color": "#e07a1f",
+  "es": "Manualidades"
  },
  "Science": {
   "zh": "科学",
   "en": "Science",
-  "color": "#2f6bff"
+  "color": "#2f6bff",
+  "es": "Ciencia"
  },
  "World": {
   "zh": "世界",
   "en": "World",
-  "color": "#c2307a"
+  "color": "#c2307a",
+  "es": "Mundo"
  },
  "History": {
   "zh": "历史",
   "en": "History",
-  "color": "#8a5a2b"
+  "color": "#8a5a2b",
+  "es": "Historia"
  },
  "Sports": {
   "zh": "运动",
   "en": "Sports",
-  "color": "#0aa3b5"
+  "color": "#0aa3b5",
+  "es": "Deportes"
  },
  "Art": {
   "zh": "艺术",
   "en": "Art",
-  "color": "#7a4bd1"
+  "color": "#7a4bd1",
+  "es": "Arte"
  },
  "Odd jobs": {
   "zh": "冷门职业",
   "en": "Odd jobs",
-  "color": "#d9452b"
+  "color": "#d9452b",
+  "es": "Oficios raros"
  },
  "Food": {
   "zh": "美食",
   "en": "Food",
-  "color": "#e8a40c"
+  "color": "#e8a40c",
+  "es": "Comida"
  },
  "Gaming": {
   "zh": "游戏",
   "en": "Gaming",
-  "color": "#444c7a"
+  "color": "#444c7a",
+  "es": "Videojuegos"
  },
  "Beauty": {
   "zh": "美妆",
   "en": "Beauty",
-  "color": "#e0569a"
+  "color": "#e0569a",
+  "es": "Belleza"
  },
  "Animals": {
   "zh": "动物",
   "en": "Animals",
-  "color": "#5b8c2a"
+  "color": "#5b8c2a",
+  "es": "Animales"
  },
  "Music": {
   "zh": "音乐",
   "en": "Music",
-  "color": "#b5179e"
+  "color": "#b5179e",
+  "es": "Música"
  },
  "Dance": {
   "zh": "舞蹈",
   "en": "Dance",
-  "color": "#f15bb5"
+  "color": "#f15bb5",
+  "es": "Baile"
  },
  "Space": {
   "zh": "太空",
   "en": "Space",
-  "color": "#1d3557"
+  "color": "#1d3557",
+  "es": "Espacio"
  },
  "Tech": {
   "zh": "科技",
   "en": "Tech",
-  "color": "#00838f"
+  "color": "#00838f",
+  "es": "Tecnología"
  },
  "Vehicles": {
   "zh": "交通工具",
   "en": "Vehicles",
-  "color": "#6d4c41"
+  "color": "#6d4c41",
+  "es": "Vehículos"
  },
  "Gardening": {
   "zh": "园艺",
   "en": "Gardening",
-  "color": "#2e7d32"
+  "color": "#2e7d32",
+  "es": "Jardinería"
  },
  "Home & DIY": {
   "zh": "居家 DIY",
   "en": "Home & DIY",
-  "color": "#ef6c00"
+  "color": "#ef6c00",
+  "es": "Hogar y bricolaje"
  },
  "Fashion": {
   "zh": "时尚",
   "en": "Fashion",
-  "color": "#9c27b0"
+  "color": "#9c27b0",
+  "es": "Moda"
  },
  "Words": {
   "zh": "语言文字",
   "en": "Words",
-  "color": "#546e7a"
+  "color": "#546e7a",
+  "es": "Idiomas y palabras"
  },
  "News": {
   "zh": "社会新闻",
   "en": "News",
-  "color": "#37474f"
+  "color": "#37474f",
+  "es": "Noticias sociales"
  },
  "Money": {
   "zh": "经济理财",
   "en": "Money",
-  "color": "#2e7d5b"
+  "color": "#2e7d5b",
+  "es": "Dinero"
  },
  "Health": {
   "zh": "健康",
   "en": "Health",
-  "color": "#d32f2f"
+  "color": "#d32f2f",
+  "es": "Salud"
  },
  "Psychology": {
   "zh": "心理学",
   "en": "Psychology",
-  "color": "#8e24aa"
+  "color": "#8e24aa",
+  "es": "Psicología"
  },
  "Environment": {
   "zh": "环境",
   "en": "Environment",
-  "color": "#43a047"
+  "color": "#43a047",
+  "es": "Medio ambiente"
  },
  "Architecture": {
   "zh": "建筑",
   "en": "Architecture",
-  "color": "#795548"
+  "color": "#795548",
+  "es": "Arquitectura"
  },
  "Film & TV": {
   "zh": "影视",
   "en": "Film & TV",
-  "color": "#c62828"
+  "color": "#c62828",
+  "es": "Cine y TV"
  },
  "Books": {
   "zh": "书籍",
   "en": "Books",
-  "color": "#5d4037"
+  "color": "#5d4037",
+  "es": "Libros"
  },
  "Learning": {
   "zh": "学习",
   "en": "Learning",
-  "color": "#1565c0"
+  "color": "#1565c0",
+  "es": "Aprender"
  },
  "Business": {
   "zh": "商业",
   "en": "Business",
-  "color": "#455a64"
+  "color": "#455a64",
+  "es": "Negocios"
  },
  "Travel": {
   "zh": "旅行",
   "en": "Travel",
-  "color": "#0277bd"
+  "color": "#0277bd",
+  "es": "Viajes"
  },
  "Comedy": {
   "zh": "喜剧",
   "en": "Comedy",
-  "color": "#f9a825"
+  "color": "#f9a825",
+  "es": "Comedia"
  }
 };
 

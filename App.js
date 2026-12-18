@@ -15,6 +15,9 @@ import { loadTrends, loadKeywords, GOLD } from './trends';
 const KEY = 'capsule-state-v3';
 const DAILY_LIMIT = 10;
 
+// Languages the app speaks. Tap the button in the top corner to switch.
+const LANGS = [{ k: 'en', short: 'EN', name: 'English' }, { k: 'zh', short: '中', name: '中文' }, { k: 'es', short: 'ES', name: 'Español' }];
+
 const STR = {
   zh: {
     title: '每日兴趣盲盒', sub: '拧一下，开出一个你平时刷不到的东西。',
@@ -25,6 +28,7 @@ const STR = {
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
+    language: '语言', reset: '重置今天的次数（测试用）',
     search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
@@ -37,6 +41,19 @@ const STR = {
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
     search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
+    language: 'Language', reset: "Reset today's twists (test)",
+  },
+  es: {
+    title: 'Cápsula de curiosidad', sub: 'Gira la máquina. Descubre algo que tu feed nunca te mostraría.',
+    streak: 'Días seguidos', opened: 'Temas abiertos', closed: 'La cápsula de hoy sigue cerrada',
+    closedHint: 'Toca la máquina y mira qué sale.', twist: 'Girar',
+    open: (p) => `Buscar en ${p} →`, video: '▶ Verlo en TikTok', more: (p) => `Buscarlo en ${p}`,
+    again: (n) => `Girar otra (quedan ${n} hoy)`, limit: `Ya usaste tus ${DAILY_LIMIT} giros de hoy. Vuelve mañana.`,
+    tipBefore: 'Con dos o tres videos basta. El algoritmo notará que te interesa.', tipAfter: '¡Bien! Gira otra.',
+    prefs: '¿Qué ves normalmente?', prefsHint: 'Toca una categoría para que no salga en tus cápsulas.',
+    platform: 'Ver en', coll: 'Mi colección de cápsulas', collEmpty: 'Aquí aparecen los temas que abres.',
+    search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
+    language: 'Idioma', reset: 'Reiniciar giros de hoy (prueba)',
   },
 };
 
@@ -97,7 +114,7 @@ function AppInner() {
       if (st.date !== today) st = { ...st, date: today, cur: null, count: 0, done: false };
       if (!st.lang) {
         const loc = Intl.DateTimeFormat().resolvedOptions().locale || 'en';
-        st.lang = loc.startsWith('zh') ? 'zh' : 'en';
+        st.lang = loc.startsWith('zh') ? 'zh' : loc.startsWith('es') ? 'es' : 'en';
       }
       if (!PLATFORMS[st.platform]) st.platform = 'tiktok';
       if (st.cur) drop.setValue(1);
@@ -125,7 +142,10 @@ function AppInner() {
 
   if (!S) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   const L = STR[S.lang];
-  const cat = (k) => CATS[k][S.lang];
+  const cat = (k) => CATS[k][S.lang] || CATS[k].en;
+  // Topic text in the chosen language; English when a translation is missing.
+  const nameOf = (x) => (S.lang === 'zh' ? x.zh : S.lang === 'es' ? x.es : x.en) || x.en;
+  const hookOf = (x) => (S.lang === 'zh' ? x.hookZh : S.lang === 'es' ? x.hookEs : x.hookEn) || x.hookEn;
 
   const pick = (st, hotList) => {
     const hot = hotList.filter((x) => !st.seenHot.includes(x.key));
@@ -234,7 +254,7 @@ function AppInner() {
 
   const markDone = () => {
     if (S.done) return;
-    update({ done: true, hist: [{ d: today, en: t.en, zh: t.zh, cat: t.cat, hot: !!t.hot }, ...S.hist] });
+    update({ done: true, hist: [{ d: today, en: t.en, zh: t.zh, es: t.es, cat: t.cat, hot: !!t.hot }, ...S.hist] });
   };
 
   const toggleCat = (k) => {
@@ -266,8 +286,8 @@ function AppInner() {
             <Text style={[st.h1, { color: C.ink }]}>{L.title}</Text>
             <Text style={[st.sub, { color: C.soft }]}>{L.sub}</Text>
           </View>
-          <Pressable onPress={() => update({ lang: S.lang === 'zh' ? 'en' : 'zh' })} style={[btn, st.langBtn]} accessibilityRole="button">
-            <Text style={[st.btnT, { color: C.ink }]}>{S.lang === 'zh' ? 'EN' : '中'}</Text>
+          <Pressable onPress={() => update({ lang: LANGS[(LANGS.findIndex((l) => l.k === S.lang) + 1) % LANGS.length].k })} style={[btn, st.langBtn]} accessibilityRole="button" accessibilityLabel={L.language}>
+            <Text style={[st.btnT, { color: C.ink }]}>{(LANGS.find((l) => l.k === S.lang) || LANGS[0]).short}</Text>
           </Pressable>
         </View>
 
@@ -298,8 +318,8 @@ function AppInner() {
                 {t.hot && <View style={[st.tag, { backgroundColor: GOLD }]}><Text style={[st.tagT, { color: '#1b1f3b' }]}>{t.origin === 'x' ? L.hotX : L.hot}</Text></View>}
                 <View style={[st.tag, { backgroundColor: CATS[t.cat].color }]}><Text style={st.tagT}>{cat(t.cat)}</Text></View>
               </View>
-              <Text style={[st.topic, { color: C.ink }]}>{S.lang === 'zh' ? t.zh : t.en}</Text>
-              <Text style={[st.hook, { color: C.ink }]}>{S.lang === 'zh' ? t.hookZh : t.hookEn}</Text>
+              <Text style={[st.topic, { color: C.ink }]}>{nameOf(t)}</Text>
+              <Text style={[st.hook, { color: C.ink }]}>{hookOf(t)}</Text>
               {t.likes > 0 && <Text style={[st.small, { color: C.soft }]}>♥ {t.likes >= 1000 ? (t.likes / 1000).toFixed(1) + 'k' : t.likes}{t.author ? ` · @${t.author}` : ''}</Text>}
               <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(t)}</Text>
               </Pressable>
@@ -326,10 +346,19 @@ function AppInner() {
 
         {/* TEMPORARY for testing: resets today's twist count. Remove before release. */}
         <Pressable onPress={() => update({ count: 0 })} style={[btn, { marginTop: 14, borderStyle: 'dashed' }]} accessibilityRole="button">
-          <Text style={[st.btnT, { color: C.ink }]}>{S.lang === 'zh' ? '重置今天的次数（测试用）' : "Reset today's twists (test)"}</Text>
+          <Text style={[st.btnT, { color: C.ink }]}>{L.reset}</Text>
         </Pressable>
 
         <View style={[box, { marginTop: 18 }]}>
+          <Text style={[st.h3, { color: C.ink }]}>{L.language}</Text>
+          <View style={[st.chips, { marginBottom: 16 }]}>
+            {LANGS.map((l) => (
+              <Pressable key={l.k} onPress={() => update({ lang: l.k })}
+                style={[st.chip, { borderColor: C.line, backgroundColor: S.lang === l.k ? C.ink : 'transparent' }]}>
+                <Text style={[st.chipT, { color: S.lang === l.k ? C.bg : C.ink }]}>{l.name}</Text>
+              </Pressable>
+            ))}
+          </View>
           <Text style={[st.h3, { color: C.ink }]}>{L.platform}</Text>
           <View style={st.chips}>
             {Object.entries(PLATFORMS).map(([k, p]) => (
@@ -361,7 +390,7 @@ function AppInner() {
             <View key={h.d + i} style={[st.cap, { backgroundColor: C.card, borderColor: C.line }]}>
               <View style={[st.dot, { borderColor: C.line, backgroundColor: h.hot ? GOLD : CATS[h.cat]?.color || '#999' }]} />
               <View style={{ flex: 1 }}>
-                <Text style={[st.capT, { color: C.ink }]}>{S.lang === 'zh' ? h.zh : h.en}</Text>
+                <Text style={[st.capT, { color: C.ink }]}>{nameOf(h)}</Text>
                 <Text style={[st.small, { color: C.soft }]}>{h.d}</Text>
               </View>
             </View>
