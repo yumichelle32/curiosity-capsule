@@ -57,7 +57,9 @@ jobs:
           EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
         run: |
           sudo apt-get install -y -qq expect > /dev/null
-          expect scripts/eas-build-ios.exp "${{ inputs.submit }}"
+          # EAS turns itself non-interactive when it sees it is on a CI machine; hide that.
+          env -u CI -u GITHUB_ACTIONS -u CONTINUOUS_INTEGRATION -u BUILD_NUMBER -u RUN_ID \
+            expect scripts/eas-build-ios.exp "${{ inputs.submit }}"
       - name: Build Android app
         if: inputs.platform != 'ios'
         run: >
