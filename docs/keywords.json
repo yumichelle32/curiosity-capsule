@@ -1,6 +1,747 @@
 {
-  "updated": "2026-12-18T01:22:00.928Z",
+  "updated": "2026-12-18T02:00:00.063Z",
   "topics": [
+    {
+      "cat": "Nature",
+      "en": "Forests",
+      "zh": "森林",
+      "hookEn": "Walk under tall trees and hear a whole world rustle.",
+      "hookZh": "走进高大的树木之间,聆听整个世界沙沙作响。",
+      "kwEn": "forests",
+      "kwZh": "森林",
+      "added": "2026-12-18",
+      "es": "Bosques",
+      "kwEs": "bosques naturaleza",
+      "hookEs": "Pasea bajo árboles altos y escucha un mundo entero susurrar."
+    },
+    {
+      "cat": "Nature",
+      "en": "Lightning",
+      "zh": "闪电",
+      "hookEn": "Slow-motion strikes that light up the whole sky.",
+      "hookZh": "慢动作下的闪电照亮整片天空。",
+      "kwEn": "lightning storm",
+      "kwZh": "闪电",
+      "added": "2026-12-18",
+      "es": "Relámpagos",
+      "kwEs": "relámpagos tormenta",
+      "hookEs": "Rayos en cámara lenta que iluminan todo el cielo."
+    },
+    {
+      "cat": "Crafts",
+      "en": "Wood Carving",
+      "zh": "木雕",
+      "hookEn": "Watch a plain block of wood turn into a tiny animal.",
+      "hookZh": "看一块普通木头变成小动物。",
+      "kwEn": "wood carving",
+      "kwZh": "木雕",
+      "added": "2026-12-18",
+      "es": "Tallado en madera",
+      "kwEs": "tallado en madera",
+      "hookEs": "Mira cómo un simple bloque de madera se vuelve un animalito."
+    },
+    {
+      "cat": "Crafts",
+      "en": "Polymer Clay",
+      "zh": "软陶",
+      "hookEn": "Tiny charms and miniature food made from colorful clay.",
+      "hookZh": "用彩色软陶捏出小饰品和迷你食物。",
+      "kwEn": "polymer clay",
+      "kwZh": "软陶",
+      "added": "2026-12-18",
+      "es": "Arcilla polimérica",
+      "kwEs": "arcilla polimérica",
+      "hookEs": "Dijes diminutos y comida en miniatura hechos con arcilla de colores."
+    },
+    {
+      "cat": "Science",
+      "en": "Geology",
+      "zh": "地质学",
+      "hookEn": "Rocks tell stories that are millions of years old.",
+      "hookZh": "岩石讲述着数百万年前的故事。",
+      "kwEn": "geology rocks",
+      "kwZh": "地质学",
+      "added": "2026-12-18",
+      "es": "Geología",
+      "kwEs": "geología rocas",
+      "hookEs": "Las rocas cuentan historias de millones de años."
+    },
+    {
+      "cat": "Science",
+      "en": "Neuroscience",
+      "zh": "神经科学",
+      "hookEn": "Discover how your brain turns signals into thoughts.",
+      "hookZh": "了解大脑如何把信号变成想法。",
+      "kwEn": "neuroscience brain",
+      "kwZh": "神经科学",
+      "added": "2026-12-18",
+      "es": "Neurociencia",
+      "kwEs": "neurociencia cerebro",
+      "hookEs": "Descubre cómo tu cerebro convierte señales en pensamientos."
+    },
+    {
+      "cat": "World",
+      "en": "Nomads",
+      "zh": "游牧生活",
+      "hookEn": "Life on the move, with homes that travel with the family.",
+      "hookZh": "居无定所的生活,家随着人一起迁徙。",
+      "kwEn": "nomads",
+      "kwZh": "游牧生活",
+      "added": "2026-12-18",
+      "es": "Nómadas",
+      "kwEs": "nómadas vida nómada",
+      "hookEs": "Una vida en movimiento, con el hogar viajando junto a la familia."
+    },
+    {
+      "cat": "World",
+      "en": "Tea Culture",
+      "zh": "茶文化",
+      "hookEn": "See how tea is made and shared around the world.",
+      "hookZh": "看看世界各地如何泡茶、分享茶。",
+      "kwEn": "tea culture",
+      "kwZh": "茶文化",
+      "added": "2026-12-18",
+      "es": "Cultura del té",
+      "kwEs": "cultura del té",
+      "hookEs": "Descubre cómo se prepara y se comparte el té en el mundo."
+    },
+    {
+      "cat": "History",
+      "en": "Mayans",
+      "zh": "玛雅文明",
+      "hookEn": "Step into a civilization of pyramids, calendars and star charts.",
+      "hookZh": "走进拥有金字塔、历法和星图的古老文明。",
+      "kwEn": "mayan civilization",
+      "kwZh": "玛雅文明",
+      "added": "2026-12-18",
+      "es": "Mayas",
+      "kwEs": "mayas civilización maya",
+      "hookEs": "Entra en una civilización de pirámides, calendarios y mapas estelares."
+    },
+    {
+      "cat": "History",
+      "en": "Victorian Era",
+      "zh": "维多利亚时代",
+      "hookEn": "Top hats, steam and strange etiquette from the 1800s.",
+      "hookZh": "19世纪的礼帽、蒸汽和奇特礼仪。",
+      "kwEn": "victorian era",
+      "kwZh": "维多利亚时代",
+      "added": "2026-12-18",
+      "es": "Era victoriana",
+      "kwEs": "época victoriana",
+      "hookEs": "Sombreros de copa, vapor y etiqueta curiosa del siglo XIX."
+    },
+    {
+      "cat": "Sports",
+      "en": "Rugby",
+      "zh": "橄榄球",
+      "hookEn": "A fast team sport with big runs and clever passing.",
+      "hookZh": "节奏飞快的团队运动,冲刺与巧妙传球并重。",
+      "kwEn": "rugby",
+      "kwZh": "橄榄球",
+      "added": "2026-12-18",
+      "es": "Rugby",
+      "kwEs": "rugby",
+      "hookEs": "Un deporte de equipo rápido, con grandes carreras y pases ingeniosos."
+    },
+    {
+      "cat": "Sports",
+      "en": "Rock Climbing",
+      "zh": "攀岩",
+      "hookEn": "Problem-solving on a wall, one grip at a time.",
+      "hookZh": "在岩壁上一步步解题。",
+      "kwEn": "rock climbing",
+      "kwZh": "攀岩",
+      "added": "2026-12-18",
+      "es": "Escalada",
+      "kwEs": "escalada deportiva",
+      "hookEs": "Resolver problemas en una pared, agarre a agarre."
+    },
+    {
+      "cat": "Art",
+      "en": "Collage",
+      "zh": "拼贴画",
+      "hookEn": "Scraps of paper become surprising pictures.",
+      "hookZh": "碎纸片变成出人意料的画面。",
+      "kwEn": "collage art",
+      "kwZh": "拼贴画",
+      "added": "2026-12-18",
+      "es": "Collage",
+      "kwEs": "collage arte",
+      "hookEs": "Retazos de papel que se convierten en imágenes sorprendentes."
+    },
+    {
+      "cat": "Art",
+      "en": "Digital Art",
+      "zh": "数字绘画",
+      "hookEn": "Watch whole worlds appear stroke by stroke on a screen.",
+      "hookZh": "看整个世界在屏幕上一笔笔呈现。",
+      "kwEn": "digital art",
+      "kwZh": "数字绘画",
+      "added": "2026-12-18",
+      "es": "Arte digital",
+      "kwEs": "arte digital",
+      "hookEs": "Mira cómo aparecen mundos enteros trazo a trazo en una pantalla."
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "Shoe Repair",
+      "zh": "修鞋匠",
+      "hookEn": "Worn-out soles get a second life at the cobbler's bench.",
+      "hookZh": "磨损的鞋底在修鞋匠手中重获新生。",
+      "kwEn": "shoe repair cobbler",
+      "kwZh": "修鞋",
+      "added": "2026-12-18",
+      "es": "Reparación de calzado",
+      "kwEs": "zapatero reparación de calzado",
+      "hookEs": "Las suelas gastadas tienen una segunda vida en el banco del zapatero."
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "Arborist",
+      "zh": "树木护理师",
+      "hookEn": "People who climb tall trees to care for them.",
+      "hookZh": "爬上高大树木照料它们的人。",
+      "kwEn": "arborist tree care",
+      "kwZh": "树木护理师",
+      "added": "2026-12-18",
+      "es": "Arborista",
+      "kwEs": "arborista poda de árboles",
+      "hookEs": "Personas que trepan árboles altos para cuidarlos."
+    },
+    {
+      "cat": "Food",
+      "en": "Noodles",
+      "zh": "面条",
+      "hookEn": "Pulled, sliced or slurped, noodles are everywhere.",
+      "hookZh": "拉的、切的、嗦的,面条无处不在。",
+      "kwEn": "noodles",
+      "kwZh": "面条",
+      "added": "2026-12-18",
+      "es": "Fideos",
+      "kwEs": "fideos receta",
+      "hookEs": "Estirados, cortados o sorbidos, los fideos están en todas partes."
+    },
+    {
+      "cat": "Food",
+      "en": "Barbecue",
+      "zh": "烧烤",
+      "hookEn": "Smoky, sizzling cooking over open flame.",
+      "hookZh": "烟熏滋滋作响的明火美食。",
+      "kwEn": "barbecue",
+      "kwZh": "烧烤",
+      "added": "2026-12-18",
+      "es": "Barbacoa",
+      "kwEs": "barbacoa parrilla",
+      "hookEs": "Cocina humeante y chisporroteante sobre fuego abierto."
+    },
+    {
+      "cat": "Gaming",
+      "en": "Rhythm Games",
+      "zh": "节奏游戏",
+      "hookEn": "Hit the beat and watch the fingers fly.",
+      "hookZh": "踩准节拍,看手指飞舞。",
+      "kwEn": "rhythm games",
+      "kwZh": "节奏游戏",
+      "added": "2026-12-18",
+      "es": "Juegos de ritmo",
+      "kwEs": "juegos de ritmo",
+      "hookEs": "Sigue el compás y mira volar los dedos."
+    },
+    {
+      "cat": "Gaming",
+      "en": "Farming Games",
+      "zh": "农场游戏",
+      "hookEn": "Plant, harvest and build a peaceful pixel farm.",
+      "hookZh": "种植、收获,打造宁静的像素农场。",
+      "kwEn": "farming games",
+      "kwZh": "农场游戏",
+      "added": "2026-12-18",
+      "es": "Juegos de granja",
+      "kwEs": "juegos de granja",
+      "hookEs": "Siembra, cosecha y construye una granja tranquila."
+    },
+    {
+      "cat": "Beauty",
+      "en": "Sunscreen",
+      "zh": "防晒霜",
+      "hookEn": "The skincare step that quietly does the most.",
+      "hookZh": "护肤中最默默有效的一步。",
+      "kwEn": "sunscreen",
+      "kwZh": "防晒霜",
+      "added": "2026-12-18",
+      "es": "Protector solar",
+      "kwEs": "protector solar",
+      "hookEs": "El paso de cuidado de la piel que más hace en silencio."
+    },
+    {
+      "cat": "Beauty",
+      "en": "Bath Bombs",
+      "zh": "沐浴球",
+      "hookEn": "Fizzing colors and scents in a tub of warm water.",
+      "hookZh": "在温水里冒泡的缤纷色彩与香气。",
+      "kwEn": "bath bombs",
+      "kwZh": "沐浴球",
+      "added": "2026-12-18",
+      "es": "Bombas de baño",
+      "kwEs": "bombas de baño",
+      "hookEs": "Colores y aromas burbujeantes en una bañera de agua tibia."
+    },
+    {
+      "cat": "Animals",
+      "en": "Parrots",
+      "zh": "鹦鹉",
+      "hookEn": "Colorful birds that talk back and have big personalities.",
+      "hookZh": "色彩斑斓、会学人说话的个性小鸟。",
+      "kwEn": "parrots",
+      "kwZh": "鹦鹉",
+      "added": "2026-12-18",
+      "es": "Loros",
+      "kwEs": "loros",
+      "hookEs": "Aves coloridas que responden y tienen mucha personalidad."
+    },
+    {
+      "cat": "Animals",
+      "en": "Frogs",
+      "zh": "青蛙",
+      "hookEn": "Tiny jumpers with surprising colors and calls.",
+      "hookZh": "会跳的小家伙,颜色和叫声都出人意料。",
+      "kwEn": "frogs",
+      "kwZh": "青蛙",
+      "added": "2026-12-18",
+      "es": "Ranas",
+      "kwEs": "ranas",
+      "hookEs": "Pequeños saltadores con colores y cantos sorprendentes."
+    },
+    {
+      "cat": "Music",
+      "en": "Harp",
+      "zh": "竖琴",
+      "hookEn": "Dreamy strings that sound like a fairy tale.",
+      "hookZh": "如童话般梦幻的琴弦声。",
+      "kwEn": "harp",
+      "kwZh": "竖琴",
+      "added": "2026-12-18",
+      "es": "Arpa",
+      "kwEs": "arpa música",
+      "hookEs": "Cuerdas soñadoras que suenan a cuento de hadas."
+    },
+    {
+      "cat": "Dance",
+      "en": "Irish Dance",
+      "zh": "爱尔兰舞",
+      "hookEn": "Lightning-fast feet with a perfectly still upper body.",
+      "hookZh": "脚下快如闪电,上身却纹丝不动。",
+      "kwEn": "irish dance",
+      "kwZh": "爱尔兰舞",
+      "added": "2026-12-18",
+      "es": "Danza irlandesa",
+      "kwEs": "danza irlandesa",
+      "hookEs": "Pies rapidísimos con la parte superior del cuerpo totalmente quieta."
+    },
+    {
+      "cat": "Dance",
+      "en": "Square Dance",
+      "zh": "方块舞",
+      "hookEn": "Callers, partners and patterns in a cheerful group dance.",
+      "hookZh": "有人领舞、舞伴轮换、队形多变的欢乐群舞。",
+      "kwEn": "square dance",
+      "kwZh": "方块舞",
+      "added": "2026-12-18",
+      "es": "Baile en cuadrilla",
+      "kwEs": "baile en cuadrilla square dance",
+      "hookEs": "Un animado baile en grupo con pasos guiados y cambio de parejas."
+    },
+    {
+      "cat": "Space",
+      "en": "Meteors",
+      "zh": "流星",
+      "hookEn": "Streaks of light from tiny space rocks burning up.",
+      "hookZh": "太空小石块燃烧时划过的光痕。",
+      "kwEn": "meteors",
+      "kwZh": "流星",
+      "added": "2026-12-18",
+      "es": "Meteoros",
+      "kwEs": "meteoros lluvia de estrellas",
+      "hookEs": "Estelas de luz de pequeñas rocas espaciales al arder."
+    },
+    {
+      "cat": "Space",
+      "en": "Space Stations",
+      "zh": "空间站",
+      "hookEn": "Life in a home that orbits Earth.",
+      "hookZh": "在绕地球运行的家中生活。",
+      "kwEn": "space station",
+      "kwZh": "空间站",
+      "added": "2026-12-18",
+      "es": "Estaciones espaciales",
+      "kwEs": "estación espacial",
+      "hookEs": "La vida en un hogar que orbita la Tierra."
+    },
+    {
+      "cat": "Tech",
+      "en": "Cameras",
+      "zh": "相机",
+      "hookEn": "Lenses, sensors and the gear behind every photo.",
+      "hookZh": "镜头、传感器,每张照片背后的装备。",
+      "kwEn": "cameras",
+      "kwZh": "相机",
+      "added": "2026-12-18",
+      "es": "Cámaras",
+      "kwEs": "cámaras fotográficas",
+      "hookEs": "Lentes, sensores y el equipo detrás de cada foto."
+    },
+    {
+      "cat": "Tech",
+      "en": "Cybersecurity",
+      "zh": "网络安全",
+      "hookEn": "How people keep passwords and data safe online.",
+      "hookZh": "人们如何保护密码和数据的网络安全。",
+      "kwEn": "cybersecurity",
+      "kwZh": "网络安全",
+      "added": "2026-12-18",
+      "es": "Ciberseguridad",
+      "kwEs": "ciberseguridad",
+      "hookEs": "Cómo la gente protege contraseñas y datos en línea."
+    },
+    {
+      "cat": "Vehicles",
+      "en": "Vintage Cars",
+      "zh": "老爷车",
+      "hookEn": "Shiny classics with chrome and character.",
+      "hookZh": "镀铬闪亮、个性十足的经典老车。",
+      "kwEn": "vintage cars",
+      "kwZh": "老爷车",
+      "added": "2026-12-18",
+      "es": "Coches clásicos",
+      "kwEs": "coches clásicos",
+      "hookEs": "Clásicos relucientes con cromo y carácter."
+    },
+    {
+      "cat": "Vehicles",
+      "en": "Scooters",
+      "zh": "踏板车",
+      "hookEn": "Small wheels, big fun, and quick rides around town.",
+      "hookZh": "小轮子大乐趣,穿梭城市的轻便出行。",
+      "kwEn": "scooters",
+      "kwZh": "踏板车",
+      "added": "2026-12-18",
+      "es": "Scooters",
+      "kwEs": "scooters",
+      "hookEs": "Ruedas pequeñas, mucha diversión y paseos rápidos por la ciudad."
+    },
+    {
+      "cat": "Gardening",
+      "en": "Tulips",
+      "zh": "郁金香",
+      "hookEn": "Rows of bright blooms that signal spring.",
+      "hookZh": "一排排明艳的花朵宣告春天到来。",
+      "kwEn": "tulips",
+      "kwZh": "郁金香",
+      "added": "2026-12-18",
+      "es": "Tulipanes",
+      "kwEs": "tulipanes",
+      "hookEs": "Filas de flores vivas que anuncian la primavera."
+    },
+    {
+      "cat": "Gardening",
+      "en": "Raised Beds",
+      "zh": "高架种植床",
+      "hookEn": "Build a neat box and grow plants in a tidy way.",
+      "hookZh": "搭一个整齐的木箱,让植物井井有条地生长。",
+      "kwEn": "raised garden beds",
+      "kwZh": "高架种植床",
+      "added": "2026-12-18",
+      "es": "Bancales elevados",
+      "kwEs": "bancales elevados huerto",
+      "hookEs": "Construye una caja ordenada y cultiva plantas con facilidad."
+    },
+    {
+      "cat": "Home & DIY",
+      "en": "Flooring",
+      "zh": "地板铺装",
+      "hookEn": "Satisfying installs that transform a room from below.",
+      "hookZh": "令人满足的铺装过程,从脚下改变整个房间。",
+      "kwEn": "flooring installation",
+      "kwZh": "地板铺装",
+      "added": "2026-12-18",
+      "es": "Suelos",
+      "kwEs": "instalar suelo",
+      "hookEs": "Instalaciones satisfactorias que transforman una habitación desde abajo."
+    },
+    {
+      "cat": "Home & DIY",
+      "en": "Wall Painting",
+      "zh": "墙面粉刷",
+      "hookEn": "Fresh color goes on smooth in a quick makeover.",
+      "hookZh": "新颜色平整上墙,快速焕新空间。",
+      "kwEn": "painting walls",
+      "kwZh": "刷墙",
+      "added": "2026-12-18",
+      "es": "Pintar paredes",
+      "kwEs": "pintar paredes",
+      "hookEs": "El color fresco se extiende suave en una renovación rápida."
+    },
+    {
+      "cat": "Fashion",
+      "en": "Socks",
+      "zh": "袜子",
+      "hookEn": "The small accessory that can steal the whole outfit.",
+      "hookZh": "小小配饰,也能成为整套穿搭的焦点。",
+      "kwEn": "socks",
+      "kwZh": "袜子",
+      "added": "2026-12-18",
+      "es": "Calcetines",
+      "kwEs": "calcetines divertidos",
+      "hookEs": "El pequeño accesorio que puede robarse todo el look."
+    },
+    {
+      "cat": "Fashion",
+      "en": "Boots",
+      "zh": "靴子",
+      "hookEn": "From rain boots to cowboy boots, footwear with attitude.",
+      "hookZh": "从雨靴到牛仔靴,有态度的鞋履。",
+      "kwEn": "boots fashion",
+      "kwZh": "靴子",
+      "added": "2026-12-18",
+      "es": "Botas",
+      "kwEs": "botas moda",
+      "hookEs": "De botas de lluvia a botas vaqueras, calzado con actitud."
+    },
+    {
+      "cat": "Words",
+      "en": "Anagrams",
+      "zh": "字母重组",
+      "hookEn": "Shuffle letters and find new words hiding inside.",
+      "hookZh": "打乱字母,发现藏在其中的新单词。",
+      "kwEn": "anagrams",
+      "kwZh": "字母重组",
+      "added": "2026-12-18",
+      "es": "Anagramas",
+      "kwEs": "anagramas",
+      "hookEs": "Mezcla letras y descubre palabras nuevas escondidas."
+    },
+    {
+      "cat": "News",
+      "en": "Tech and Society",
+      "zh": "科技与社会",
+      "hookEn": "How new technology is changing everyday life.",
+      "hookZh": "新技术如何改变日常生活。",
+      "kwEn": "tech and society",
+      "kwZh": "科技与社会",
+      "added": "2026-12-18",
+      "es": "Tecnología y sociedad",
+      "kwEs": "tecnología y sociedad",
+      "hookEs": "Cómo la nueva tecnología cambia la vida diaria."
+    },
+    {
+      "cat": "News",
+      "en": "Science News",
+      "zh": "科学新闻",
+      "hookEn": "Fresh discoveries explained in plain language.",
+      "hookZh": "用通俗语言讲解的最新科学发现。",
+      "kwEn": "science news",
+      "kwZh": "科学新闻",
+      "added": "2026-12-18",
+      "es": "Noticias de ciencia",
+      "kwEs": "noticias de ciencia",
+      "hookEs": "Descubrimientos recientes explicados con palabras sencillas."
+    },
+    {
+      "cat": "Money",
+      "en": "Taxes",
+      "zh": "税务",
+      "hookEn": "Why they exist and how they affect your wallet.",
+      "hookZh": "税为何存在,又如何影响你的钱包。",
+      "kwEn": "taxes explained",
+      "kwZh": "税务",
+      "added": "2026-12-18",
+      "es": "Impuestos",
+      "kwEs": "impuestos explicado",
+      "hookEs": "Por qué existen y cómo afectan a tu bolsillo."
+    },
+    {
+      "cat": "Money",
+      "en": "Coupons",
+      "zh": "优惠券",
+      "hookEn": "Clever shoppers stack deals and shrink the bill.",
+      "hookZh": "精明的购物者叠加优惠,让账单缩水。",
+      "kwEn": "couponing",
+      "kwZh": "优惠券",
+      "added": "2026-12-18",
+      "es": "Cupones",
+      "kwEs": "cupones ahorro",
+      "hookEs": "Compradores astutos acumulan ofertas y reducen la cuenta."
+    },
+    {
+      "cat": "Health",
+      "en": "Pilates",
+      "zh": "普拉提",
+      "hookEn": "Slow, controlled moves that build core strength.",
+      "hookZh": "缓慢而有控制的动作,锻炼核心力量。",
+      "kwEn": "pilates",
+      "kwZh": "普拉提",
+      "added": "2026-12-18",
+      "es": "Pilates",
+      "kwEs": "pilates",
+      "hookEs": "Movimientos lentos y controlados que fortalecen el core."
+    },
+    {
+      "cat": "Health",
+      "en": "Vitamins",
+      "zh": "维生素",
+      "hookEn": "What these tiny nutrients actually do in your body.",
+      "hookZh": "这些微小营养素在体内究竟有何作用。",
+      "kwEn": "vitamins",
+      "kwZh": "维生素",
+      "added": "2026-12-18",
+      "es": "Vitaminas",
+      "kwEs": "vitaminas",
+      "hookEs": "Qué hacen realmente estos pequeños nutrientes en tu cuerpo."
+    },
+    {
+      "cat": "Psychology",
+      "en": "Nostalgia",
+      "zh": "怀旧",
+      "hookEn": "Why old songs and toys hit us right in the heart.",
+      "hookZh": "为什么老歌和旧玩具总能触动人心。",
+      "kwEn": "nostalgia",
+      "kwZh": "怀旧",
+      "added": "2026-12-18",
+      "es": "Nostalgia",
+      "kwEs": "nostalgia",
+      "hookEs": "Por qué las canciones y juguetes de antes nos llegan al corazón."
+    },
+    {
+      "cat": "Environment",
+      "en": "Air Quality",
+      "zh": "空气质量",
+      "hookEn": "What is in the air we breathe and how it is measured.",
+      "hookZh": "我们呼吸的空气里有什么,又如何被测量。",
+      "kwEn": "air quality",
+      "kwZh": "空气质量",
+      "added": "2026-12-18",
+      "es": "Calidad del aire",
+      "kwEs": "calidad del aire",
+      "hookEs": "Qué hay en el aire que respiramos y cómo se mide."
+    },
+    {
+      "cat": "Environment",
+      "en": "Wetlands",
+      "zh": "湿地",
+      "hookEn": "Marshy habitats that clean water and shelter wildlife.",
+      "hookZh": "净化水源、庇护野生动物的沼泽栖息地。",
+      "kwEn": "wetlands",
+      "kwZh": "湿地",
+      "added": "2026-12-18",
+      "es": "Humedales",
+      "kwEs": "humedales",
+      "hookEs": "Hábitats pantanosos que limpian el agua y dan refugio a la fauna."
+    },
+    {
+      "cat": "Architecture",
+      "en": "Barns",
+      "zh": "谷仓",
+      "hookEn": "Big beams and open spaces, old and new.",
+      "hookZh": "粗大的木梁与开阔空间,新旧皆有。",
+      "kwEn": "barns",
+      "kwZh": "谷仓",
+      "added": "2026-12-18",
+      "es": "Graneros",
+      "kwEs": "graneros",
+      "hookEs": "Grandes vigas y espacios abiertos, antiguos y nuevos."
+    },
+    {
+      "cat": "Film & TV",
+      "en": "Reality TV",
+      "zh": "真人秀",
+      "hookEn": "Real people, big challenges and plenty of drama.",
+      "hookZh": "真实的人、大挑战和满满的戏剧性。",
+      "kwEn": "reality tv",
+      "kwZh": "真人秀",
+      "added": "2026-12-18",
+      "es": "Telerrealidad",
+      "kwEs": "reality show",
+      "hookEs": "Gente real, grandes retos y mucho drama."
+    },
+    {
+      "cat": "Film & TV",
+      "en": "Silent Films",
+      "zh": "默片",
+      "hookEn": "Storytelling with no dialogue, just faces and music.",
+      "hookZh": "没有对白,只靠表情和音乐讲故事。",
+      "kwEn": "silent films",
+      "kwZh": "默片",
+      "added": "2026-12-18",
+      "es": "Cine mudo",
+      "kwEs": "cine mudo",
+      "hookEs": "Contar historias sin diálogo, solo con rostros y música."
+    },
+    {
+      "cat": "Books",
+      "en": "Short Stories",
+      "zh": "短篇小说",
+      "hookEn": "A whole tale in just a few pages.",
+      "hookZh": "短短几页就是一个完整的故事。",
+      "kwEn": "short stories",
+      "kwZh": "短篇小说",
+      "added": "2026-12-18",
+      "es": "Cuentos cortos",
+      "kwEs": "cuentos cortos",
+      "hookEs": "Una historia completa en pocas páginas."
+    },
+    {
+      "cat": "Learning",
+      "en": "Mind Maps",
+      "zh": "思维导图",
+      "hookEn": "Turn messy ideas into a clear visual web.",
+      "hookZh": "把杂乱的想法变成清晰的图像网络。",
+      "kwEn": "mind maps",
+      "kwZh": "思维导图",
+      "added": "2026-12-18",
+      "es": "Mapas mentales",
+      "kwEs": "mapas mentales",
+      "hookEs": "Convierte ideas desordenadas en una red visual clara."
+    },
+    {
+      "cat": "Business",
+      "en": "Supply Chains",
+      "zh": "供应链",
+      "hookEn": "Follow a product's journey from factory to your door.",
+      "hookZh": "追踪产品从工厂到你家门口的旅程。",
+      "kwEn": "supply chain",
+      "kwZh": "供应链",
+      "added": "2026-12-18",
+      "es": "Cadenas de suministro",
+      "kwEs": "cadena de suministro",
+      "hookEs": "Sigue el viaje de un producto desde la fábrica hasta tu puerta."
+    },
+    {
+      "cat": "Travel",
+      "en": "Camper Vans",
+      "zh": "露营车",
+      "hookEn": "Tiny homes on wheels that take you anywhere.",
+      "hookZh": "能带你去任何地方的轮上小屋。",
+      "kwEn": "camper van",
+      "kwZh": "露营车",
+      "added": "2026-12-18",
+      "es": "Furgonetas camper",
+      "kwEs": "furgoneta camper",
+      "hookEs": "Casitas sobre ruedas que te llevan a cualquier lugar."
+    },
+    {
+      "cat": "Comedy",
+      "en": "Ventriloquism",
+      "zh": "腹语术",
+      "hookEn": "Talking puppets and a performer who barely moves their lips.",
+      "hookZh": "会说话的木偶,和几乎不动嘴唇的表演者。",
+      "kwEn": "ventriloquism",
+      "kwZh": "腹语术",
+      "added": "2026-12-18",
+      "es": "Ventriloquia",
+      "kwEs": "ventriloquia",
+      "hookEs": "Muñecos que hablan y un artista que apenas mueve los labios."
+    },
     {
       "cat": "Nature",
       "en": "Lakes",
@@ -11,7 +752,8 @@
       "kwZh": "湖泊",
       "added": "2026-12-18",
       "es": "Lagos",
-      "hookEs": "Aguas tranquilas que esconden mundos enteros bajo la superficie."
+      "hookEs": "Aguas tranquilas que esconden mundos enteros bajo la superficie.",
+      "kwEs": "lagos"
     },
     {
       "cat": "Nature",
@@ -23,7 +765,8 @@
       "kwZh": "日落",
       "added": "2026-12-18",
       "es": "Atardeceres",
-      "hookEs": "Cielos de hora dorada de todo el planeta, ninguno igual."
+      "hookEs": "Cielos de hora dorada de todo el planeta, ninguno igual.",
+      "kwEs": "atardeceres"
     },
     {
       "cat": "Crafts",
@@ -35,7 +778,8 @@
       "kwZh": "缝纫",
       "added": "2026-12-18",
       "es": "Costura",
-      "hookEs": "Mira cómo una tela plana se convierte en algo que puedes vestir."
+      "hookEs": "Mira cómo una tela plana se convierte en algo que puedes ponerte.",
+      "kwEs": "costura"
     },
     {
       "cat": "Crafts",
@@ -46,8 +790,9 @@
       "kwEn": "tie dye",
       "kwZh": "扎染",
       "added": "2026-12-18",
-      "es": "Teñido anudado",
-      "hookEs": "Retuerce, ata y salpica color en llamativos remolinos."
+      "es": "Tie-Dye",
+      "hookEs": "Dobla, amarra y salpica color en llamativos remolinos.",
+      "kwEs": "tie dye"
     },
     {
       "cat": "Science",
@@ -59,7 +804,8 @@
       "kwZh": "生物学",
       "added": "2026-12-18",
       "es": "Biología",
-      "hookEs": "La sorprendente maquinaria que mantiene vivos a los seres vivos."
+      "hookEs": "La sorprendente maquinaria que mantiene vivos a los seres vivos.",
+      "kwEs": "biología"
     },
     {
       "cat": "Science",
@@ -71,7 +817,8 @@
       "kwZh": "科学实验",
       "added": "2026-12-18",
       "es": "Experimentos científicos",
-      "hookEs": "Experimentos sencillos con burbujas, flotación y resultados vistosos."
+      "hookEs": "Experimentos fáciles con burbujas, flotación y resultados espectaculares.",
+      "kwEs": "experimentos científicos"
     },
     {
       "cat": "World",
@@ -82,8 +829,9 @@
       "kwEn": "holidays around the world",
       "kwZh": "世界各地的节日",
       "added": "2026-12-18",
-      "es": "Fiestas y celebraciones",
-      "hookEs": "Descubre cómo se celebran los días especiales en todas partes."
+      "es": "Fiestas y festividades",
+      "hookEs": "Descubre cómo celebran sus días especiales en todo el mundo.",
+      "kwEs": "festividades del mundo"
     },
     {
       "cat": "History",
@@ -95,7 +843,8 @@
       "kwZh": "工业革命",
       "added": "2026-12-18",
       "es": "Revolución Industrial",
-      "hookEs": "La época en que las máquinas y fábricas cambiaron la vida diaria."
+      "hookEs": "La época en que las máquinas y fábricas cambiaron la vida diaria.",
+      "kwEs": "revolución industrial"
     },
     {
       "cat": "History",
@@ -107,7 +856,8 @@
       "kwZh": "老照片 历史",
       "added": "2026-12-18",
       "es": "Fotos antiguas",
-      "hookEs": "Imágenes desvaídas que muestran vidas cotidianas de hace mucho."
+      "hookEs": "Imágenes desgastadas que te asoman a la vida cotidiana de antaño.",
+      "kwEs": "fotos antiguas historia"
     },
     {
       "cat": "Sports",
@@ -119,7 +869,8 @@
       "kwZh": "棒球",
       "added": "2026-12-18",
       "es": "Béisbol",
-      "hookEs": "Grandes batazos, lanzamientos astutos y atrapadas increíbles."
+      "hookEs": "Grandes batazos, lanzamientos astutos y atrapadas increíbles.",
+      "kwEs": "béisbol"
     },
     {
       "cat": "Sports",
@@ -131,7 +882,8 @@
       "kwZh": "跑步",
       "added": "2026-12-18",
       "es": "Correr",
-      "hookEs": "Desde los primeros trotes hasta la meta de un maratón."
+      "hookEs": "Desde los primeros trotes hasta la meta del maratón.",
+      "kwEs": "correr running"
     },
     {
       "cat": "Art",
@@ -143,7 +895,8 @@
       "kwZh": "丙烯画",
       "added": "2026-12-18",
       "es": "Pintura acrílica",
-      "hookEs": "Pintura brillante y de secado rápido en capas muy satisfactorias."
+      "hookEs": "Pintura brillante y de secado rápido en capas que dan gusto ver.",
+      "kwEs": "pintura acrílica"
     },
     {
       "cat": "Odd jobs",
@@ -154,8 +907,9 @@
       "kwEn": "blacksmith",
       "kwZh": "铁匠",
       "added": "2026-12-18",
-      "es": "Herrero",
-      "hookEs": "El metal incandescente se martilla hasta ser herramienta y arte."
+      "es": "Herrería",
+      "hookEs": "El metal al rojo vivo se martilla hasta volverse herramienta y arte.",
+      "kwEs": "herrero forja"
     },
     {
       "cat": "Odd jobs",
@@ -167,7 +921,8 @@
       "kwZh": "剪羊毛",
       "added": "2026-12-18",
       "es": "Esquila de ovejas",
-      "hookEs": "Un oficio hábil que convierte ovejas esponjosas en montones de lana."
+      "hookEs": "Un oficio de expertos que convierte ovejas esponjosas en montones de lana.",
+      "kwEs": "esquila de ovejas"
     },
     {
       "cat": "Food",
@@ -178,8 +933,9 @@
       "kwEn": "bubble tea",
       "kwZh": "珍珠奶茶",
       "added": "2026-12-18",
-      "es": "Té de burbujas",
-      "hookEs": "Perlas masticables, té dulce e infinitas combinaciones de sabor."
+      "es": "Bubble tea",
+      "hookEs": "Perlas masticables, té dulce y mezclas de sabores sin fin.",
+      "kwEs": "bubble tea"
     },
     {
       "cat": "Food",
@@ -191,7 +947,8 @@
       "kwZh": "咖喱做法",
       "added": "2026-12-18",
       "es": "Curry",
-      "hookEs": "Ollas fragantes y ricas en especias que hierven en cocinas de todo el mundo."
+      "hookEs": "Ollas aromáticas llenas de especias hirviendo a fuego lento en cocinas del mundo.",
+      "kwEs": "receta de curry"
     },
     {
       "cat": "Gaming",
@@ -203,7 +960,8 @@
       "kwZh": "游戏桌搭",
       "added": "2026-12-18",
       "es": "Setups gamer",
-      "hookEs": "Escritorios luminosos y cuartos acogedores hechos para jugar."
+      "hookEs": "Escritorios con luces y cuartos acogedores hechos para jugar.",
+      "kwEs": "setup gamer"
     },
     {
       "cat": "Gaming",
@@ -214,8 +972,9 @@
       "kwEn": "escape room",
       "kwZh": "密室逃脱",
       "added": "2026-12-18",
-      "es": "Salas de escape",
-      "hookEs": "Pistas, candados y trabajo en equipo contra el reloj."
+      "es": "Escape rooms",
+      "hookEs": "Pistas, candados y trabajo en equipo contra el reloj.",
+      "kwEs": "escape room"
     },
     {
       "cat": "Beauty",
@@ -227,7 +986,8 @@
       "kwZh": "海娜彩绘",
       "added": "2026-12-18",
       "es": "Henna",
-      "hookEs": "Diseños intrincados con tinte vegetal dibujados a mano alzada."
+      "hookEs": "Diseños delicados con tinte vegetal dibujados a mano alzada sobre la piel.",
+      "kwEs": "diseños de henna"
     },
     {
       "cat": "Animals",
@@ -239,7 +999,8 @@
       "kwZh": "树懒",
       "added": "2026-12-18",
       "es": "Perezosos",
-      "hookEs": "Los animales más lentos, dormilones y sonrientes de los árboles."
+      "hookEs": "Los animales más lentos, dormilones y sonrientes de los árboles.",
+      "kwEs": "perezosos animales"
     },
     {
       "cat": "Animals",
@@ -251,7 +1012,8 @@
       "kwZh": "大象",
       "added": "2026-12-18",
       "es": "Elefantes",
-      "hookEs": "Gigantes gentiles con gran memoria y familias muy unidas."
+      "hookEs": "Gigantes gentiles con gran memoria y familias muy unidas.",
+      "kwEs": "elefantes"
     },
     {
       "cat": "Music",
@@ -263,7 +1025,8 @@
       "kwZh": "萨克斯",
       "added": "2026-12-18",
       "es": "Saxofón",
-      "hookEs": "Un instrumento brillante con una voz suave y llena de alma."
+      "hookEs": "Un instrumento brillante con una voz suave y llena de alma.",
+      "kwEs": "saxofón"
     },
     {
       "cat": "Dance",
@@ -275,7 +1038,8 @@
       "kwZh": "探戈舞",
       "added": "2026-12-18",
       "es": "Tango",
-      "hookEs": "Un baile en pareja dramático, de pasos marcados y gran concentración."
+      "hookEs": "Un baile de pareja dramático, de pasos marcados y mucha concentración.",
+      "kwEs": "baile de tango"
     },
     {
       "cat": "Dance",
@@ -287,7 +1051,8 @@
       "kwZh": "弗拉门戈",
       "added": "2026-12-18",
       "es": "Flamenco",
-      "hookEs": "Zapateado, palmas y guitarra apasionada."
+      "hookEs": "Zapateo, palmas y guitarra ardiente.",
+      "kwEs": "flamenco"
     },
     {
       "cat": "Space",
@@ -299,7 +1064,8 @@
       "kwZh": "火星",
       "added": "2026-12-18",
       "es": "Marte",
-      "hookEs": "El planeta rojo y los róveres que exploran su superficie polvorienta."
+      "hookEs": "El planeta rojo y los róveres que exploran su superficie polvorienta.",
+      "kwEs": "marte"
     },
     {
       "cat": "Space",
@@ -311,7 +1077,8 @@
       "kwZh": "火箭发射",
       "added": "2026-12-18",
       "es": "Cohetes",
-      "hookEs": "Despegues atronadores que llevan máquinas más allá del cielo."
+      "hookEs": "Lanzamientos atronadores que llevan máquinas más allá del cielo.",
+      "kwEs": "lanzamiento de cohete"
     },
     {
       "cat": "Tech",
@@ -323,7 +1090,8 @@
       "kwZh": "智能手表",
       "added": "2026-12-18",
       "es": "Relojes inteligentes",
-      "hookEs": "Diminutas computadoras de muñeca que registran pasos, sueño y más."
+      "hookEs": "Mini computadoras de muñeca que cuentan pasos, sueño y más.",
+      "kwEs": "reloj inteligente"
     },
     {
       "cat": "Tech",
@@ -334,8 +1102,9 @@
       "kwEn": "headphones",
       "kwZh": "耳机",
       "added": "2026-12-18",
-      "es": "Auriculares",
-      "hookEs": "Cómo unos pequeños altavoces junto al oído crean un gran sonido."
+      "es": "Audífonos",
+      "hookEs": "Cómo unas bocinas diminutas junto a tus oídos crean un sonido enorme.",
+      "kwEs": "audífonos"
     },
     {
       "cat": "Vehicles",
@@ -346,8 +1115,9 @@
       "kwEn": "electric cars",
       "kwZh": "电动汽车",
       "added": "2026-12-18",
-      "es": "Coches eléctricos",
-      "hookEs": "Autos silenciosos que funcionan con baterías en lugar de combustible."
+      "es": "Autos eléctricos",
+      "hookEs": "Autos silenciosos que funcionan con baterías en vez de gasolina.",
+      "kwEs": "autos eléctricos"
     },
     {
       "cat": "Vehicles",
@@ -358,8 +1128,9 @@
       "kwEn": "model trains",
       "kwZh": "模型火车",
       "added": "2026-12-18",
-      "es": "Trenes en miniatura",
-      "hookEs": "Ferrocarriles diminutos con paisajes detallados y locomotoras traqueteando."
+      "es": "Trenes a escala",
+      "hookEs": "Ferrocarriles en miniatura con paisajes detallados y locomotoras en marcha.",
+      "kwEs": "trenes a escala"
     },
     {
       "cat": "Gardening",
@@ -371,7 +1142,8 @@
       "kwZh": "兰花",
       "added": "2026-12-18",
       "es": "Orquídeas",
-      "hookEs": "Flores delicadas y duraderas con cuidados exigentes y fascinantes."
+      "hookEs": "Flores delicadas y duraderas con cuidados exigentes y fascinantes.",
+      "kwEs": "orquídeas cuidados"
     },
     {
       "cat": "Gardening",
@@ -383,7 +1155,8 @@
       "kwZh": "向日葵",
       "added": "2026-12-18",
       "es": "Girasoles",
-      "hookEs": "Flores altas y alegres que siguen al sol."
+      "hookEs": "Flores altas y alegres que siguen al sol.",
+      "kwEs": "girasoles"
     },
     {
       "cat": "Home & DIY",
@@ -395,7 +1168,8 @@
       "kwZh": "家具软包",
       "added": "2026-12-18",
       "es": "Tapicería",
-      "hookEs": "Sillas y sofás viejos reciben una piel nueva y cómoda."
+      "hookEs": "Sillas y sofás viejos reciben una piel nueva y ajustada.",
+      "kwEs": "tapicería"
     },
     {
       "cat": "Home & DIY",
@@ -407,7 +1181,8 @@
       "kwZh": "家庭维修",
       "added": "2026-12-18",
       "es": "Reparaciones del hogar",
-      "hookEs": "Arreglos sencillos que ahorran dinero y dan mucha satisfacción."
+      "hookEs": "Arreglos sencillos que ahorran dinero y dan mucha satisfacción.",
+      "kwEs": "reparaciones del hogar bricolaje"
     },
     {
       "cat": "Fashion",
@@ -419,7 +1194,8 @@
       "kwZh": "围巾搭配",
       "added": "2026-12-18",
       "es": "Bufandas",
-      "hookEs": "Formas ingeniosas de anudar, envolver y combinar un trozo de tela."
+      "hookEs": "Formas creativas de anudar, envolver y lucir un simple pañuelo.",
+      "kwEs": "cómo usar bufandas"
     },
     {
       "cat": "Fashion",
@@ -431,7 +1207,8 @@
       "kwZh": "淘二手",
       "added": "2026-12-18",
       "es": "Ropa de segunda mano",
-      "hookEs": "A la caza de piezas únicas en tiendas de segunda mano."
+      "hookEs": "A la caza de tesoros únicos en tiendas de segunda mano.",
+      "kwEs": "thrift haul ropa usada"
     },
     {
       "cat": "Words",
@@ -443,7 +1220,8 @@
       "kwZh": "回文",
       "added": "2026-12-18",
       "es": "Palíndromos",
-      "hookEs": "Palabras y frases que se leen igual al revés."
+      "hookEs": "Palabras y frases que se leen igual al revés.",
+      "kwEs": "palíndromos"
     },
     {
       "cat": "Words",
@@ -455,7 +1233,8 @@
       "kwZh": "谜语",
       "added": "2026-12-18",
       "es": "Acertijos",
-      "hookEs": "Preguntas que desafían la mente y respuestas que arrancan sonrisas."
+      "hookEs": "Preguntas que ponen a prueba tu mente y te sacan un gemido o una sonrisa.",
+      "kwEs": "acertijos"
     },
     {
       "cat": "News",
@@ -467,7 +1246,8 @@
       "kwZh": "职场新闻",
       "added": "2026-12-18",
       "es": "Noticias laborales",
-      "hookEs": "Cómo está cambiando el trabajo, del teletrabajo a las nuevas habilidades."
+      "hookEs": "Cómo está cambiando el trabajo, del empleo remoto a nuevas habilidades.",
+      "kwEs": "noticias del trabajo"
     },
     {
       "cat": "News",
@@ -479,7 +1259,8 @@
       "kwZh": "教育新闻",
       "added": "2026-12-18",
       "es": "Noticias de educación",
-      "hookEs": "Qué está cambiando en las escuelas y en la forma de aprender."
+      "hookEs": "Lo que está cambiando en las escuelas y en la forma de aprender.",
+      "kwEs": "noticias de educación"
     },
     {
       "cat": "Money",
@@ -490,8 +1271,9 @@
       "kwEn": "credit score explained",
       "kwZh": "信用评分",
       "added": "2026-12-18",
-      "es": "Puntaje crediticio",
-      "hookEs": "Un número misterioso que influye en tu vida financiera, explicado."
+      "es": "Puntaje de crédito",
+      "hookEs": "Un número misterioso que influye en tu vida financiera, explicado.",
+      "kwEs": "puntaje de crédito explicado"
     },
     {
       "cat": "Money",
@@ -503,7 +1285,8 @@
       "kwZh": "存钱罐",
       "added": "2026-12-18",
       "es": "Alcancías",
-      "hookEs": "Formas divertidas de ahorrar monedas y verlas crecer."
+      "hookEs": "Formas divertidas de ahorrar monedas y verlas crecer.",
+      "kwEs": "alcancía ahorro"
     },
     {
       "cat": "Health",
@@ -515,7 +1298,8 @@
       "kwZh": "散步的好处",
       "added": "2026-12-18",
       "es": "Caminar",
-      "hookEs": "El ejercicio más sencillo y por qué hace tanto bien."
+      "hookEs": "El ejercicio más simple y por qué te hace tanto bien.",
+      "kwEs": "beneficios de caminar"
     },
     {
       "cat": "Health",
@@ -527,7 +1311,8 @@
       "kwZh": "护眼方法",
       "added": "2026-12-18",
       "es": "Cuidado de los ojos",
-      "hookEs": "Hábitos sencillos para descansar y proteger tus ojos."
+      "hookEs": "Hábitos fáciles para descansar y proteger tus ojos.",
+      "kwEs": "cuidado de los ojos consejos"
     },
     {
       "cat": "Psychology",
@@ -539,7 +1324,8 @@
       "kwZh": "友谊心理学",
       "added": "2026-12-18",
       "es": "Amistad",
-      "hookEs": "La ciencia y las historias detrás de los lazos de amistad."
+      "hookEs": "La ciencia y las historias detrás de cómo se unen los amigos.",
+      "kwEs": "psicología de la amistad"
     },
     {
       "cat": "Environment",
@@ -551,7 +1337,8 @@
       "kwZh": "节能小技巧",
       "added": "2026-12-18",
       "es": "Ahorro de energía",
-      "hookEs": "Pequeños cambios en casa que reducen el consumo eléctrico."
+      "hookEs": "Pequeños cambios en casa que reducen el consumo de luz.",
+      "kwEs": "consejos para ahorrar energía"
     },
     {
       "cat": "Environment",
@@ -563,7 +1350,8 @@
       "kwZh": "生物多样性",
       "added": "2026-12-18",
       "es": "Biodiversidad",
-      "hookEs": "Por qué una gran variedad de vida mantiene sana la naturaleza."
+      "hookEs": "Por qué una gran variedad de vida mantiene sana a la naturaleza.",
+      "kwEs": "biodiversidad"
     },
     {
       "cat": "Architecture",
@@ -575,7 +1363,8 @@
       "kwZh": "装饰艺术建筑",
       "added": "2026-12-18",
       "es": "Art déco",
-      "hookEs": "Edificios geométricos y glamorosos con dorados y líneas audaces."
+      "hookEs": "Edificios glamorosos y geométricos con oro y líneas atrevidas.",
+      "kwEs": "arquitectura art déco"
     },
     {
       "cat": "Architecture",
@@ -587,7 +1376,8 @@
       "kwZh": "穹顶建筑",
       "added": "2026-12-18",
       "es": "Cúpulas",
-      "hookEs": "Techos curvos que cubren enormes espacios sin una sola columna."
+      "hookEs": "Techos curvos que cubren enormes espacios sin una sola columna.",
+      "kwEs": "arquitectura de cúpulas"
     },
     {
       "cat": "Film & TV",
@@ -599,7 +1389,8 @@
       "kwZh": "音乐剧电影",
       "added": "2026-12-18",
       "es": "Musicales",
-      "hookEs": "Historias donde los personajes estallan en canciones y bailes."
+      "hookEs": "Historias donde los personajes se echan a cantar y bailar.",
+      "kwEs": "películas musicales"
     },
     {
       "cat": "Film & TV",
@@ -611,7 +1402,8 @@
       "kwZh": "影片剪辑",
       "added": "2026-12-18",
       "es": "Edición de cine",
-      "hookEs": "Descubre cómo los cortes y el ritmo moldean la emoción de una escena."
+      "hookEs": "Mira cómo los cortes y el ritmo moldean la emoción de una escena.",
+      "kwEs": "edición de video cine"
     },
     {
       "cat": "Books",
@@ -623,7 +1415,8 @@
       "kwZh": "童话故事",
       "added": "2026-12-18",
       "es": "Cuentos de hadas",
-      "hookEs": "Historias antiguas de bosques encantados, héroes astutos y magia."
+      "hookEs": "Historias antiguas de bosques encantados, héroes astutos y magia.",
+      "kwEs": "cuentos de hadas"
     },
     {
       "cat": "Books",
@@ -635,7 +1428,8 @@
       "kwZh": "读书会",
       "added": "2026-12-18",
       "es": "Clubes de lectura",
-      "hookEs": "Lectores que intercambian favoritos y opiniones sinceras."
+      "hookEs": "Lectores que comparten sus favoritos y opiniones fuertes.",
+      "kwEs": "club de lectura"
     },
     {
       "cat": "Learning",
@@ -647,7 +1441,8 @@
       "kwZh": "演讲技巧",
       "added": "2026-12-18",
       "es": "Hablar en público",
-      "hookEs": "Trucos para calmar los nervios y hablar con seguridad."
+      "hookEs": "Trucos para calmar los nervios y hablar con confianza.",
+      "kwEs": "consejos para hablar en público"
     },
     {
       "cat": "Travel",
@@ -659,7 +1454,8 @@
       "kwZh": "旅行手账",
       "added": "2026-12-18",
       "es": "Diarios de viaje",
-      "hookEs": "Páginas de billetes, bocetos y notas que capturan un viaje."
+      "hookEs": "Páginas con boletos, dibujos y notas que capturan un viaje.",
+      "kwEs": "diario de viaje"
     },
     {
       "cat": "Comedy",
@@ -671,7 +1467,8 @@
       "kwZh": "滑稽喜剧",
       "added": "2026-12-18",
       "es": "Comedia física",
-      "hookEs": "Comedia física clásica de tropiezos tontos, gestos y buen timing."
+      "hookEs": "El clásico humor de tropezones, gestos y buen timing.",
+      "kwEs": "comedia slapstick"
     },
     {
       "cat": "Nature",
@@ -683,7 +1480,8 @@
       "kwZh": "云",
       "added": "2026-12-17",
       "es": "Nubes",
-      "hookEs": "Observa de cerca las formas, capas y estados de ánimo del cielo."
+      "hookEs": "Mira de cerca las formas, capas y estados de ánimo del cielo.",
+      "kwEs": "nubes"
     },
     {
       "cat": "Nature",
@@ -695,7 +1493,8 @@
       "kwZh": "山脉",
       "added": "2026-12-17",
       "es": "Montañas",
-      "hookEs": "Picos imponentes y los paisajes que los rodean."
+      "hookEs": "Picos imponentes y los paisajes que los rodean.",
+      "kwEs": "montañas"
     },
     {
       "cat": "Nature",
@@ -707,7 +1506,8 @@
       "kwZh": "海滩",
       "added": "2026-12-17",
       "es": "Playas",
-      "hookEs": "Arena, olas y costas de todo el mundo."
+      "hookEs": "Arena, olas y costas de todo el mundo.",
+      "kwEs": "playas"
     },
     {
       "cat": "Crafts",
@@ -719,7 +1519,8 @@
       "kwZh": "串珠",
       "added": "2026-12-17",
       "es": "Cuentas y abalorios",
-      "hookEs": "Pequeñas cuentas se convierten en pulseras y diseños."
+      "hookEs": "Cuentas diminutas que se vuelven pulseras y diseños.",
+      "kwEs": "pulseras de cuentas"
     },
     {
       "cat": "Crafts",
@@ -731,7 +1532,8 @@
       "kwZh": "纸浆手工",
       "added": "2026-12-17",
       "es": "Papel maché",
-      "hookEs": "Papel y engrudo se transforman en esculturas y máscaras."
+      "hookEs": "Papel y engrudo se transforman en esculturas y máscaras.",
+      "kwEs": "papel maché"
     },
     {
       "cat": "Crafts",
@@ -743,7 +1545,8 @@
       "kwZh": "十字绣",
       "added": "2026-12-17",
       "es": "Punto de cruz",
-      "hookEs": "Pequeñas cruces forman imágenes encantadoras."
+      "hookEs": "Pequeñas cruces que forman imágenes encantadoras.",
+      "kwEs": "punto de cruz"
     },
     {
       "cat": "Science",
@@ -755,7 +1558,8 @@
       "kwZh": "物理",
       "added": "2026-12-17",
       "es": "Física",
-      "hookEs": "El movimiento y la energía de cada día, explicados de formas sorprendentes."
+      "hookEs": "El movimiento y la energía de todos los días, explicados de forma sorprendente.",
+      "kwEs": "física"
     },
     {
       "cat": "Science",
@@ -767,7 +1571,8 @@
       "kwZh": "地震科普",
       "added": "2026-12-17",
       "es": "Terremotos",
-      "hookEs": "Cómo tiembla la tierra y cómo la estudian los científicos."
+      "hookEs": "Cómo tiembla el suelo y cómo lo estudian los científicos.",
+      "kwEs": "terremotos ciencia"
     },
     {
       "cat": "Science",
@@ -779,7 +1584,8 @@
       "kwZh": "彩虹",
       "added": "2026-12-17",
       "es": "Arcoíris",
-      "hookEs": "La ciencia de la luz detrás de un arco de colores."
+      "hookEs": "La ciencia de la luz detrás de un arco de colores.",
+      "kwEs": "arcoíris"
     },
     {
       "cat": "World",
@@ -791,7 +1597,8 @@
       "kwZh": "地理",
       "added": "2026-12-17",
       "es": "Geografía",
-      "hookEs": "Recorridos rápidos por la forma en que está organizado el mundo."
+      "hookEs": "Recorridos rápidos por cómo está organizado nuestro mundo.",
+      "kwEs": "geografía"
     },
     {
       "cat": "World",
@@ -803,7 +1610,8 @@
       "kwZh": "世界文化",
       "added": "2026-12-17",
       "es": "Culturas del mundo",
-      "hookEs": "Costumbres y vida cotidiana en todo el planeta."
+      "hookEs": "Costumbres y vida cotidiana en todo el planeta.",
+      "kwEs": "culturas del mundo"
     },
     {
       "cat": "World",
@@ -815,7 +1623,8 @@
       "kwZh": "七大洲",
       "added": "2026-12-17",
       "es": "Continentes",
-      "hookEs": "Datos curiosos sobre cada gran masa de tierra."
+      "hookEs": "Datos curiosos de cada gran masa de tierra.",
+      "kwEs": "continentes"
     },
     {
       "cat": "History",
@@ -827,7 +1636,8 @@
       "kwZh": "考古",
       "added": "2026-12-17",
       "es": "Arqueología",
-      "hookEs": "Descubre pistas sobre cómo vivía la gente hace mucho tiempo."
+      "hookEs": "Desenterrando pistas sobre cómo vivía la gente hace mucho.",
+      "kwEs": "arqueología"
     },
     {
       "cat": "History",
@@ -839,7 +1649,8 @@
       "kwZh": "骑士历史",
       "added": "2026-12-17",
       "es": "Caballeros",
-      "hookEs": "Armaduras, códigos de honor y vida medieval."
+      "hookEs": "Armaduras, códigos de honor y vida medieval.",
+      "kwEs": "caballeros medievales historia"
     },
     {
       "cat": "History",
@@ -851,7 +1662,8 @@
       "kwZh": "发明史",
       "added": "2026-12-17",
       "es": "Inventos",
-      "hookEs": "Las ideas ingeniosas que cambiaron la vida diaria."
+      "hookEs": "Las ideas ingeniosas que cambiaron la vida diaria.",
+      "kwEs": "historia de los inventos"
     },
     {
       "cat": "Sports",
@@ -863,7 +1675,8 @@
       "kwZh": "足球",
       "added": "2026-12-17",
       "es": "Fútbol",
-      "hookEs": "Habilidades, goles y el juego más popular del mundo."
+      "hookEs": "Habilidad, goles y el juego más popular del mundo.",
+      "kwEs": "fútbol"
     },
     {
       "cat": "Sports",
@@ -875,7 +1688,8 @@
       "kwZh": "滑板",
       "added": "2026-12-17",
       "es": "Skateboarding",
-      "hookEs": "Rodar, girar y aterrizar sobre cuatro ruedas."
+      "hookEs": "Rodar, girar y aterrizar sobre cuatro ruedas.",
+      "kwEs": "skateboarding"
     },
     {
       "cat": "Sports",
@@ -887,7 +1701,8 @@
       "kwZh": "滑雪",
       "added": "2026-12-17",
       "es": "Esquí",
-      "hookEs": "Deslízate por pendientes nevadas."
+      "hookEs": "Deslizándose por pendientes nevadas.",
+      "kwEs": "esquí"
     },
     {
       "cat": "Art",
@@ -899,7 +1714,8 @@
       "kwZh": "肖像画",
       "added": "2026-12-17",
       "es": "Retratos",
-      "hookEs": "Captura un rostro y su personalidad en el lienzo."
+      "hookEs": "Capturar un rostro y su personalidad en el lienzo.",
+      "kwEs": "retratos arte"
     },
     {
       "cat": "Art",
@@ -911,7 +1727,8 @@
       "kwZh": "街头艺术",
       "added": "2026-12-17",
       "es": "Arte urbano",
-      "hookEs": "Obras creativas que convierten las paredes de la ciudad en galerías."
+      "hookEs": "Obras creativas que convierten las paredes de la ciudad en galerías.",
+      "kwEs": "arte urbano"
     },
     {
       "cat": "Art",
@@ -923,7 +1740,8 @@
       "kwZh": "印象派",
       "added": "2026-12-17",
       "es": "Impresionismo",
-      "hookEs": "Pinceladas suaves y luz radiante en la pintura clásica."
+      "hookEs": "Pinceladas suaves y luz radiante en la pintura clásica.",
+      "kwEs": "impresionismo"
     },
     {
       "cat": "Odd jobs",
@@ -935,7 +1753,8 @@
       "kwZh": "冰雕",
       "added": "2026-12-17",
       "es": "Escultura en hielo",
-      "hookEs": "Bloques de hielo tallados en arte lleno de detalle."
+      "hookEs": "Bloques de hielo tallados en arte lleno de detalle.",
+      "kwEs": "escultura en hielo"
     },
     {
       "cat": "Odd jobs",
@@ -947,7 +1766,8 @@
       "kwZh": "配音",
       "added": "2026-12-17",
       "es": "Doblaje",
-      "hookEs": "Da vida a personajes solo con la voz."
+      "hookEs": "Dar vida a personajes solo con la voz.",
+      "kwEs": "actuación de voz doblaje"
     },
     {
       "cat": "Odd jobs",
@@ -959,7 +1779,8 @@
       "kwZh": "宠物美容",
       "added": "2026-12-17",
       "es": "Estética canina y felina",
-      "hookEs": "Cambios de look peludos, del baño al corte."
+      "hookEs": "Cambios de look esponjosos, del baño al corte.",
+      "kwEs": "peluquería para mascotas"
     },
     {
       "cat": "Food",
@@ -971,7 +1792,8 @@
       "kwZh": "汤",
       "added": "2026-12-17",
       "es": "Sopas",
-      "hookEs": "Platos reconfortantes, de lo sencillo a lo elegante."
+      "hookEs": "Platos reconfortantes, de los sencillos a los elegantes.",
+      "kwEs": "sopa recetas"
     },
     {
       "cat": "Food",
@@ -983,7 +1805,8 @@
       "kwZh": "三明治",
       "added": "2026-12-17",
       "es": "Sándwiches",
-      "hookEs": "Apilados, tostados y con capas creativas."
+      "hookEs": "Apilados, tostados y con capas creativas.",
+      "kwEs": "sándwiches"
     },
     {
       "cat": "Food",
@@ -994,8 +1817,9 @@
       "kwEn": "smoothies",
       "kwZh": "果昔",
       "added": "2026-12-17",
-      "es": "Batidos",
-      "hookEs": "Bebidas de fruta licuada en todos los colores."
+      "es": "Smoothies",
+      "hookEs": "Bebidas de fruta licuada de todos los colores.",
+      "kwEs": "smoothies"
     },
     {
       "cat": "Food",
@@ -1007,7 +1831,8 @@
       "kwZh": "爆米花",
       "added": "2026-12-17",
       "es": "Palomitas",
-      "hookEs": "Estallidos, sabores y creatividad para botanear."
+      "hookEs": "Estallidos, sabores y creatividad para botanear.",
+      "kwEs": "palomitas de maíz"
     },
     {
       "cat": "Gaming",
@@ -1019,7 +1844,8 @@
       "kwZh": "平台跳跃游戏",
       "added": "2026-12-17",
       "es": "Juegos de plataformas",
-      "hookEs": "Corre, salta y esquiva en niveles de estilo clásico."
+      "hookEs": "Corre, salta y esquiva en niveles de estilo clásico.",
+      "kwEs": "juegos de plataformas"
     },
     {
       "cat": "Gaming",
@@ -1031,7 +1857,8 @@
       "kwZh": "纸牌游戏",
       "added": "2026-12-17",
       "es": "Juegos de cartas",
-      "hookEs": "Barajadas, trucos y estrategia astuta."
+      "hookEs": "Barajadas, trucos y estrategia astuta.",
+      "kwEs": "juegos de cartas"
     },
     {
       "cat": "Gaming",
@@ -1043,7 +1870,8 @@
       "kwZh": "策略游戏",
       "added": "2026-12-17",
       "es": "Juegos de estrategia",
-      "hookEs": "Planea con anticipación y gana la partida a tu rival."
+      "hookEs": "Planea con anticipación y supera a tu rival.",
+      "kwEs": "juegos de estrategia"
     },
     {
       "cat": "Beauty",
@@ -1055,7 +1883,8 @@
       "kwZh": "化妆",
       "added": "2026-12-17",
       "es": "Maquillaje",
-      "hookEs": "Transformaciones, una pincelada a la vez."
+      "hookEs": "Transformaciones una pincelada a la vez.",
+      "kwEs": "maquillaje"
     },
     {
       "cat": "Beauty",
@@ -1067,7 +1896,8 @@
       "kwZh": "眉毛",
       "added": "2026-12-17",
       "es": "Cejas",
-      "hookEs": "Da forma y estilo al marco del rostro."
+      "hookEs": "Dar forma y estilo al marco del rostro.",
+      "kwEs": "cejas"
     },
     {
       "cat": "Beauty",
@@ -1079,7 +1909,8 @@
       "kwZh": "美妆小窍门",
       "added": "2026-12-17",
       "es": "Trucos de belleza",
-      "hookEs": "Trucos rápidos que facilitan tu rutina."
+      "hookEs": "Trucos rápidos que hacen tus rutinas más fáciles.",
+      "kwEs": "trucos de belleza"
     },
     {
       "cat": "Animals",
@@ -1091,7 +1922,8 @@
       "kwZh": "猫",
       "added": "2026-12-17",
       "es": "Gatos",
-      "hookEs": "Curiosos, elegantes y siempre entretenidos."
+      "hookEs": "Curiosos, elegantes y siempre entretenidos.",
+      "kwEs": "gatos"
     },
     {
       "cat": "Animals",
@@ -1103,7 +1935,8 @@
       "kwZh": "狗",
       "added": "2026-12-17",
       "es": "Perros",
-      "hookEs": "Amigos leales con grandes personalidades."
+      "hookEs": "Amigos leales con mucha personalidad.",
+      "kwEs": "perros"
     },
     {
       "cat": "Animals",
@@ -1115,7 +1948,8 @@
       "kwZh": "海豚",
       "added": "2026-12-17",
       "es": "Delfines",
-      "hookEs": "Nadadores juguetones e inteligentes del mar."
+      "hookEs": "Nadadores juguetones e inteligentes del mar.",
+      "kwEs": "delfines"
     },
     {
       "cat": "Music",
@@ -1127,7 +1961,8 @@
       "kwZh": "歌剧",
       "added": "2026-12-17",
       "es": "Ópera",
-      "hookEs": "Voces poderosas e historias dramáticas en el escenario."
+      "hookEs": "Voces potentes e historias dramáticas en el escenario.",
+      "kwEs": "canto de ópera"
     },
     {
       "cat": "Music",
@@ -1139,7 +1974,8 @@
       "kwZh": "作词作曲",
       "added": "2026-12-17",
       "es": "Composición de canciones",
-      "hookEs": "Mira cómo una canción toma forma desde cero."
+      "hookEs": "Mira cómo una canción toma forma desde cero.",
+      "kwEs": "componer canciones"
     },
     {
       "cat": "Dance",
@@ -1151,7 +1987,8 @@
       "kwZh": "交谊舞",
       "added": "2026-12-17",
       "es": "Baile de salón",
-      "hookEs": "Elegante baile en pareja con trajes brillantes."
+      "hookEs": "Elegante baile en pareja con trajes brillantes.",
+      "kwEs": "baile de salón"
     },
     {
       "cat": "Dance",
@@ -1163,7 +2000,8 @@
       "kwZh": "现代舞",
       "added": "2026-12-17",
       "es": "Danza contemporánea",
-      "hookEs": "Movimiento expresivo que cuenta una historia."
+      "hookEs": "Movimiento expresivo que cuenta una historia.",
+      "kwEs": "danza contemporánea"
     },
     {
       "cat": "Dance",
@@ -1175,7 +2013,8 @@
       "kwZh": "排舞",
       "added": "2026-12-17",
       "es": "Baile en línea",
-      "hookEs": "Todos bailan al mismo paso, y se contagia."
+      "hookEs": "Todos bailan al mismo paso y se contagia.",
+      "kwEs": "baile en línea"
     },
     {
       "cat": "Space",
@@ -1187,7 +2026,8 @@
       "kwZh": "星系",
       "added": "2026-12-17",
       "es": "Galaxias",
-      "hookEs": "Enormes espirales de miles de millones de estrellas."
+      "hookEs": "Enormes espirales de miles de millones de estrellas.",
+      "kwEs": "galaxias"
     },
     {
       "cat": "Space",
@@ -1199,7 +2039,8 @@
       "kwZh": "日食月食",
       "added": "2026-12-17",
       "es": "Eclipses",
-      "hookEs": "Cuando el sol o la luna se oscurecen por un momento."
+      "hookEs": "Cuando el sol o la luna se oscurecen por un momento.",
+      "kwEs": "eclipse"
     },
     {
       "cat": "Space",
@@ -1211,7 +2052,8 @@
       "kwZh": "星座",
       "added": "2026-12-17",
       "es": "Constelaciones",
-      "hookEs": "Patrones en el cielo nocturno y sus historias."
+      "hookEs": "Patrones en el cielo nocturno y sus historias.",
+      "kwEs": "constelaciones"
     },
     {
       "cat": "Tech",
@@ -1223,7 +2065,8 @@
       "kwZh": "人工智能",
       "added": "2026-12-17",
       "es": "Inteligencia artificial",
-      "hookEs": "Máquinas que aprenden, crean y sorprenden."
+      "hookEs": "Máquinas que aprenden, crean y sorprenden.",
+      "kwEs": "inteligencia artificial"
     },
     {
       "cat": "Tech",
@@ -1235,7 +2078,8 @@
       "kwZh": "小工具",
       "added": "2026-12-17",
       "es": "Gadgets",
-      "hookEs": "Aparatos ingeniosos que no sabías que existían."
+      "hookEs": "Aparatos ingeniosos que no sabías que existían.",
+      "kwEs": "gadgets geniales"
     },
     {
       "cat": "Tech",
@@ -1247,7 +2091,8 @@
       "kwZh": "编程",
       "added": "2026-12-17",
       "es": "Programación",
-      "hookEs": "Mira cómo las líneas de código crean apps y juegos."
+      "hookEs": "Mira cómo el código crea apps y juegos.",
+      "kwEs": "programación para principiantes"
     },
     {
       "cat": "Vehicles",
@@ -1259,7 +2104,8 @@
       "kwZh": "卡车",
       "added": "2026-12-17",
       "es": "Camiones",
-      "hookEs": "Enormes máquinas que transportan los productos del mundo."
+      "hookEs": "Enormes máquinas que mueven la carga del mundo.",
+      "kwEs": "camiones"
     },
     {
       "cat": "Vehicles",
@@ -1271,7 +2117,8 @@
       "kwZh": "潜艇",
       "added": "2026-12-17",
       "es": "Submarinos",
-      "hookEs": "Vida e ingeniería bajo las olas."
+      "hookEs": "Vida e ingeniería bajo las olas.",
+      "kwEs": "submarinos"
     },
     {
       "cat": "Vehicles",
@@ -1283,7 +2130,8 @@
       "kwZh": "直升机",
       "added": "2026-12-17",
       "es": "Helicópteros",
-      "hookEs": "Se mantienen suspendidos, giran y vuelan en vertical."
+      "hookEs": "Flotan, giran y despegan en vertical.",
+      "kwEs": "helicópteros"
     },
     {
       "cat": "Gardening",
@@ -1295,7 +2143,8 @@
       "kwZh": "菜园",
       "added": "2026-12-17",
       "es": "Huertos",
-      "hookEs": "Cultiva tu propia comida a partir de diminutas semillas."
+      "hookEs": "Cultiva tu propia comida desde pequeñas semillas.",
+      "kwEs": "huerto en casa"
     },
     {
       "cat": "Gardening",
@@ -1307,7 +2156,8 @@
       "kwZh": "玫瑰花",
       "added": "2026-12-17",
       "es": "Rosas",
-      "hookEs": "Flores clásicas y cómo cultivarlas."
+      "hookEs": "Flores clásicas y cómo cultivarlas.",
+      "kwEs": "cuidado de rosas"
     },
     {
       "cat": "Gardening",
@@ -1319,7 +2169,8 @@
       "kwZh": "种子发芽",
       "added": "2026-12-17",
       "es": "Semillas",
-      "hookEs": "Germina, guarda y siembra pequeñas maravillas."
+      "hookEs": "Germina, guarda y siembra pequeñas maravillas.",
+      "kwEs": "germinar semillas"
     },
     {
       "cat": "Home & DIY",
@@ -1331,7 +2182,8 @@
       "kwZh": "室内设计",
       "added": "2026-12-17",
       "es": "Diseño de interiores",
-      "hookEs": "Renovaciones de cuartos que cambian todo el ambiente."
+      "hookEs": "Cambios de cuarto que transforman todo el ambiente.",
+      "kwEs": "diseño de interiores"
     },
     {
       "cat": "Home & DIY",
@@ -1343,7 +2195,8 @@
       "kwZh": "水管维修",
       "added": "2026-12-17",
       "es": "Plomería",
-      "hookEs": "Arregla fugas y tuberías, paso a paso."
+      "hookEs": "Arregla fugas y tuberías paso a paso.",
+      "kwEs": "plomería casera"
     },
     {
       "cat": "Home & DIY",
@@ -1355,7 +2208,8 @@
       "kwZh": "清洁妙招",
       "added": "2026-12-17",
       "es": "Trucos de limpieza",
-      "hookEs": "Trucos satisfactorios para una casa impecable."
+      "hookEs": "Trucos satisfactorios para una casa impecable.",
+      "kwEs": "trucos de limpieza"
     },
     {
       "cat": "Fashion",
@@ -1366,8 +2220,9 @@
       "kwEn": "streetwear",
       "kwZh": "街头潮流",
       "added": "2026-12-17",
-      "es": "Ropa urbana",
-      "hookEs": "Looks casuales y atrevidos directo de la vida en la ciudad."
+      "es": "Streetwear",
+      "hookEs": "Looks casuales y atrevidos directo de la calle.",
+      "kwEs": "streetwear outfits"
     },
     {
       "cat": "Fashion",
@@ -1379,7 +2234,8 @@
       "kwZh": "手提包",
       "added": "2026-12-17",
       "es": "Bolsos",
-      "hookEs": "Formas, estilos y lo que llevan dentro."
+      "hookEs": "Formas, estilos y lo que llevan dentro.",
+      "kwEs": "bolsos de moda"
     },
     {
       "cat": "Fashion",
@@ -1390,8 +2246,9 @@
       "kwEn": "sunglasses",
       "kwZh": "太阳镜",
       "added": "2026-12-17",
-      "es": "Lentes de sol",
-      "hookEs": "Armazones que dan estilo al instante."
+      "es": "Gafas de sol",
+      "hookEs": "Armazones que dan estilo al instante.",
+      "kwEs": "gafas de sol"
     },
     {
       "cat": "Words",
@@ -1403,7 +2260,8 @@
       "kwZh": "俚语",
       "added": "2026-12-17",
       "es": "Jerga",
-      "hookEs": "Palabras nuevas que surgen en la conversación diaria."
+      "hookEs": "Palabras nuevas que se cuelan en el habla diaria.",
+      "kwEs": "jerga y modismos"
     },
     {
       "cat": "Words",
@@ -1415,7 +2273,8 @@
       "kwZh": "手写字",
       "added": "2026-12-17",
       "es": "Caligrafía",
-      "hookEs": "Letra pulcra, original y satisfactoria."
+      "hookEs": "Letra prolija, original y muy satisfactoria.",
+      "kwEs": "letra bonita caligrafía"
     },
     {
       "cat": "News",
@@ -1427,7 +2286,8 @@
       "kwZh": "社会趋势",
       "added": "2026-12-17",
       "es": "Tendencias sociales",
-      "hookEs": "Cómo cambian los hábitos y las actitudes de la gente."
+      "hookEs": "Cómo cambian los hábitos y actitudes de la gente.",
+      "kwEs": "tendencias sociales"
     },
     {
       "cat": "News",
@@ -1438,8 +2298,9 @@
       "kwEn": "housing costs",
       "kwZh": "住房成本",
       "added": "2026-12-17",
-      "es": "Costo de la vivienda",
-      "hookEs": "Por qué tener un techo es cada vez diferente."
+      "es": "Costo de vivienda",
+      "hookEs": "Por qué tener un techo ya no es lo mismo.",
+      "kwEs": "costo de la vivienda"
     },
     {
       "cat": "News",
@@ -1451,7 +2312,8 @@
       "kwZh": "公共卫生新闻",
       "added": "2026-12-17",
       "es": "Noticias de salud pública",
-      "hookEs": "Novedades sobre lo que mantiene sanas a las comunidades."
+      "hookEs": "Novedades sobre lo que cuida a la comunidad.",
+      "kwEs": "noticias de salud pública"
     },
     {
       "cat": "Money",
@@ -1463,7 +2325,8 @@
       "kwZh": "通货膨胀",
       "added": "2026-12-17",
       "es": "Inflación",
-      "hookEs": "Por qué suben los precios, explicado de forma sencilla."
+      "hookEs": "Por qué suben los precios, explicado fácil.",
+      "kwEs": "inflación explicada"
     },
     {
       "cat": "Money",
@@ -1475,7 +2338,8 @@
       "kwZh": "节俭生活",
       "added": "2026-12-17",
       "es": "Vida frugal",
-      "hookEs": "Formas inteligentes de vivir bien con menos."
+      "hookEs": "Formas inteligentes de vivir bien con menos.",
+      "kwEs": "vida frugal ahorrar dinero"
     },
     {
       "cat": "Money",
@@ -1487,7 +2351,8 @@
       "kwZh": "理财常识",
       "added": "2026-12-17",
       "es": "Educación financiera",
-      "hookEs": "Conceptos básicos de dinero que todos deberían conocer."
+      "hookEs": "Lo básico del dinero que todos deberían saber.",
+      "kwEs": "educación financiera"
     },
     {
       "cat": "Health",
@@ -1499,7 +2364,8 @@
       "kwZh": "体态",
       "added": "2026-12-17",
       "es": "Postura",
-      "hookEs": "Pequeños cambios en cómo te sientas y te paras."
+      "hookEs": "Pequeños cambios al sentarte y pararte.",
+      "kwEs": "mejorar la postura"
     },
     {
       "cat": "Health",
@@ -1510,8 +2376,9 @@
       "kwEn": "dental care",
       "kwZh": "牙齿护理",
       "added": "2026-12-17",
-      "es": "Cuidado dental",
-      "hookEs": "Mantén tu sonrisa sana y brillante."
+      "es": "Salud dental",
+      "hookEs": "Sonrisas sanas y brillantes.",
+      "kwEs": "cuidado dental"
     },
     {
       "cat": "Health",
@@ -1523,7 +2390,8 @@
       "kwZh": "补水",
       "added": "2026-12-17",
       "es": "Hidratación",
-      "hookEs": "Por qué el agua importa más de lo que crees."
+      "hookEs": "Por qué el agua importa más de lo que crees.",
+      "kwEs": "hidratación beber agua"
     },
     {
       "cat": "Psychology",
@@ -1535,7 +2403,8 @@
       "kwZh": "情绪心理学",
       "added": "2026-12-17",
       "es": "Emociones",
-      "hookEs": "Entiende lo que sentimos y por qué."
+      "hookEs": "Entiende qué sentimos y por qué.",
+      "kwEs": "emociones psicología"
     },
     {
       "cat": "Psychology",
@@ -1547,7 +2416,8 @@
       "kwZh": "好奇心",
       "added": "2026-12-17",
       "es": "Curiosidad",
-      "hookEs": "El impulso de la mente de preguntar por qué."
+      "hookEs": "El impulso de la mente por preguntar por qué.",
+      "kwEs": "curiosidad psicología"
     },
     {
       "cat": "Environment",
@@ -1559,7 +2429,8 @@
       "kwZh": "海洋污染",
       "added": "2026-12-17",
       "es": "Contaminación del océano",
-      "hookEs": "Qué daña los mares y cómo ayuda la gente."
+      "hookEs": "Qué daña los mares y cómo ayuda la gente.",
+      "kwEs": "contaminación del océano"
     },
     {
       "cat": "Environment",
@@ -1571,7 +2442,8 @@
       "kwZh": "可持续生活",
       "added": "2026-12-17",
       "es": "Vida sostenible",
-      "hookEs": "Decisiones diarias que reducen tu huella."
+      "hookEs": "Decisiones diarias que reducen tu huella.",
+      "kwEs": "vida sostenible"
     },
     {
       "cat": "Environment",
@@ -1583,7 +2455,8 @@
       "kwZh": "清洁水源",
       "added": "2026-12-17",
       "es": "Agua limpia",
-      "hookEs": "Cómo se limpia y se protege el agua."
+      "hookEs": "Cómo se limpia y se protege el agua.",
+      "kwEs": "agua potable limpia"
     },
     {
       "cat": "Architecture",
@@ -1595,7 +2468,8 @@
       "kwZh": "博物馆建筑",
       "added": "2026-12-17",
       "es": "Museos",
-      "hookEs": "Edificios diseñados para guardar tesoros."
+      "hookEs": "Edificios creados para guardar tesoros.",
+      "kwEs": "arquitectura de museos"
     },
     {
       "cat": "Architecture",
@@ -1607,7 +2481,8 @@
       "kwZh": "现代建筑",
       "added": "2026-12-17",
       "es": "Arquitectura moderna",
-      "hookEs": "Líneas limpias y formas audaces."
+      "hookEs": "Líneas limpias y formas audaces.",
+      "kwEs": "arquitectura moderna"
     },
     {
       "cat": "Architecture",
@@ -1619,7 +2494,8 @@
       "kwZh": "塔楼建筑",
       "added": "2026-12-17",
       "es": "Torres",
-      "hookEs": "Estructuras altísimas que alcanzan el cielo."
+      "hookEs": "Estructuras altísimas que tocan el cielo.",
+      "kwEs": "torres arquitectura"
     },
     {
       "cat": "Film & TV",
@@ -1631,7 +2507,8 @@
       "kwZh": "卡通",
       "added": "2026-12-17",
       "es": "Caricaturas",
-      "hookEs": "Diversión animada para todas las edades."
+      "hookEs": "Diversión animada para todas las edades.",
+      "kwEs": "caricaturas"
     },
     {
       "cat": "Film & TV",
@@ -1643,7 +2520,8 @@
       "kwZh": "动漫",
       "added": "2026-12-17",
       "es": "Anime",
-      "hookEs": "Historias animadas con estilo y fans devotos."
+      "hookEs": "Historias animadas con estilo y fans fieles.",
+      "kwEs": "anime"
     },
     {
       "cat": "Film & TV",
@@ -1655,7 +2533,8 @@
       "kwZh": "电影配乐",
       "added": "2026-12-17",
       "es": "Bandas sonoras de películas",
-      "hookEs": "La música que hace inolvidables las escenas."
+      "hookEs": "La música que hace inolvidables las escenas.",
+      "kwEs": "música de películas"
     },
     {
       "cat": "Books",
@@ -1667,7 +2546,8 @@
       "kwZh": "推理小说",
       "added": "2026-12-17",
       "es": "Novelas de misterio",
-      "hookEs": "Pistas, giros e intrigas que no puedes soltar."
+      "hookEs": "Pistas, giros y enigmas que no puedes soltar.",
+      "kwEs": "novelas de misterio"
     },
     {
       "cat": "Books",
@@ -1679,7 +2559,8 @@
       "kwZh": "科幻小说",
       "added": "2026-12-17",
       "es": "Ciencia ficción",
-      "hookEs": "Futuros imaginados y mundos lejanos."
+      "hookEs": "Futuros imaginados y mundos lejanos.",
+      "kwEs": "libros de ciencia ficción"
     },
     {
       "cat": "Books",
@@ -1691,7 +2572,8 @@
       "kwZh": "食谱书",
       "added": "2026-12-17",
       "es": "Libros de cocina",
-      "hookEs": "Páginas llenas de inspiración deliciosa."
+      "hookEs": "Páginas llenas de inspiración deliciosa.",
+      "kwEs": "libros de cocina"
     },
     {
       "cat": "Learning",
@@ -1703,7 +2585,8 @@
       "kwZh": "冷知识",
       "added": "2026-12-17",
       "es": "Trivia",
-      "hookEs": "Datos rápidos que te hacen decir ¡wow!"
+      "hookEs": "Datos rápidos que te dejan con la boca abierta.",
+      "kwEs": "trivia preguntas y respuestas"
     },
     {
       "cat": "Learning",
@@ -1715,7 +2598,8 @@
       "kwZh": "在线课程",
       "added": "2026-12-17",
       "es": "Cursos en línea",
-      "hookEs": "Aprende una nueva habilidad desde casa."
+      "hookEs": "Aprende una nueva habilidad desde casa.",
+      "kwEs": "cursos en línea"
     },
     {
       "cat": "Learning",
@@ -1727,7 +2611,8 @@
       "kwZh": "辅导讲解",
       "added": "2026-12-17",
       "es": "Tutorías",
-      "hookEs": "Explicaciones claras que hacen que las ideas difíciles se entiendan."
+      "hookEs": "Explicaciones claras que hacen entender lo difícil.",
+      "kwEs": "tutorías clases particulares"
     },
     {
       "cat": "Business",
@@ -1739,7 +2624,8 @@
       "kwZh": "品牌设计",
       "added": "2026-12-17",
       "es": "Branding",
-      "hookEs": "La imagen y el estilo detrás de la identidad de una empresa."
+      "hookEs": "La imagen y el estilo detrás de una marca.",
+      "kwEs": "branding de marca"
     },
     {
       "cat": "Business",
@@ -1751,7 +2637,8 @@
       "kwZh": "客户服务",
       "added": "2026-12-17",
       "es": "Servicio al cliente",
-      "hookEs": "Historias y habilidades desde la primera línea."
+      "hookEs": "Historias y habilidades de primera línea.",
+      "kwEs": "servicio al cliente"
     },
     {
       "cat": "Travel",
@@ -1763,7 +2650,8 @@
       "kwZh": "徒步",
       "added": "2026-12-17",
       "es": "Senderismo",
-      "hookEs": "Senderos, vistas y aire fresco a pie."
+      "hookEs": "Rutas, vistas y aire fresco a pie.",
+      "kwEs": "senderismo"
     },
     {
       "cat": "Travel",
@@ -1774,8 +2662,9 @@
       "kwEn": "souvenirs",
       "kwZh": "纪念品",
       "added": "2026-12-17",
-      "es": "Souvenirs",
-      "hookEs": "Pequeños recuerdos que guardan grandes memorias."
+      "es": "Recuerdos de viaje",
+      "hookEs": "Pequeños detalles que guardan grandes recuerdos.",
+      "kwEs": "souvenirs recuerdos de viaje"
     },
     {
       "cat": "Travel",
@@ -1787,7 +2676,8 @@
       "kwZh": "主题乐园",
       "added": "2026-12-17",
       "es": "Parques de diversiones",
-      "hookEs": "Juegos, shows y días mágicos de paseo."
+      "hookEs": "Juegos, shows y días mágicos.",
+      "kwEs": "parques de diversiones"
     },
     {
       "cat": "Comedy",
@@ -1799,7 +2689,8 @@
       "kwZh": "梗图",
       "added": "2026-12-17",
       "es": "Memes",
-      "hookEs": "Chistes compartidos que se difunden por internet."
+      "hookEs": "Chistes compartidos que se vuelven virales.",
+      "kwEs": "memes"
     },
     {
       "cat": "Comedy",
@@ -1811,7 +2702,8 @@
       "kwZh": "搞笑宠物",
       "added": "2026-12-17",
       "es": "Mascotas graciosas",
-      "hookEs": "Animales haciendo travesuras en casa."
+      "hookEs": "Animales haciendo travesuras en casa.",
+      "kwEs": "mascotas graciosas"
     },
     {
       "cat": "Comedy",
@@ -1823,7 +2715,8 @@
       "kwZh": "无伤大雅的恶作剧",
       "added": "2026-12-17",
       "es": "Bromas",
-      "hookEs": "Travesuras inofensivas que terminan en risas."
+      "hookEs": "Travesuras inofensivas que terminan en risas.",
+      "kwEs": "bromas inofensivas"
     },
     {
       "cat": "Nature",
@@ -1835,7 +2728,8 @@
       "kwZh": "贝壳",
       "added": "2026-12-16",
       "es": "Conchas marinas",
-      "hookEs": "Pequeños hogares en espiral de formas y colores infinitos."
+      "hookEs": "Casitas en espiral de mil formas y colores.",
+      "kwEs": "conchas marinas"
     },
     {
       "cat": "Nature",
@@ -1847,7 +2741,8 @@
       "kwZh": "苔藓",
       "added": "2026-12-16",
       "es": "Musgo",
-      "hookEs": "Un suave micromundo verde escondido en rocas y troncos."
+      "hookEs": "Un micromundo verde y suave sobre rocas y troncos.",
+      "kwEs": "musgo"
     },
     {
       "cat": "Nature",
@@ -1859,7 +2754,8 @@
       "kwZh": "间歇泉",
       "added": "2026-12-16",
       "es": "Géiseres",
-      "hookEs": "Mira cómo la tierra lanza vapor y agua al cielo."
+      "hookEs": "Mira cómo la tierra lanza vapor y agua al cielo.",
+      "kwEs": "géiseres"
     },
     {
       "cat": "Crafts",
@@ -1870,8 +2766,9 @@
       "kwEn": "felting",
       "kwZh": "羊毛毡",
       "added": "2026-12-16",
-      "es": "Fieltro",
-      "hookEs": "La lana se convierte en lindas criaturas con solo una aguja."
+      "es": "Fieltro con aguja",
+      "hookEs": "La lana se vuelve criaturas adorables con una aguja.",
+      "kwEs": "fieltro con aguja"
     },
     {
       "cat": "Crafts",
@@ -1883,7 +2780,8 @@
       "kwZh": "纸艺",
       "added": "2026-12-16",
       "es": "Manualidades de papel",
-      "hookEs": "Papel común doblado y cortado en cosas sorprendentes."
+      "hookEs": "Papel común doblado y cortado en cosas increíbles.",
+      "kwEs": "manualidades de papel"
     },
     {
       "cat": "Crafts",
@@ -1895,7 +2793,8 @@
       "kwZh": "树脂手工",
       "added": "2026-12-16",
       "es": "Arte en resina",
-      "hookEs": "Piezas brillantes y luminosas vertidas en moldes."
+      "hookEs": "Piezas brillantes vertidas en moldes.",
+      "kwEs": "arte en resina epóxica"
     },
     {
       "cat": "Science",
@@ -1907,7 +2806,8 @@
       "kwZh": "激光",
       "added": "2026-12-16",
       "es": "Láseres",
-      "hookEs": "Rayos de luz enfocados que hacen cosas sorprendentes."
+      "hookEs": "Rayos de luz que hacen cosas sorprendentes.",
+      "kwEs": "láser"
     },
     {
       "cat": "Science",
@@ -1919,7 +2819,8 @@
       "kwZh": "细菌",
       "added": "2026-12-16",
       "es": "Bacterias",
-      "hookEs": "La vida invisible que da forma a casi todo."
+      "hookEs": "La vida invisible que moldea casi todo.",
+      "kwEs": "bacterias"
     },
     {
       "cat": "Science",
@@ -1931,7 +2832,8 @@
       "kwZh": "重力实验",
       "added": "2026-12-16",
       "es": "Gravedad",
-      "hookEs": "Experimentos sencillos sobre la fuerza que nos mantiene en el suelo."
+      "hookEs": "Experimentos simples sobre la fuerza que nos mantiene en el suelo.",
+      "kwEs": "experimentos de gravedad"
     },
     {
       "cat": "World",
@@ -1943,7 +2845,8 @@
       "kwZh": "时区",
       "added": "2026-12-16",
       "es": "Zonas horarias",
-      "hookEs": "Por qué en otro lugar ya es mañana."
+      "hookEs": "Por qué en otro lugar ya es mañana.",
+      "kwEs": "zonas horarias"
     },
     {
       "cat": "World",
@@ -1954,8 +2857,9 @@
       "kwEn": "capital cities",
       "kwZh": "首都城市",
       "added": "2026-12-16",
-      "es": "Capitales",
-      "hookEs": "Recorridos rápidos por las ciudades que dirigen países."
+      "es": "Capitales del mundo",
+      "hookEs": "Recorridos rápidos por las ciudades que dirigen países.",
+      "kwEs": "capitales del mundo"
     },
     {
       "cat": "World",
@@ -1967,7 +2871,8 @@
       "kwZh": "地标",
       "added": "2026-12-16",
       "es": "Monumentos",
-      "hookEs": "Lugares famosos de todo el mundo."
+      "hookEs": "Lugares famosos de todo el planeta.",
+      "kwEs": "monumentos famosos"
     },
     {
       "cat": "History",
@@ -1979,7 +2884,8 @@
       "kwZh": "石器时代",
       "added": "2026-12-16",
       "es": "Edad de Piedra",
-      "hookEs": "Cómo los primeros humanos hacían herramientas y fuego."
+      "hookEs": "Cómo los primeros humanos hacían herramientas y fuego.",
+      "kwEs": "edad de piedra"
     },
     {
       "cat": "History",
@@ -1991,7 +2897,8 @@
       "kwZh": "阿兹特克",
       "added": "2026-12-16",
       "es": "Aztecas",
-      "hookEs": "Un imperio perdido de templos, mercados y calendarios."
+      "hookEs": "Un imperio perdido de templos, mercados y calendarios.",
+      "kwEs": "aztecas"
     },
     {
       "cat": "History",
@@ -2003,7 +2910,8 @@
       "kwZh": "武士",
       "added": "2026-12-16",
       "es": "Samuráis",
-      "hookEs": "La cultura y el oficio detrás de los famosos guerreros de Japón."
+      "hookEs": "La cultura y el arte de los famosos guerreros de Japón.",
+      "kwEs": "samuráis"
     },
     {
       "cat": "Sports",
@@ -2015,7 +2923,8 @@
       "kwZh": "保龄球",
       "added": "2026-12-16",
       "es": "Boliche",
-      "hookEs": "Chuzas satisfactorias y tiros con efecto."
+      "hookEs": "Chuzas satisfactorias y tiros con efecto.",
+      "kwEs": "boliche"
     },
     {
       "cat": "Sports",
@@ -2027,7 +2936,8 @@
       "kwZh": "板球",
       "added": "2026-12-16",
       "es": "Críquet",
-      "hookEs": "Un juego de bate y pelota amado por miles de millones."
+      "hookEs": "Un juego de bate y pelota amado por miles de millones.",
+      "kwEs": "críquet"
     },
     {
       "cat": "Sports",
@@ -2039,7 +2949,8 @@
       "kwZh": "冰壶",
       "added": "2026-12-16",
       "es": "Curling",
-      "hookEs": "Piedras deslizándose y barridos frenéticos sobre hielo."
+      "hookEs": "Piedras deslizándose y barridos frenéticos sobre hielo.",
+      "kwEs": "curling"
     },
     {
       "cat": "Art",
@@ -2051,7 +2962,8 @@
       "kwZh": "马赛克艺术",
       "added": "2026-12-16",
       "es": "Mosaicos",
-      "hookEs": "Miles de piezas diminutas forman una gran imagen."
+      "hookEs": "Miles de piezas diminutas forman una gran imagen.",
+      "kwEs": "arte en mosaico"
     },
     {
       "cat": "Art",
@@ -2063,7 +2975,8 @@
       "kwZh": "波普艺术",
       "added": "2026-12-16",
       "es": "Arte pop",
-      "hookEs": "Colores intensos y objetos cotidianos convertidos en arte."
+      "hookEs": "Colores vivos y objetos cotidianos hechos arte.",
+      "kwEs": "arte pop"
     },
     {
       "cat": "Art",
@@ -2075,7 +2988,8 @@
       "kwZh": "涂鸦",
       "added": "2026-12-16",
       "es": "Garabatos",
-      "hookEs": "Dibujos relajados con pluma y papel, sin reglas."
+      "hookEs": "Dibujos relajados con pluma y papel, sin reglas.",
+      "kwEs": "garabatos doodles"
     },
     {
       "cat": "Odd jobs",
@@ -2087,7 +3001,8 @@
       "kwZh": "吹制玻璃",
       "added": "2026-12-16",
       "es": "Soplado de vidrio",
-      "hookEs": "Vidrio fundido moldeado con aliento y fuego."
+      "hookEs": "Vidrio fundido moldeado con aliento y fuego.",
+      "kwEs": "soplado de vidrio"
     },
     {
       "cat": "Odd jobs",
@@ -2099,7 +3014,8 @@
       "kwZh": "木偶师",
       "added": "2026-12-16",
       "es": "Titiritero",
-      "hookEs": "Dar vida a la madera y la tela."
+      "hookEs": "Dando vida a la madera y la tela.",
+      "kwEs": "titiritero"
     },
     {
       "cat": "Odd jobs",
@@ -2111,7 +3027,8 @@
       "kwZh": "高压清洗",
       "added": "2026-12-16",
       "es": "Lavado a presión",
-      "hookEs": "La mugre desaparece en franjas muy satisfactorias."
+      "hookEs": "La mugre desaparece en franjas muy satisfactorias.",
+      "kwEs": "lavado a presión"
     },
     {
       "cat": "Food",
@@ -2123,7 +3040,8 @@
       "kwZh": "披萨",
       "added": "2026-12-16",
       "es": "Pizza",
-      "hookEs": "Masa al aire, queso elástico y mil ingredientes."
+      "hookEs": "Masa al aire, queso estirable e ingredientes sin fin.",
+      "kwEs": "pizza"
     },
     {
       "cat": "Food",
@@ -2135,7 +3053,8 @@
       "kwZh": "面包",
       "added": "2026-12-16",
       "es": "Pan",
-      "hookEs": "De masa pegajosa a hogazas doradas y crujientes."
+      "hookEs": "De masa pegajosa a panes dorados y crujientes.",
+      "kwEs": "pan casero"
     },
     {
       "cat": "Food",
@@ -2147,7 +3066,8 @@
       "kwZh": "纸杯蛋糕",
       "added": "2026-12-16",
       "es": "Cupcakes",
-      "hookEs": "Pastelitos con glaseado en espiral y decoraciones divertidas."
+      "hookEs": "Pastelitos con betún en espiral y decoraciones divertidas.",
+      "kwEs": "cupcakes"
     },
     {
       "cat": "Gaming",
@@ -2159,7 +3079,8 @@
       "kwZh": "沙盒游戏",
       "added": "2026-12-16",
       "es": "Juegos sandbox",
-      "hookEs": "Construye lo que imagines en mundos abiertos."
+      "hookEs": "Construye lo que imagines en mundos abiertos.",
+      "kwEs": "juegos sandbox"
     },
     {
       "cat": "Gaming",
@@ -2171,7 +3092,8 @@
       "kwZh": "赛车游戏",
       "added": "2026-12-16",
       "es": "Juegos de carreras",
-      "hookEs": "Vueltas veloces, derrapes y llegadas cerradas."
+      "hookEs": "Vueltas veloces, derrapes y llegadas cerradas.",
+      "kwEs": "juegos de carreras"
     },
     {
       "cat": "Gaming",
@@ -2183,7 +3105,8 @@
       "kwZh": "游戏直播",
       "added": "2026-12-16",
       "es": "Streaming de juegos",
-      "hookEs": "Mira a otros jugar, chatear y reaccionar en vivo."
+      "hookEs": "Mira a otros jugar, chatear y reaccionar en vivo.",
+      "kwEs": "streamers de videojuegos"
     },
     {
       "cat": "Beauty",
@@ -2195,7 +3118,8 @@
       "kwZh": "睫毛",
       "added": "2026-12-16",
       "es": "Pestañas",
-      "hookEs": "Rizar, levantar y peinar el toque final."
+      "hookEs": "Rizar, levantar y peinar el toque final.",
+      "kwEs": "pestañas"
     },
     {
       "cat": "Beauty",
@@ -2207,7 +3131,8 @@
       "kwZh": "护发",
       "added": "2026-12-16",
       "es": "Cuidado del cabello",
-      "hookEs": "Rutinas para un cabello brillante y sano."
+      "hookEs": "Rutinas para un pelo sano y brillante.",
+      "kwEs": "cuidado del cabello"
     },
     {
       "cat": "Beauty",
@@ -2219,7 +3144,8 @@
       "kwZh": "面膜",
       "added": "2026-12-16",
       "es": "Mascarillas faciales",
-      "hookEs": "Momentos de autocuidado en tela o en crema."
+      "hookEs": "Momentos de autocuidado en hoja o en crema.",
+      "kwEs": "mascarillas faciales"
     },
     {
       "cat": "Animals",
@@ -2231,7 +3157,8 @@
       "kwZh": "水獭",
       "added": "2026-12-16",
       "es": "Nutrias",
-      "hookEs": "Nadadoras juguetonas que se toman de las manos al dormir."
+      "hookEs": "Nadadoras juguetonas que se toman de las manos al dormir.",
+      "kwEs": "nutrias"
     },
     {
       "cat": "Animals",
@@ -2243,7 +3170,8 @@
       "kwZh": "猫头鹰",
       "added": "2026-12-16",
       "es": "Búhos",
-      "hookEs": "Cazadores nocturnos silenciosos con cabezas giratorias."
+      "hookEs": "Cazadores nocturnos silenciosos que giran la cabeza.",
+      "kwEs": "búhos"
     },
     {
       "cat": "Animals",
@@ -2255,7 +3183,8 @@
       "kwZh": "刺猬",
       "added": "2026-12-16",
       "es": "Erizos",
-      "hookEs": "Pequeños husmeadores espinosos que se hacen bolita."
+      "hookEs": "Pequeños hocicones espinosos que se hacen bolita.",
+      "kwEs": "erizos"
     },
     {
       "cat": "Animals",
@@ -2267,7 +3196,8 @@
       "kwZh": "六角恐龙",
       "added": "2026-12-16",
       "es": "Ajolotes",
-      "hookEs": "Criaturas acuáticas sonrientes que regeneran partes del cuerpo."
+      "hookEs": "Criaturas acuáticas sonrientes que regeneran su cuerpo.",
+      "kwEs": "ajolotes"
     },
     {
       "cat": "Music",
@@ -2279,7 +3209,8 @@
       "kwZh": "小提琴",
       "added": "2026-12-16",
       "es": "Violín",
-      "hookEs": "De melodías sublimes a rápidas tonadas folclóricas."
+      "hookEs": "De melodías elevadas a rápidas tonadas folk.",
+      "kwEs": "violín"
     },
     {
       "cat": "Music",
@@ -2290,8 +3221,9 @@
       "kwEn": "ukulele",
       "kwZh": "尤克里里",
       "added": "2026-12-16",
-      "es": "Ukelele",
-      "hookEs": "Un instrumento pequeño y alegre para cualquiera que empiece."
+      "es": "Ukulele",
+      "hookEs": "Un instrumento pequeño y alegre para empezar fácil.",
+      "kwEs": "ukulele para principiantes"
     },
     {
       "cat": "Music",
@@ -2303,7 +3235,8 @@
       "kwZh": "人声节奏",
       "added": "2026-12-16",
       "es": "Beatbox",
-      "hookEs": "Ritmos de batería completos hechos solo con la boca."
+      "hookEs": "Ritmos de batería completos hechos solo con la boca.",
+      "kwEs": "beatbox"
     },
     {
       "cat": "Dance",
@@ -2315,7 +3248,8 @@
       "kwZh": "萨尔萨舞",
       "added": "2026-12-16",
       "es": "Salsa",
-      "hookEs": "Pasos rápidos y giros llenos de ritmo."
+      "hookEs": "Pasos rápidos y giros llenos de ritmo.",
+      "kwEs": "bailar salsa"
     },
     {
       "cat": "Dance",
@@ -2327,7 +3261,8 @@
       "kwZh": "街舞",
       "added": "2026-12-16",
       "es": "Baile hip hop",
-      "hookEs": "Groove, freestyle y coreografías en grupo."
+      "hookEs": "Ritmo, freestyle y coreografías en grupo.",
+      "kwEs": "baile hip hop"
     },
     {
       "cat": "Dance",
@@ -2339,7 +3274,8 @@
       "kwZh": "摇摆舞",
       "added": "2026-12-16",
       "es": "Baile swing",
-      "hookEs": "Baile en pareja alegre y animado de la era del jazz."
+      "hookEs": "Baile en pareja alegre y animado de la era del jazz.",
+      "kwEs": "baile swing"
     },
     {
       "cat": "Space",
@@ -2351,7 +3287,8 @@
       "kwZh": "彗星",
       "added": "2026-12-16",
       "es": "Cometas",
-      "hookEs": "Vagabundos helados con colas brillantes."
+      "hookEs": "Viajeros helados con colas brillantes.",
+      "kwEs": "cometas espacio"
     },
     {
       "cat": "Space",
@@ -2363,7 +3300,8 @@
       "kwZh": "月相",
       "added": "2026-12-16",
       "es": "Fases de la Luna",
-      "hookEs": "Por qué la Luna cambia de forma cada noche."
+      "hookEs": "Por qué la Luna cambia de forma cada noche.",
+      "kwEs": "fases de la luna"
     },
     {
       "cat": "Space",
@@ -2375,7 +3313,8 @@
       "kwZh": "人造卫星",
       "added": "2026-12-16",
       "es": "Satélites",
-      "hookEs": "Las máquinas que orbitan sobre nosotros cada día."
+      "hookEs": "Las máquinas que orbitan sobre nosotros cada día.",
+      "kwEs": "satélites"
     },
     {
       "cat": "Tech",
@@ -2387,7 +3326,8 @@
       "kwZh": "虚拟现实",
       "added": "2026-12-16",
       "es": "Realidad virtual",
-      "hookEs": "Entra a mundos digitales con un visor."
+      "hookEs": "Entra a mundos digitales con unos lentes.",
+      "kwEs": "realidad virtual"
     },
     {
       "cat": "Tech",
@@ -2399,7 +3339,8 @@
       "kwZh": "机械键盘",
       "added": "2026-12-16",
       "es": "Teclados mecánicos",
-      "hookEs": "Interruptores sonoros y armados a medida."
+      "hookEs": "Switches sonoros y armados personalizados.",
+      "kwEs": "teclados mecánicos"
     },
     {
       "cat": "Tech",
@@ -2411,7 +3352,8 @@
       "kwZh": "智能家居",
       "added": "2026-12-16",
       "es": "Casa inteligente",
-      "hookEs": "Luces y aparatos que obedecen tu voz."
+      "hookEs": "Luces y aparatos que te obedecen con la voz.",
+      "kwEs": "casa inteligente"
     },
     {
       "cat": "Vehicles",
@@ -2423,7 +3365,8 @@
       "kwZh": "拖拉机",
       "added": "2026-12-16",
       "es": "Tractores",
-      "hookEs": "Grandes máquinas agrícolas haciendo trabajo pesado."
+      "hookEs": "Máquinas enormes haciendo trabajo pesado en el campo.",
+      "kwEs": "tractores"
     },
     {
       "cat": "Vehicles",
@@ -2435,7 +3378,8 @@
       "kwZh": "热气球",
       "added": "2026-12-16",
       "es": "Globos aerostáticos",
-      "hookEs": "Gigantes de colores flotando en el cielo de la mañana."
+      "hookEs": "Gigantes de colores flotando en el cielo de la mañana.",
+      "kwEs": "globos aerostáticos"
     },
     {
       "cat": "Vehicles",
@@ -2447,7 +3391,8 @@
       "kwZh": "自行车",
       "added": "2026-12-16",
       "es": "Bicicletas",
-      "hookEs": "Dos ruedas, del trayecto diario a inventos ingeniosos."
+      "hookEs": "Dos ruedas, del trayecto diario a creaciones ingeniosas.",
+      "kwEs": "bicicletas"
     },
     {
       "cat": "Gardening",
@@ -2459,7 +3404,8 @@
       "kwZh": "香草花园",
       "added": "2026-12-16",
       "es": "Huertos de hierbas",
-      "hookEs": "Albahaca y menta frescas al alcance de tu mano."
+      "hookEs": "Albahaca y menta frescas al alcance de tu mano.",
+      "kwEs": "huerto de hierbas aromáticas"
     },
     {
       "cat": "Gardening",
@@ -2471,7 +3417,8 @@
       "kwZh": "水培",
       "added": "2026-12-16",
       "es": "Hidroponía",
-      "hookEs": "Plantas que crecen en agua en lugar de tierra."
+      "hookEs": "Plantas que crecen en agua en vez de tierra.",
+      "kwEs": "hidroponía"
     },
     {
       "cat": "Gardening",
@@ -2483,7 +3430,8 @@
       "kwZh": "温室",
       "added": "2026-12-16",
       "es": "Invernaderos",
-      "hookEs": "Acogedores espacios de vidrio donde las plantas prosperan todo el año."
+      "hookEs": "Acogedores espacios de vidrio donde las plantas crecen todo el año.",
+      "kwEs": "invernaderos"
     },
     {
       "cat": "Home & DIY",
@@ -2495,7 +3443,8 @@
       "kwZh": "旧物改造",
       "added": "2026-12-16",
       "es": "Reciclaje creativo",
-      "hookEs": "Convierte cosas viejas en algo nuevo."
+      "hookEs": "Convierte cosas viejas en algo nuevo.",
+      "kwEs": "reciclaje creativo"
     },
     {
       "cat": "Home & DIY",
@@ -2507,7 +3456,8 @@
       "kwZh": "壁纸",
       "added": "2026-12-16",
       "es": "Papel tapiz",
-      "hookEs": "Transforma un cuarto con diseños y pegamento."
+      "hookEs": "Transforma un cuarto con diseños y pegamento.",
+      "kwEs": "papel tapiz"
     },
     {
       "cat": "Home & DIY",
@@ -2519,7 +3469,8 @@
       "kwZh": "房屋翻新",
       "added": "2026-12-16",
       "es": "Remodelación del hogar",
-      "hookEs": "Cambios de antes y después espectaculares."
+      "hookEs": "Cambios de antes y después que sorprenden.",
+      "kwEs": "remodelación de casa antes y después"
     },
     {
       "cat": "Fashion",
@@ -2531,7 +3482,8 @@
       "kwZh": "帽子",
       "added": "2026-12-16",
       "es": "Sombreros",
-      "hookEs": "Estilos que completan cualquier atuendo."
+      "hookEs": "Estilos que completan cualquier look.",
+      "kwEs": "sombreros"
     },
     {
       "cat": "Fashion",
@@ -2543,7 +3495,8 @@
       "kwZh": "首饰",
       "added": "2026-12-16",
       "es": "Joyería",
-      "hookEs": "Anillos, cuentas y brillo hecho a mano."
+      "hookEs": "Anillos, cuentas y brillo hecho a mano.",
+      "kwEs": "joyería hecha a mano"
     },
     {
       "cat": "Fashion",
@@ -2555,7 +3508,8 @@
       "kwZh": "牛仔",
       "added": "2026-12-16",
       "es": "Mezclilla",
-      "hookEs": "Jeans combinados, remendados y reinventados."
+      "hookEs": "Jeans combinados, arreglados y reinventados.",
+      "kwEs": "ropa de mezclilla"
     },
     {
       "cat": "Words",
@@ -2567,7 +3521,8 @@
       "kwZh": "双关语",
       "added": "2026-12-16",
       "es": "Juegos de palabras",
-      "hookEs": "Ingenio verbal que te arranca un quejido y una sonrisa."
+      "hookEs": "Chistes que te hacen quejarte y sonreír.",
+      "kwEs": "juegos de palabras"
     },
     {
       "cat": "Words",
@@ -2579,7 +3534,8 @@
       "kwZh": "绕口令",
       "added": "2026-12-16",
       "es": "Trabalenguas",
-      "hookEs": "Intenta decirlos rápido sin trabarte."
+      "hookEs": "Intenta decirlos rápido sin trabarte.",
+      "kwEs": "trabalenguas"
     },
     {
       "cat": "Words",
@@ -2591,7 +3547,8 @@
       "kwZh": "谚语",
       "added": "2026-12-16",
       "es": "Refranes",
-      "hookEs": "Dichos antiguos y breves llenos de sabiduría."
+      "hookEs": "Dichos antiguos y cortos llenos de sabiduría.",
+      "kwEs": "refranes"
     },
     {
       "cat": "News",
@@ -2603,7 +3560,8 @@
       "kwZh": "暖心新闻",
       "added": "2026-12-16",
       "es": "Buenas noticias",
-      "hookEs": "Historias inspiradoras que alegran tu día."
+      "hookEs": "Historias que te alegran el día.",
+      "kwEs": "buenas noticias"
     },
     {
       "cat": "Money",
@@ -2615,7 +3573,8 @@
       "kwZh": "投资入门",
       "added": "2026-12-16",
       "es": "Inversiones",
-      "hookEs": "Ideas básicas para hacer crecer tu dinero con el tiempo."
+      "hookEs": "Ideas básicas para hacer crecer tu dinero con el tiempo.",
+      "kwEs": "inversiones para principiantes"
     },
     {
       "cat": "Money",
@@ -2627,7 +3586,8 @@
       "kwZh": "纸币",
       "added": "2026-12-16",
       "es": "Billetes",
-      "hookEs": "El arte y los trucos de seguridad del papel moneda."
+      "hookEs": "El arte y la seguridad escondidos en el papel moneda.",
+      "kwEs": "billetes"
     },
     {
       "cat": "Money",
@@ -2638,8 +3598,9 @@
       "kwEn": "side hustles",
       "kwZh": "副业",
       "added": "2026-12-16",
-      "es": "Trabajos extra",
-      "hookEs": "Formas creativas de ganar un ingreso adicional."
+      "es": "Negocios extra",
+      "hookEs": "Formas creativas de ganar dinero extra.",
+      "kwEs": "ingresos extra"
     },
     {
       "cat": "Health",
@@ -2651,7 +3612,8 @@
       "kwZh": "拉伸",
       "added": "2026-12-16",
       "es": "Estiramientos",
-      "hookEs": "Movimientos fáciles para aflojar músculos tensos."
+      "hookEs": "Movimientos fáciles para soltar los músculos tensos.",
+      "kwEs": "estiramientos"
     },
     {
       "cat": "Health",
@@ -2663,7 +3625,8 @@
       "kwZh": "急救常识",
       "added": "2026-12-16",
       "es": "Primeros auxilios",
-      "hookEs": "Habilidades básicas que todos deberían conocer."
+      "hookEs": "Habilidades básicas que todos deberían saber.",
+      "kwEs": "primeros auxilios"
     },
     {
       "cat": "Health",
@@ -2675,7 +3638,8 @@
       "kwZh": "冥想",
       "added": "2026-12-16",
       "es": "Meditación",
-      "hookEs": "Minutos de calma para una mente ocupada."
+      "hookEs": "Minutos de calma para una mente ocupada.",
+      "kwEs": "meditación guiada"
     },
     {
       "cat": "Psychology",
@@ -2687,7 +3651,8 @@
       "kwZh": "人格类型",
       "added": "2026-12-16",
       "es": "Tipos de personalidad",
-      "hookEs": "Descubre por qué la gente piensa y actúa distinto."
+      "hookEs": "Descubre por qué las personas piensan y actúan distinto.",
+      "kwEs": "tipos de personalidad"
     },
     {
       "cat": "Psychology",
@@ -2699,7 +3664,8 @@
       "kwZh": "动力",
       "added": "2026-12-16",
       "es": "Motivación",
-      "hookEs": "Lo que nos pone en marcha y nos mantiene avanzando."
+      "hookEs": "Lo que nos pone en marcha y nos mantiene firmes.",
+      "kwEs": "motivación"
     },
     {
       "cat": "Environment",
@@ -2711,7 +3677,8 @@
       "kwZh": "风力发电",
       "added": "2026-12-16",
       "es": "Energía eólica",
-      "hookEs": "Turbinas gigantes que convierten la brisa en electricidad."
+      "hookEs": "Turbinas gigantes que convierten la brisa en electricidad.",
+      "kwEs": "energía eólica"
     },
     {
       "cat": "Environment",
@@ -2722,8 +3689,9 @@
       "kwEn": "zero waste",
       "kwZh": "零废弃生活",
       "added": "2026-12-16",
-      "es": "Cero desperdicio",
-      "hookEs": "Vivir con casi nada en la basura."
+      "es": "Cero residuos",
+      "hookEs": "Vivir con casi nada de basura.",
+      "kwEs": "cero residuos"
     },
     {
       "cat": "Environment",
@@ -2735,7 +3703,8 @@
       "kwZh": "植树",
       "added": "2026-12-16",
       "es": "Plantar árboles",
-      "hookEs": "Plantones que serán los bosques del mañana."
+      "hookEs": "Semillas que serán los bosques del mañana.",
+      "kwEs": "plantar árboles"
     },
     {
       "cat": "Architecture",
@@ -2747,7 +3716,8 @@
       "kwZh": "大教堂",
       "added": "2026-12-16",
       "es": "Catedrales",
-      "hookEs": "Arcos imponentes y vitrales luminosos."
+      "hookEs": "Arcos imponentes y vitrales llenos de luz.",
+      "kwEs": "catedrales"
     },
     {
       "cat": "Architecture",
@@ -2759,7 +3729,8 @@
       "kwZh": "树屋",
       "added": "2026-12-16",
       "es": "Casas del árbol",
-      "hookEs": "Hogares de ensueño construidos entre las ramas."
+      "hookEs": "Casas de ensueño construidas entre las ramas.",
+      "kwEs": "casas del árbol"
     },
     {
       "cat": "Architecture",
@@ -2771,7 +3742,8 @@
       "kwZh": "楼梯设计",
       "added": "2026-12-16",
       "es": "Escaleras",
-      "hookEs": "Diseños en espiral, flotantes y maravillosamente raros."
+      "hookEs": "Diseños en espiral, flotantes y muy originales.",
+      "kwEs": "escaleras diseño"
     },
     {
       "cat": "Film & TV",
@@ -2782,8 +3754,9 @@
       "kwEn": "movie trailers",
       "kwZh": "电影预告片",
       "added": "2026-12-16",
-      "es": "Tráilers de películas",
-      "hookEs": "Dos minutos de emoción por las historias que vienen."
+      "es": "Tráileres de películas",
+      "hookEs": "Dos minutos de emoción por las historias que vienen.",
+      "kwEs": "tráiler de película"
     },
     {
       "cat": "Film & TV",
@@ -2795,7 +3768,8 @@
       "kwZh": "游戏节目",
       "added": "2026-12-16",
       "es": "Programas de concursos",
-      "hookEs": "Preguntas, retos y grandes momentos de premios."
+      "hookEs": "Preguntas, retos y grandes premios.",
+      "kwEs": "programas de concursos"
     },
     {
       "cat": "Film & TV",
@@ -2807,7 +3781,8 @@
       "kwZh": "影视服装设计",
       "added": "2026-12-16",
       "es": "Diseño de vestuario",
-      "hookEs": "Cómo la ropa ayuda a contar una historia en pantalla."
+      "hookEs": "Cómo la ropa ayuda a contar una historia en pantalla.",
+      "kwEs": "diseño de vestuario"
     },
     {
       "cat": "Books",
@@ -2819,7 +3794,8 @@
       "kwZh": "有声书",
       "added": "2026-12-16",
       "es": "Audiolibros",
-      "hookEs": "Historias contadas directo a tus oídos."
+      "hookEs": "Historias contadas directo a tus oídos.",
+      "kwEs": "audiolibros"
     },
     {
       "cat": "Books",
@@ -2831,7 +3807,8 @@
       "kwZh": "绘本",
       "added": "2026-12-16",
       "es": "Libros ilustrados",
-      "hookEs": "Historias con imágenes que encantan a todas las edades."
+      "hookEs": "Historias con imágenes que encantan a todas las edades.",
+      "kwEs": "libros ilustrados"
     },
     {
       "cat": "Books",
@@ -2843,7 +3820,8 @@
       "kwZh": "书店",
       "added": "2026-12-16",
       "es": "Librerías",
-      "hookEs": "Estantes acogedores y rincones de lectura escondidos."
+      "hookEs": "Estantes acogedores y rincones secretos para leer.",
+      "kwEs": "librerías"
     },
     {
       "cat": "Learning",
@@ -2854,8 +3832,9 @@
       "kwEn": "note taking",
       "kwZh": "笔记方法",
       "added": "2026-12-16",
-      "es": "Toma de notas",
-      "hookEs": "Métodos ordenados para captar lo que aprendes."
+      "es": "Tomar apuntes",
+      "hookEs": "Métodos ordenados para guardar lo que aprendes.",
+      "kwEs": "cómo tomar apuntes"
     },
     {
       "cat": "Learning",
@@ -2867,7 +3846,8 @@
       "kwZh": "心算",
       "added": "2026-12-16",
       "es": "Cálculo mental",
-      "hookEs": "Trucos para calcular rápido en tu cabeza."
+      "hookEs": "Trucos para calcular rápido en la cabeza.",
+      "kwEs": "cálculo mental"
     },
     {
       "cat": "Learning",
@@ -2879,7 +3859,8 @@
       "kwZh": "记忆卡片",
       "added": "2026-12-16",
       "es": "Tarjetas de estudio",
-      "hookEs": "Tarjetas simples que hacen que los datos se queden."
+      "hookEs": "Tarjetas sencillas que ayudan a memorizar.",
+      "kwEs": "tarjetas de estudio"
     },
     {
       "cat": "Business",
@@ -2891,7 +3872,8 @@
       "kwZh": "包装设计",
       "added": "2026-12-16",
       "es": "Empaques",
-      "hookEs": "El ingenioso diseño que envuelve los productos."
+      "hookEs": "El diseño ingenioso que envuelve los productos.",
+      "kwEs": "diseño de empaques"
     },
     {
       "cat": "Business",
@@ -2903,7 +3885,8 @@
       "kwZh": "谈判技巧",
       "added": "2026-12-16",
       "es": "Negociación",
-      "hookEs": "El arte de llegar a un trato que funcione."
+      "hookEs": "El arte de lograr un trato que funcione.",
+      "kwEs": "negociación"
     },
     {
       "cat": "Travel",
@@ -2915,7 +3898,8 @@
       "kwZh": "邮轮",
       "added": "2026-12-16",
       "es": "Cruceros",
-      "hookEs": "Resorts flotantes con un mundo de cubiertas por explorar."
+      "hookEs": "Resorts flotantes con un mundo de cubiertas por explorar.",
+      "kwEs": "cruceros"
     },
     {
       "cat": "Travel",
@@ -2927,7 +3911,8 @@
       "kwZh": "机场",
       "added": "2026-12-16",
       "es": "Aeropuertos",
-      "hookEs": "Detrás de cámaras de los concurridos centros de viaje."
+      "hookEs": "Lo que pasa detrás de escena en los centros de viaje.",
+      "kwEs": "aeropuertos"
     },
     {
       "cat": "Travel",
@@ -2939,7 +3924,8 @@
       "kwZh": "旅行技巧",
       "added": "2026-12-16",
       "es": "Trucos de viaje",
-      "hookEs": "Consejos prácticos para empacar y moverte."
+      "hookEs": "Consejos útiles para empacar y moverte.",
+      "kwEs": "trucos de viaje"
     },
     {
       "cat": "Comedy",
@@ -2951,7 +3937,8 @@
       "kwZh": "冷笑话",
       "added": "2026-12-16",
       "es": "Chistes de papá",
-      "hookEs": "Frases ñoñas a las que es imposible no quejarse."
+      "hookEs": "Chistes malos que no puedes evitar celebrar.",
+      "kwEs": "chistes malos de papá"
     },
     {
       "cat": "Comedy",
@@ -2963,7 +3950,8 @@
       "kwZh": "恶搞模仿",
       "added": "2026-12-16",
       "es": "Parodia",
-      "hookEs": "Imitaciones divertidas de cosas conocidas."
+      "hookEs": "Imitaciones divertidas de cosas conocidas.",
+      "kwEs": "parodias"
     },
     {
       "cat": "Comedy",
@@ -2975,7 +3963,8 @@
       "kwZh": "模仿秀",
       "added": "2026-12-16",
       "es": "Imitaciones",
-      "hookEs": "Voces y gestos copiados a la perfección."
+      "hookEs": "Voces y gestos copiados a la perfección.",
+      "kwEs": "imitaciones comedia"
     },
     {
       "cat": "Nature",
@@ -2987,7 +3976,8 @@
       "kwZh": "雨林",
       "added": "2026-12-16",
       "es": "Selvas tropicales",
-      "hookEs": "Junglas densas y empapadas, llenas de vida en cada nivel."
+      "hookEs": "Junglas densas y húmedas llenas de vida en cada nivel.",
+      "kwEs": "selva tropical"
     },
     {
       "cat": "Nature",
@@ -2999,7 +3989,8 @@
       "kwZh": "沙漠",
       "added": "2026-12-16",
       "es": "Desiertos",
-      "hookEs": "Dunas interminables y vida ingeniosa en el calor extremo."
+      "hookEs": "Dunas infinitas y vida ingeniosa bajo calor extremo.",
+      "kwEs": "desiertos"
     },
     {
       "cat": "Nature",
@@ -3011,7 +4002,8 @@
       "kwZh": "极光",
       "added": "2026-12-16",
       "es": "Auroras boreales",
-      "hookEs": "Cintas verdes brillantes que bailan en el cielo nocturno."
+      "hookEs": "Cintas verdes brillantes bailando en el cielo nocturno.",
+      "kwEs": "auroras boreales"
     },
     {
       "cat": "Nature",
@@ -3023,7 +4015,8 @@
       "kwZh": "河流",
       "added": "2026-12-16",
       "es": "Ríos",
-      "hookEs": "Sigue el agua desde pequeños arroyos hasta poderosas corrientes."
+      "hookEs": "Sigue el agua desde pequeños arroyos hasta grandes corrientes.",
+      "kwEs": "ríos"
     },
     {
       "cat": "Crafts",
@@ -3035,7 +4028,8 @@
       "kwZh": "钩针",
       "added": "2026-12-16",
       "es": "Crochet",
-      "hookEs": "Un gancho y estambre se vuelven juguetes, gorros y mantas."
+      "hookEs": "Un gancho y estambre se vuelven juguetes, gorros y mantas.",
+      "kwEs": "tejido crochet"
     },
     {
       "cat": "Crafts",
@@ -3046,8 +4040,9 @@
       "kwEn": "leatherwork",
       "kwZh": "皮革手工",
       "added": "2026-12-16",
-      "es": "Marroquinería",
-      "hookEs": "Mira cómo el cuero simple se vuelve carteras, cinturones y bolsos."
+      "es": "Trabajo en cuero",
+      "hookEs": "Mira cómo el cuero se vuelve carteras, cinturones y bolsas.",
+      "kwEs": "trabajo en cuero"
     },
     {
       "cat": "Crafts",
@@ -3058,8 +4053,9 @@
       "kwEn": "quilting",
       "kwZh": "拼布",
       "added": "2026-12-16",
-      "es": "Quilting",
-      "hookEs": "Retazos de tela cosidos en acogedoras obras maestras con patrones."
+      "es": "Colchas de retazos",
+      "hookEs": "Retazos de tela cosidos en acogedoras obras de arte.",
+      "kwEs": "colchas de retazos"
     },
     {
       "cat": "Science",
@@ -3071,7 +4067,8 @@
       "kwZh": "化学实验",
       "added": "2026-12-16",
       "es": "Química",
-      "hookEs": "Reacciones coloridas que muestran cómo cambia la materia."
+      "hookEs": "Reacciones de colores que muestran cómo cambia la materia.",
+      "kwEs": "experimentos de química"
     },
     {
       "cat": "Science",
@@ -3083,7 +4080,8 @@
       "kwZh": "电学",
       "added": "2026-12-16",
       "es": "Electricidad",
-      "hookEs": "La fuerza invisible detrás de cada luz y aparato."
+      "hookEs": "La fuerza invisible detrás de cada luz y aparato.",
+      "kwEs": "electricidad"
     },
     {
       "cat": "Science",
@@ -3095,7 +4093,8 @@
       "kwZh": "遗传学",
       "added": "2026-12-16",
       "es": "Genética",
-      "hookEs": "Descubre cómo los rasgos pasan de padres a hijos."
+      "hookEs": "Descubre cómo se heredan los rasgos de padres a hijos.",
+      "kwEs": "genética"
     },
     {
       "cat": "World",
@@ -3107,7 +4106,8 @@
       "kwZh": "世界旗帜",
       "added": "2026-12-16",
       "es": "Banderas",
-      "hookEs": "Colores y símbolos que cuentan la historia de un país."
+      "hookEs": "Colores y símbolos que cuentan la historia de un país.",
+      "kwEs": "banderas del mundo"
     },
     {
       "cat": "World",
@@ -3119,7 +4119,8 @@
       "kwZh": "婚礼习俗",
       "added": "2026-12-16",
       "es": "Tradiciones de boda",
-      "hookEs": "Mira cómo celebran su gran día las parejas del mundo."
+      "hookEs": "Mira cómo celebran las parejas el gran día en el mundo.",
+      "kwEs": "tradiciones de boda"
     },
     {
       "cat": "World",
@@ -3131,7 +4132,8 @@
       "kwZh": "民间传说",
       "added": "2026-12-16",
       "es": "Folclor",
-      "hookEs": "Cuentos y leyendas antiguas que pasan de generación en generación."
+      "hookEs": "Cuentos y leyendas que pasan de generación en generación.",
+      "kwEs": "folclor y leyendas"
     },
     {
       "cat": "History",
@@ -3143,7 +4145,8 @@
       "kwZh": "维京人历史",
       "added": "2026-12-16",
       "es": "Vikingos",
-      "hookEs": "Drakares, sagas y la vida diaria de los navegantes nórdicos."
+      "hookEs": "Barcos, sagas y la vida diaria de los navegantes nórdicos.",
+      "kwEs": "historia de los vikingos"
     },
     {
       "cat": "History",
@@ -3155,7 +4158,8 @@
       "kwZh": "古代中国",
       "added": "2026-12-16",
       "es": "China antigua",
-      "hookEs": "Dinastías, inventos y tradiciones de hace miles de años."
+      "hookEs": "Dinastías, inventos y tradiciones de hace miles de años.",
+      "kwEs": "china antigua"
     },
     {
       "cat": "History",
@@ -3167,7 +4171,8 @@
       "kwZh": "文艺复兴",
       "added": "2026-12-16",
       "es": "Renacimiento",
-      "hookEs": "Un estallido de arte e ideas que transformó Europa."
+      "hookEs": "Una explosión de arte e ideas que cambió Europa.",
+      "kwEs": "renacimiento"
     },
     {
       "cat": "Sports",
@@ -3179,7 +4184,8 @@
       "kwZh": "冲浪",
       "added": "2026-12-16",
       "es": "Surf",
-      "hookEs": "Domina las olas con equilibrio, ritmo y conocimiento del mar."
+      "hookEs": "Domina las olas con equilibrio, ritmo y conocimiento del mar.",
+      "kwEs": "surf"
     },
     {
       "cat": "Sports",
@@ -3191,7 +4197,8 @@
       "kwZh": "花样滑冰",
       "added": "2026-12-16",
       "es": "Patinaje artístico",
-      "hookEs": "Giros, saltos y rutinas elegantes sobre hielo."
+      "hookEs": "Giros, saltos y rutinas elegantes sobre hielo.",
+      "kwEs": "patinaje artístico"
     },
     {
       "cat": "Sports",
@@ -3203,7 +4210,8 @@
       "kwZh": "高尔夫",
       "added": "2026-12-16",
       "es": "Golf",
-      "hookEs": "Swings precisos y paisajes verdes, un hoyo a la vez."
+      "hookEs": "Golpes precisos y paisajes verdes, hoyo por hoyo.",
+      "kwEs": "golf"
     },
     {
       "cat": "Art",
@@ -3215,7 +4223,8 @@
       "kwZh": "油画",
       "added": "2026-12-16",
       "es": "Pintura al óleo",
-      "hookEs": "Color intenso y en capas, pincelada a pincelada."
+      "hookEs": "Color intenso y en capas, pincelada a pincelada.",
+      "kwEs": "pintura al óleo"
     },
     {
       "cat": "Art",
@@ -3227,7 +4236,8 @@
       "kwZh": "版画",
       "added": "2026-12-16",
       "es": "Grabado",
-      "hookEs": "Talla, entinta y presiona para crear arte repetible."
+      "hookEs": "Talla, entinta y presiona para crear arte repetible.",
+      "kwEs": "grabado arte"
     },
     {
       "cat": "Art",
@@ -3239,7 +4249,8 @@
       "kwZh": "插画",
       "added": "2026-12-16",
       "es": "Ilustración",
-      "hookEs": "Imágenes que dan vida a historias e ideas."
+      "hookEs": "Imágenes que dan vida a historias e ideas.",
+      "kwEs": "ilustración"
     },
     {
       "cat": "Odd jobs",
@@ -3250,8 +4261,9 @@
       "kwEn": "chimney sweep",
       "kwZh": "烟囱清扫",
       "added": "2026-12-16",
-      "es": "Deshollinador",
-      "hookEs": "Un oficio tradicional que sigue más vivo que nunca."
+      "es": "Deshollinadores",
+      "hookEs": "Un oficio tradicional que sigue vigente.",
+      "kwEs": "deshollinador"
     },
     {
       "cat": "Odd jobs",
@@ -3263,7 +4275,8 @@
       "kwZh": "擦玻璃",
       "added": "2026-12-16",
       "es": "Limpieza de ventanas",
-      "hookEs": "Resultados sin marcas y muy satisfactorios, a veces a gran altura."
+      "hookEs": "Resultados satisfactorios sin manchas, a veces a gran altura.",
+      "kwEs": "limpieza de ventanas"
     },
     {
       "cat": "Odd jobs",
@@ -3274,8 +4287,9 @@
       "kwEn": "auctioneer",
       "kwZh": "拍卖师",
       "added": "2026-12-16",
-      "es": "Subastador",
-      "hookEs": "Expertos de habla veloz que venden tesoros al mejor postor."
+      "es": "Subastadores",
+      "hookEs": "Expertos de habla veloz que venden tesoros al mejor postor.",
+      "kwEs": "subastador"
     },
     {
       "cat": "Food",
@@ -3287,7 +4301,8 @@
       "kwZh": "意面制作",
       "added": "2026-12-16",
       "es": "Pasta",
-      "hookEs": "Formas hechas a mano y salsas con ingredientes simples."
+      "hookEs": "Formas y salsas caseras con ingredientes sencillos.",
+      "kwEs": "cómo hacer pasta casera"
     },
     {
       "cat": "Food",
@@ -3299,7 +4314,8 @@
       "kwZh": "冰淇淋",
       "added": "2026-12-16",
       "es": "Helado",
-      "hookEs": "Sabores creativos y bolas deliciosas."
+      "hookEs": "Sabores creativos y bolas deliciosas.",
+      "kwEs": "helado"
     },
     {
       "cat": "Food",
@@ -3311,7 +4327,8 @@
       "kwZh": "墨西哥卷饼",
       "added": "2026-12-16",
       "es": "Tacos",
-      "hookEs": "Doblados, rellenos y personalizables sin límite."
+      "hookEs": "Doblados, rellenos y personalizables al infinito.",
+      "kwEs": "tacos"
     },
     {
       "cat": "Gaming",
@@ -3323,7 +4340,8 @@
       "kwZh": "电竞",
       "added": "2026-12-16",
       "es": "Esports",
-      "hookEs": "Videojuegos competitivos con grandes multitudes y reflejos rápidos."
+      "hookEs": "Videojuegos competitivos con mucho público y reflejos rápidos.",
+      "kwEs": "esports"
     },
     {
       "cat": "Gaming",
@@ -3335,7 +4353,8 @@
       "kwZh": "治愈系游戏",
       "added": "2026-12-16",
       "es": "Juegos acogedores",
-      "hookEs": "Juegos relajantes de granja, decoración y días tranquilos."
+      "hookEs": "Juegos relajantes de granja, decoración y días tranquilos.",
+      "kwEs": "juegos acogedores"
     },
     {
       "cat": "Gaming",
@@ -3347,7 +4366,8 @@
       "kwZh": "游戏设计",
       "added": "2026-12-16",
       "es": "Diseño de videojuegos",
-      "hookEs": "Mira cómo las ideas se vuelven mundos jugables."
+      "hookEs": "Mira cómo las ideas se vuelven mundos jugables.",
+      "kwEs": "diseño de videojuegos"
     },
     {
       "cat": "Beauty",
@@ -3359,7 +4379,8 @@
       "kwZh": "口红",
       "added": "2026-12-16",
       "es": "Labial",
-      "hookEs": "Tonos, muestras y consejos para unos labios perfectos."
+      "hookEs": "Tonos, pruebas y consejos para unos labios perfectos.",
+      "kwEs": "labiales"
     },
     {
       "cat": "Beauty",
@@ -3371,7 +4392,8 @@
       "kwZh": "发型造型",
       "added": "2026-12-16",
       "es": "Peinados",
-      "hookEs": "Transformaciones rápidas con cepillos, rizos y pinzas."
+      "hookEs": "Cambios rápidos con cepillos, rizos y pinzas.",
+      "kwEs": "peinados"
     },
     {
       "cat": "Beauty",
@@ -3383,7 +4405,8 @@
       "kwZh": "理发师",
       "added": "2026-12-16",
       "es": "Barbería",
-      "hookEs": "Degradados nítidos y líneas precisas de manos expertas."
+      "hookEs": "Fades precisos y líneas nítidas de manos expertas.",
+      "kwEs": "barbero cortes"
     },
     {
       "cat": "Animals",
@@ -3395,7 +4418,8 @@
       "kwZh": "章鱼",
       "added": "2026-12-16",
       "es": "Pulpos",
-      "hookEs": "Inteligentes, blandos y maestros del escape en el mar."
+      "hookEs": "Inteligentes, blandos y maestros del escape en el mar.",
+      "kwEs": "pulpo"
     },
     {
       "cat": "Animals",
@@ -3407,7 +4431,8 @@
       "kwZh": "马",
       "added": "2026-12-16",
       "es": "Caballos",
-      "hookEs": "Animales majestuosos y amigables con mucha personalidad."
+      "hookEs": "Animales majestuosos y amistosos con mucha personalidad.",
+      "kwEs": "caballos"
     },
     {
       "cat": "Animals",
@@ -3419,7 +4444,8 @@
       "kwZh": "企鹅",
       "added": "2026-12-16",
       "es": "Pingüinos",
-      "hookEs": "Caminan torpes, bucean y se juntan para abrigarse del frío."
+      "hookEs": "Caminan, bucean y se juntan para abrigarse del frío.",
+      "kwEs": "pingüinos"
     },
     {
       "cat": "Music",
@@ -3431,7 +4457,8 @@
       "kwZh": "吉他",
       "added": "2026-12-16",
       "es": "Guitarra",
-      "hookEs": "Rasguea, puntea y toca a toda velocidad en cualquier estilo."
+      "hookEs": "Rasguea, puntea y toca en todos los estilos.",
+      "kwEs": "guitarra"
     },
     {
       "cat": "Music",
@@ -3443,7 +4470,8 @@
       "kwZh": "架子鼓",
       "added": "2026-12-16",
       "es": "Batería",
-      "hookEs": "Ritmos y redobles que te hacen seguir el compás."
+      "hookEs": "Ritmos y fills que te hacen seguir el compás.",
+      "kwEs": "tocar batería"
     },
     {
       "cat": "Music",
@@ -3455,7 +4483,8 @@
       "kwZh": "合唱团",
       "added": "2026-12-16",
       "es": "Coros",
-      "hookEs": "Muchas voces que se unen en un solo gran sonido."
+      "hookEs": "Muchas voces unidas en un solo gran sonido.",
+      "kwEs": "coro"
     },
     {
       "cat": "Dance",
@@ -3467,7 +4496,8 @@
       "kwZh": "芭蕾",
       "added": "2026-12-16",
       "es": "Ballet",
-      "hookEs": "Movimiento elegante y disciplinado en puntas."
+      "hookEs": "Movimientos elegantes y disciplinados en puntas.",
+      "kwEs": "ballet"
     },
     {
       "cat": "Dance",
@@ -3479,7 +4509,8 @@
       "kwZh": "踢踏舞",
       "added": "2026-12-16",
       "es": "Zapateo americano",
-      "hookEs": "Pies convertidos en instrumentos de percusión."
+      "hookEs": "Pies convertidos en instrumentos de percusión.",
+      "kwEs": "tap baile zapateo"
     },
     {
       "cat": "Dance",
@@ -3491,7 +4522,8 @@
       "kwZh": "民间舞",
       "added": "2026-12-16",
       "es": "Danza folclórica",
-      "hookEs": "Pasos y trajes tradicionales de muchas culturas."
+      "hookEs": "Pasos y trajes tradicionales de muchas culturas.",
+      "kwEs": "danza folclórica"
     },
     {
       "cat": "Space",
@@ -3503,7 +4535,8 @@
       "kwZh": "行星",
       "added": "2026-12-16",
       "es": "Planetas",
-      "hookEs": "Recorre los mundos que orbitan nuestro sol y más allá."
+      "hookEs": "Recorre los mundos que giran alrededor del sol y más allá.",
+      "kwEs": "planetas"
     },
     {
       "cat": "Space",
@@ -3515,7 +4548,8 @@
       "kwZh": "宇航员",
       "added": "2026-12-16",
       "es": "Astronautas",
-      "hookEs": "La vida diaria y el entrenamiento de quienes viven sobre la Tierra."
+      "hookEs": "La vida diaria y el entrenamiento de quienes viven sobre la Tierra.",
+      "kwEs": "astronautas"
     },
     {
       "cat": "Space",
@@ -3527,7 +4561,8 @@
       "kwZh": "望远镜",
       "added": "2026-12-16",
       "es": "Telescopios",
-      "hookEs": "Herramientas que acercan estrellas lejanas."
+      "hookEs": "Herramientas que acercan estrellas lejanas.",
+      "kwEs": "telescopios"
     },
     {
       "cat": "Tech",
@@ -3539,7 +4574,8 @@
       "kwZh": "无人机",
       "added": "2026-12-16",
       "es": "Drones",
-      "hookEs": "Cámaras voladoras con vistas aéreas impresionantes."
+      "hookEs": "Cámaras voladoras con vistas aéreas impresionantes.",
+      "kwEs": "drones"
     },
     {
       "cat": "Tech",
@@ -3551,7 +4587,8 @@
       "kwZh": "3D打印",
       "added": "2026-12-16",
       "es": "Impresión 3D",
-      "hookEs": "Mira cómo los objetos crecen capa por capa."
+      "hookEs": "Mira cómo los objetos crecen capa por capa.",
+      "kwEs": "impresión 3d"
     },
     {
       "cat": "Tech",
@@ -3562,8 +4599,9 @@
       "kwEn": "smartphone tips",
       "kwZh": "手机技巧",
       "added": "2026-12-16",
-      "es": "Smartphones",
-      "hookEs": "Consejos, trucos y desarmes del aparato que llevas en el bolsillo."
+      "es": "Celulares",
+      "hookEs": "Consejos, trucos y desarmes del aparato en tu bolsillo.",
+      "kwEs": "trucos para celular"
     },
     {
       "cat": "Vehicles",
@@ -3574,8 +4612,9 @@
       "kwEn": "motorcycles",
       "kwZh": "摩托车",
       "added": "2026-12-16",
-      "es": "Motocicletas",
-      "hookEs": "Motores, armados y rutas por carretera sobre dos ruedas."
+      "es": "Motos",
+      "hookEs": "Motores, modificaciones y viajes por carretera sobre dos ruedas.",
+      "kwEs": "motos"
     },
     {
       "cat": "Vehicles",
@@ -3587,7 +4626,8 @@
       "kwZh": "帆船",
       "added": "2026-12-16",
       "es": "Veleros",
-      "hookEs": "Aprovecha el viento y deslízate sobre el agua."
+      "hookEs": "Aprovecha el viento y deslízate sobre el agua.",
+      "kwEs": "veleros"
     },
     {
       "cat": "Vehicles",
@@ -3599,7 +4639,8 @@
       "kwZh": "飞机",
       "added": "2026-12-16",
       "es": "Aviones",
-      "hookEs": "Cómo despegan y aterrizan las máquinas gigantes, con vistas desde la cabina."
+      "hookEs": "Cómo despegan y aterrizan estas máquinas gigantes, con vistas desde la cabina.",
+      "kwEs": "aviones"
     },
     {
       "cat": "Gardening",
@@ -3611,7 +4652,8 @@
       "kwZh": "多肉植物",
       "added": "2026-12-16",
       "es": "Suculentas",
-      "hookEs": "Plantas pequeñas y resistentes de mil formas y colores."
+      "hookEs": "Plantas pequeñas y resistentes en mil formas y colores.",
+      "kwEs": "suculentas"
     },
     {
       "cat": "Gardening",
@@ -3623,7 +4665,8 @@
       "kwZh": "堆肥",
       "added": "2026-12-16",
       "es": "Compostaje",
-      "hookEs": "Convierte sobras de cocina en tierra fértil."
+      "hookEs": "Convierte restos de cocina en tierra rica.",
+      "kwEs": "compostaje casero"
     },
     {
       "cat": "Gardening",
@@ -3635,7 +4678,8 @@
       "kwZh": "盆景",
       "added": "2026-12-16",
       "es": "Bonsái",
-      "hookEs": "Árboles en miniatura moldeados con paciencia y cuidado."
+      "hookEs": "Árboles en miniatura moldeados con paciencia y cariño.",
+      "kwEs": "bonsái"
     },
     {
       "cat": "Home & DIY",
@@ -3647,7 +4691,8 @@
       "kwZh": "家具翻新",
       "added": "2026-12-16",
       "es": "Restauración de muebles",
-      "hookEs": "Piezas viejas y gastadas reciben una segunda vida hermosa."
+      "hookEs": "Piezas viejas y gastadas tienen una segunda vida hermosa.",
+      "kwEs": "restauración de muebles"
     },
     {
       "cat": "Home & DIY",
@@ -3659,7 +4704,8 @@
       "kwZh": "铺瓷砖",
       "added": "2026-12-16",
       "es": "Colocación de azulejos",
-      "hookEs": "Patrones satisfactorios, pieza por pieza."
+      "hookEs": "Patrones satisfactorios colocados pieza por pieza.",
+      "kwEs": "colocar azulejos"
     },
     {
       "cat": "Home & DIY",
@@ -3671,7 +4717,8 @@
       "kwZh": "家居收纳",
       "added": "2026-12-16",
       "es": "Organización del hogar",
-      "hookEs": "Despeja y ordena espacios para lograr calma y practicidad."
+      "hookEs": "Despeja y ordena tus espacios para tener calma y funcionalidad.",
+      "kwEs": "organización del hogar"
     },
     {
       "cat": "Fashion",
@@ -3682,8 +4729,9 @@
       "kwEn": "sneakers",
       "kwZh": "运动鞋",
       "added": "2026-12-16",
-      "es": "Tenis deportivos",
-      "hookEs": "Diseños, restauraciones y estilos de los zapatos favoritos de todos."
+      "es": "Tenis",
+      "hookEs": "Diseños, restauraciones y estilos de los zapatos favoritos de todos.",
+      "kwEs": "tenis sneakers"
     },
     {
       "cat": "Fashion",
@@ -3695,7 +4743,8 @@
       "kwZh": "复古服饰",
       "added": "2026-12-16",
       "es": "Ropa vintage",
-      "hookEs": "Hallazgos de segunda mano y estilos de otras décadas."
+      "hookEs": "Hallazgos de segunda mano y estilos de otras décadas.",
+      "kwEs": "ropa vintage"
     },
     {
       "cat": "Fashion",
@@ -3707,7 +4756,8 @@
       "kwZh": "裁缝",
       "added": "2026-12-16",
       "es": "Sastrería",
-      "hookEs": "Cortes y ajustes precisos para que la ropa te quede perfecta."
+      "hookEs": "Cortes y ajustes precisos para que la ropa te quede perfecta.",
+      "kwEs": "sastrería arreglos de ropa"
     },
     {
       "cat": "Words",
@@ -3719,7 +4769,8 @@
       "kwZh": "诗歌",
       "added": "2026-12-16",
       "es": "Poesía",
-      "hookEs": "Palabras breves y vívidas cargadas de emoción."
+      "hookEs": "Palabras breves y vivas cargadas de emoción.",
+      "kwEs": "poesía"
     },
     {
       "cat": "Words",
@@ -3731,7 +4782,8 @@
       "kwZh": "填字游戏",
       "added": "2026-12-16",
       "es": "Crucigramas",
-      "hookEs": "Pistas ingeniosas y cuadrículas muy satisfactorias."
+      "hookEs": "Pistas ingeniosas y cuadrículas que dan gusto resolver.",
+      "kwEs": "crucigramas"
     },
     {
       "cat": "Words",
@@ -3743,7 +4795,8 @@
       "kwZh": "词源",
       "added": "2026-12-16",
       "es": "Etimología",
-      "hookEs": "Historias sorprendentes detrás de palabras cotidianas."
+      "hookEs": "Historias sorprendentes detrás de palabras cotidianas.",
+      "kwEs": "etimología origen de las palabras"
     },
     {
       "cat": "News",
@@ -3754,8 +4807,9 @@
       "kwEn": "breaking news",
       "kwZh": "突发新闻",
       "added": "2026-12-16",
-      "es": "Últimas noticias",
-      "hookEs": "Mira cómo se reportan las noticias de último momento mientras ocurren."
+      "es": "Última hora",
+      "hookEs": "Mira cómo se reportan las noticias en el momento en que ocurren.",
+      "kwEs": "noticias de última hora"
     },
     {
       "cat": "News",
@@ -3767,7 +4821,8 @@
       "kwZh": "社区英雄",
       "added": "2026-12-16",
       "es": "Héroes de la comunidad",
-      "hookEs": "Gente común que hace el bien por sus vecinos."
+      "hookEs": "Gente común que ayuda a sus vecinos.",
+      "kwEs": "héroes de la comunidad"
     },
     {
       "cat": "News",
@@ -3779,7 +4834,8 @@
       "kwZh": "消费资讯",
       "added": "2026-12-16",
       "es": "Noticias del consumidor",
-      "hookEs": "Novedades de productos, retiros del mercado y alertas para comprar mejor."
+      "hookEs": "Novedades de productos, retiros del mercado y alertas para comprar mejor.",
+      "kwEs": "noticias para el consumidor alertas retiro de productos"
     },
     {
       "cat": "Money",
@@ -3791,7 +4847,8 @@
       "kwZh": "预算规划",
       "added": "2026-12-16",
       "es": "Presupuesto",
-      "hookEs": "Formas prácticas de planear a dónde va tu dinero."
+      "hookEs": "Formas prácticas de planear en qué se va tu dinero.",
+      "kwEs": "cómo hacer un presupuesto"
     },
     {
       "cat": "Money",
@@ -3802,8 +4859,9 @@
       "kwEn": "saving money",
       "kwZh": "省钱技巧",
       "added": "2026-12-16",
-      "es": "Ahorro",
-      "hookEs": "Hábitos y trucos ingeniosos para quedarte con más dinero."
+      "es": "Ahorrar dinero",
+      "hookEs": "Hábitos y trucos ingeniosos para quedarte con más efectivo.",
+      "kwEs": "cómo ahorrar dinero"
     },
     {
       "cat": "Money",
@@ -3814,8 +4872,9 @@
       "kwEn": "coin collecting",
       "kwZh": "钱币收藏",
       "added": "2026-12-16",
-      "es": "Numismática",
-      "hookEs": "Pequeñas piezas de metal con grandes historias y valor."
+      "es": "Colección de monedas",
+      "hookEs": "Piezas pequeñas de metal con grandes historias y valor.",
+      "kwEs": "coleccionar monedas"
     },
     {
       "cat": "Health",
@@ -3827,7 +4886,8 @@
       "kwZh": "瑜伽",
       "added": "2026-12-16",
       "es": "Yoga",
-      "hookEs": "Estiramientos y posturas suaves para cuerpo y mente."
+      "hookEs": "Estiramientos y posturas suaves para cuerpo y mente.",
+      "kwEs": "yoga"
     },
     {
       "cat": "Health",
@@ -3839,7 +4899,8 @@
       "kwZh": "睡眠",
       "added": "2026-12-16",
       "es": "Sueño",
-      "hookEs": "Descubre qué te ayuda a descansar mejor por la noche."
+      "hookEs": "Descubre qué te ayuda a descansar mejor por la noche.",
+      "kwEs": "dormir mejor"
     },
     {
       "cat": "Health",
@@ -3851,7 +4912,8 @@
       "kwZh": "营养",
       "added": "2026-12-16",
       "es": "Nutrición",
-      "hookEs": "Qué hay en tu comida y cómo te da energía."
+      "hookEs": "Qué contiene tu comida y cómo te da energía.",
+      "kwEs": "nutrición"
     },
     {
       "cat": "Psychology",
@@ -3863,7 +4925,8 @@
       "kwZh": "梦的心理学",
       "added": "2026-12-16",
       "es": "Sueños",
-      "hookEs": "Por qué soñamos y qué creen los investigadores que significa."
+      "hookEs": "Por qué soñamos y qué creen los científicos que significa.",
+      "kwEs": "psicología de los sueños"
     },
     {
       "cat": "Psychology",
@@ -3875,7 +4938,8 @@
       "kwZh": "记忆心理学",
       "added": "2026-12-16",
       "es": "Memoria",
-      "hookEs": "Cómo el cerebro guarda, pierde y recupera recuerdos."
+      "hookEs": "Cómo el cerebro guarda, pierde y recuerda las cosas.",
+      "kwEs": "memoria psicología"
     },
     {
       "cat": "Psychology",
@@ -3887,7 +4951,8 @@
       "kwZh": "习惯养成",
       "added": "2026-12-16",
       "es": "Hábitos",
-      "hookEs": "La ciencia de crear rutinas que perduran."
+      "hookEs": "La ciencia de crear rutinas que se mantienen.",
+      "kwEs": "hábitos psicología"
     },
     {
       "cat": "Environment",
@@ -3899,7 +4964,8 @@
       "kwZh": "回收利用",
       "added": "2026-12-16",
       "es": "Reciclaje",
-      "hookEs": "A dónde va tu basura y cómo renace."
+      "hookEs": "A dónde va tu basura y cómo renace.",
+      "kwEs": "reciclaje"
     },
     {
       "cat": "Environment",
@@ -3911,7 +4977,8 @@
       "kwZh": "太阳能",
       "added": "2026-12-16",
       "es": "Energía solar",
-      "hookEs": "Convertir la luz del sol en electricidad para hogares y ciudades."
+      "hookEs": "Convertir la luz del sol en energía para casas y ciudades.",
+      "kwEs": "energía solar"
     },
     {
       "cat": "Environment",
@@ -3923,7 +4990,8 @@
       "kwZh": "野生动物保护",
       "added": "2026-12-16",
       "es": "Conservación de fauna",
-      "hookEs": "Personas que trabajan para proteger a los animales y sus hábitats."
+      "hookEs": "Personas que trabajan para proteger a los animales y sus hábitats.",
+      "kwEs": "conservación de vida silvestre"
     },
     {
       "cat": "Architecture",
@@ -3935,7 +5003,8 @@
       "kwZh": "桥梁建筑",
       "added": "2026-12-16",
       "es": "Puentes",
-      "hookEs": "Maravillas de ingeniería que cruzan ríos y valles."
+      "hookEs": "Maravillas de la ingeniería que cruzan ríos y valles.",
+      "kwEs": "puentes ingeniería"
     },
     {
       "cat": "Architecture",
@@ -3947,7 +5016,8 @@
       "kwZh": "摩天大楼",
       "added": "2026-12-16",
       "es": "Rascacielos",
-      "hookEs": "Cómo se diseñan y construyen los edificios más altos."
+      "hookEs": "Cómo se diseñan y construyen los edificios gigantes.",
+      "kwEs": "rascacielos"
     },
     {
       "cat": "Architecture",
@@ -3958,8 +5028,9 @@
       "kwEn": "tiny houses",
       "kwZh": "迷你小屋",
       "added": "2026-12-16",
-      "es": "Casas diminutas",
-      "hookEs": "Diseño ingenioso en espacios pequeños."
+      "es": "Casas pequeñas",
+      "hookEs": "Diseño ingenioso en espacios reducidos.",
+      "kwEs": "casas pequeñas tiny house"
     },
     {
       "cat": "Film & TV",
@@ -3971,7 +5042,8 @@
       "kwZh": "纪录片",
       "added": "2026-12-16",
       "es": "Documentales",
-      "hookEs": "Historias reales y temas sorprendentes en pantalla."
+      "hookEs": "Historias reales y temas sorprendentes en pantalla.",
+      "kwEs": "documentales"
     },
     {
       "cat": "Film & TV",
@@ -3983,7 +5055,8 @@
       "kwZh": "情景喜剧",
       "added": "2026-12-16",
       "es": "Comedias de situación",
-      "hookEs": "Risas clásicas y personajes entrañables de la tele."
+      "hookEs": "Risas clásicas y personajes entrañables de la tele.",
+      "kwEs": "series de comedia sitcoms"
     },
     {
       "cat": "Film & TV",
@@ -3994,8 +5067,9 @@
       "kwEn": "movie special effects",
       "kwZh": "电影特效",
       "added": "2026-12-16",
-      "es": "Efectos especiales de cine",
-      "hookEs": "Trucos tras bambalinas que crean la magia del cine."
+      "es": "Efectos especiales",
+      "hookEs": "Los trucos detrás de cámaras que crean la magia del cine.",
+      "kwEs": "efectos especiales de películas"
     },
     {
       "cat": "Books",
@@ -4007,7 +5081,8 @@
       "kwZh": "奇幻小说",
       "added": "2026-12-16",
       "es": "Novelas de fantasía",
-      "hookEs": "Magia, aventuras y mundos inventados en las páginas."
+      "hookEs": "Magia, aventuras y mundos inventados en papel.",
+      "kwEs": "novelas de fantasía libros"
     },
     {
       "cat": "Books",
@@ -4019,7 +5094,8 @@
       "kwZh": "图书馆",
       "added": "2026-12-16",
       "es": "Bibliotecas",
-      "hookEs": "Estantes hermosos y el mundo oculto de los amantes de los libros."
+      "hookEs": "Estantes preciosos y el mundo oculto de los amantes de los libros.",
+      "kwEs": "bibliotecas"
     },
     {
       "cat": "Books",
@@ -4031,7 +5107,8 @@
       "kwZh": "漫画书",
       "added": "2026-12-16",
       "es": "Cómics",
-      "hookEs": "Viñetas, héroes y relatos contados en imágenes."
+      "hookEs": "Viñetas, héroes y narración en imágenes.",
+      "kwEs": "cómics"
     },
     {
       "cat": "Learning",
@@ -4042,8 +5119,9 @@
       "kwEn": "study tips",
       "kwZh": "学习方法",
       "added": "2026-12-16",
-      "es": "Consejos de estudio",
-      "hookEs": "Técnicas inteligentes para aprender más rápido y recordar más."
+      "es": "Tips de estudio",
+      "hookEs": "Técnicas inteligentes para aprender más rápido y recordar más.",
+      "kwEs": "técnicas de estudio"
     },
     {
       "cat": "Learning",
@@ -4055,7 +5133,8 @@
       "kwZh": "速读",
       "added": "2026-12-16",
       "es": "Lectura rápida",
-      "hookEs": "Métodos para leer páginas en tiempo récord."
+      "hookEs": "Métodos para leer páginas en tiempo récord.",
+      "kwEs": "lectura rápida"
     },
     {
       "cat": "Learning",
@@ -4067,7 +5146,8 @@
       "kwZh": "居家教学",
       "added": "2026-12-16",
       "es": "Educación en casa",
-      "hookEs": "Formas creativas en que las familias aprenden fuera del aula."
+      "hookEs": "Formas creativas en que las familias aprenden fuera del aula.",
+      "kwEs": "educación en casa homeschool"
     },
     {
       "cat": "Business",
@@ -4079,7 +5159,8 @@
       "kwZh": "小生意",
       "added": "2026-12-16",
       "es": "Pequeños negocios",
-      "hookEs": "Detrás del mostrador con dueños que construyen algo propio."
+      "hookEs": "Detrás del mostrador con dueños que construyen algo propio.",
+      "kwEs": "pequeños negocios emprendedores"
     },
     {
       "cat": "Business",
@@ -4091,7 +5172,8 @@
       "kwZh": "创业",
       "added": "2026-12-16",
       "es": "Startups",
-      "hookEs": "Grandes ideas y las personas que intentan lanzarlas."
+      "hookEs": "Grandes ideas y las personas que buscan lanzarlas.",
+      "kwEs": "startups emprendimiento"
     },
     {
       "cat": "Travel",
@@ -4103,7 +5185,8 @@
       "kwZh": "背包旅行",
       "added": "2026-12-16",
       "es": "Mochileo",
-      "hookEs": "Viaja ligero y conoce el mundo con poco presupuesto."
+      "hookEs": "Viaja ligero y conoce el mundo con poco dinero.",
+      "kwEs": "viajar de mochilero"
     },
     {
       "cat": "Travel",
@@ -4115,7 +5198,8 @@
       "kwZh": "公路旅行",
       "added": "2026-12-16",
       "es": "Viajes por carretera",
-      "hookEs": "Caminos abiertos, bocadillos y paradas espontáneas."
+      "hookEs": "Caminos abiertos, botanas y paradas espontáneas.",
+      "kwEs": "viaje por carretera"
     },
     {
       "cat": "Travel",
@@ -4127,7 +5211,8 @@
       "kwZh": "酒店探访",
       "added": "2026-12-16",
       "es": "Hoteles",
-      "hookEs": "Recorridos por habitaciones y estancias peculiares de todo el mundo."
+      "hookEs": "Recorridos por habitaciones y estancias curiosas de todo el mundo.",
+      "kwEs": "tour de hoteles"
     },
     {
       "cat": "Comedy",
@@ -4139,7 +5224,8 @@
       "kwZh": "即兴喜剧",
       "added": "2026-12-16",
       "es": "Improvisación",
-      "hookEs": "Escenas sin guion que terminan en sorpresas divertidísimas."
+      "hookEs": "Escenas sin guion que terminan en sorpresas divertidísimas.",
+      "kwEs": "comedia de improvisación"
     },
     {
       "cat": "Comedy",
@@ -4150,8 +5236,9 @@
       "kwEn": "stand-up comedy",
       "kwZh": "单口喜剧",
       "added": "2026-12-16",
-      "es": "Comedia en vivo",
-      "hookEs": "Un micrófono, una persona y una sala llena de risas."
+      "es": "Stand-up",
+      "hookEs": "Un micrófono, una persona y una sala llena de risas.",
+      "kwEs": "stand up comedia"
     },
     {
       "cat": "Comedy",
@@ -4163,7 +5250,8 @@
       "kwZh": "小品喜剧",
       "added": "2026-12-16",
       "es": "Comedia de sketches",
-      "hookEs": "Escenas cortas y tontas con remates perfectamente cronometrados."
+      "hookEs": "Escenas cortas y tontas con remates perfectos.",
+      "kwEs": "sketches de comedia"
     },
     {
       "cat": "Nature",
@@ -4175,7 +5263,8 @@
       "kwZh": "蘑菇",
       "added": "2026-12-16",
       "es": "Hongos",
-      "hookEs": "Formas y colores extraños que brotan de la noche a la mañana en bosques y campos."
+      "hookEs": "Formas y colores raros aparecen de la noche a la mañana en bosques y campos.",
+      "kwEs": "hongos setas"
     },
     {
       "cat": "Nature",
@@ -4187,7 +5276,8 @@
       "kwZh": "瀑布",
       "added": "2026-12-16",
       "es": "Cascadas",
-      "hookEs": "Mira el agua rugiente caer por los acantilados en espléndida cámara lenta."
+      "hookEs": "Mira el agua caer atronadora por los acantilados en cámara lenta.",
+      "kwEs": "cascadas"
     },
     {
       "cat": "Nature",
@@ -4199,7 +5289,8 @@
       "kwZh": "蝴蝶",
       "added": "2026-12-16",
       "es": "Mariposas",
-      "hookEs": "Mira cómo una oruga se convierte en una maravilla alada."
+      "hookEs": "Mira cómo una oruga se convierte en una maravilla con alas.",
+      "kwEs": "mariposas"
     },
     {
       "cat": "Nature",
@@ -4211,7 +5302,8 @@
       "kwZh": "珊瑚礁",
       "added": "2026-12-16",
       "es": "Arrecifes de coral",
-      "hookEs": "Ciudades submarinas llenas de color y criaturas pequeñas y raras."
+      "hookEs": "Ciudades submarinas coloridas llenas de criaturas pequeñas y raras.",
+      "kwEs": "arrecife de coral"
     },
     {
       "cat": "Nature",
@@ -4223,7 +5315,8 @@
       "kwZh": "洞穴",
       "added": "2026-12-16",
       "es": "Cuevas",
-      "hookEs": "Mundos subterráneos brillantes que casi nadie llega a ver."
+      "hookEs": "Mundos subterráneos relucientes que casi nadie llega a ver.",
+      "kwEs": "cuevas"
     },
     {
       "cat": "Nature",
@@ -4235,7 +5328,8 @@
       "kwZh": "潮池",
       "added": "2026-12-16",
       "es": "Pozas de marea",
-      "hookEs": "Pequeños acuarios junto al mar con cangrejos, estrellas de mar y anémonas."
+      "hookEs": "Mini acuarios junto al mar con cangrejos, estrellas y anémonas.",
+      "kwEs": "pozas de marea"
     },
     {
       "cat": "Nature",
@@ -4247,7 +5341,8 @@
       "kwZh": "野花",
       "added": "2026-12-16",
       "es": "Flores silvestres",
-      "hookEs": "Praderas infinitas de flores que nadie sembró."
+      "hookEs": "Praderas infinitas de flores que nadie plantó.",
+      "kwEs": "flores silvestres"
     },
     {
       "cat": "Nature",
@@ -4259,7 +5354,8 @@
       "kwZh": "冰川",
       "added": "2026-12-16",
       "es": "Glaciares",
-      "hookEs": "Ríos de hielo gigantes, de un azul brillante, que crujen al moverse."
+      "hookEs": "Ríos de hielo gigantes, azules y brillantes, que crujen al moverse.",
+      "kwEs": "glaciares"
     },
     {
       "cat": "Crafts",
@@ -4270,8 +5366,9 @@
       "kwEn": "knitting",
       "kwZh": "织毛线",
       "added": "2026-12-16",
-      "es": "Tejido",
-      "hookEs": "Un largo hilo de estambre se vuelve un suéter acogedor, punto por punto."
+      "es": "Tejido a punto",
+      "hookEs": "Un largo hilo de estambre se vuelve un suéter acogedor, punto por punto.",
+      "kwEs": "tejer a dos agujas"
     },
     {
       "cat": "Crafts",
@@ -4283,7 +5380,8 @@
       "kwZh": "手工蜡烛",
       "added": "2026-12-16",
       "es": "Hacer velas",
-      "hookEs": "Cera derretida, colores y aromas que se mezclan en formas preciosas."
+      "hookEs": "Cera derretida, colores en remolino y aromas vertidos en formas bonitas.",
+      "kwEs": "hacer velas"
     },
     {
       "cat": "Crafts",
@@ -4295,7 +5393,8 @@
       "kwZh": "木工",
       "added": "2026-12-16",
       "es": "Carpintería",
-      "hookEs": "Tablas rústicas se convierten en muebles lisos ante tus ojos."
+      "hookEs": "Tablas rústicas se vuelven muebles lisos ante tus ojos.",
+      "kwEs": "carpintería"
     },
     {
       "cat": "Crafts",
@@ -4307,7 +5406,8 @@
       "kwZh": "刺绣",
       "added": "2026-12-16",
       "es": "Bordado",
-      "hookEs": "Aguja e hilo pintan flores y paisajes diminutos sobre la tela."
+      "hookEs": "Aguja e hilo pintan florecitas y paisajes en la tela.",
+      "kwEs": "bordado"
     },
     {
       "cat": "Crafts",
@@ -4318,8 +5418,9 @@
       "kwEn": "weaving loom",
       "kwZh": "织布",
       "added": "2026-12-16",
-      "es": "Tejido en telar",
-      "hookEs": "Mira cómo los hilos se entrelazan en un telar y forman telas con diseños."
+      "es": "Telar",
+      "hookEs": "Mira cómo los hilos se entrelazan en un telar y forman tela con diseños.",
+      "kwEs": "tejer en telar"
     },
     {
       "cat": "Crafts",
@@ -4331,7 +5432,8 @@
       "kwZh": "编结挂毯",
       "added": "2026-12-16",
       "es": "Macramé",
-      "hookEs": "Nudos sencillos se vuelven tapices y soportes para plantas."
+      "hookEs": "Nudos sencillos se vuelven tapices y porta macetas.",
+      "kwEs": "macramé"
     },
     {
       "cat": "Crafts",
@@ -4343,7 +5445,8 @@
       "kwZh": "手工装订书",
       "added": "2026-12-16",
       "es": "Encuadernación",
-      "hookEs": "Cose y pega hojas sueltas para crear un libro hecho a mano."
+      "hookEs": "Cose y pega hojas sueltas para hacer un libro artesanal.",
+      "kwEs": "encuadernación"
     },
     {
       "cat": "Crafts",
@@ -4355,7 +5458,8 @@
       "kwZh": "手工皂",
       "added": "2026-12-16",
       "es": "Hacer jabones",
-      "hookEs": "Remolinos y cortes satisfactorios hacen que el jabón parezca postre."
+      "hookEs": "Remolinos y cortes satisfactorios hacen que el jabón parezca postre.",
+      "kwEs": "hacer jabones"
     },
     {
       "cat": "Science",
@@ -4367,7 +5471,8 @@
       "kwZh": "黑洞",
       "added": "2026-12-16",
       "es": "Agujeros negros",
-      "hookEs": "Objetos del espacio tan densos que ni la luz puede escapar."
+      "hookEs": "Objetos del espacio tan densos que ni la luz escapa.",
+      "kwEs": "agujeros negros"
     },
     {
       "cat": "Science",
@@ -4379,7 +5484,8 @@
       "kwZh": "磁铁",
       "added": "2026-12-16",
       "es": "Imanes",
-      "hookEs": "Fuerzas invisibles que empujan, atraen y hacen flotar cosas de formas sorprendentes."
+      "hookEs": "Fuerzas invisibles que empujan, atraen y hacen flotar cosas de formas sorprendentes.",
+      "kwEs": "imanes experimentos"
     },
     {
       "cat": "Science",
@@ -4391,7 +5497,8 @@
       "kwZh": "晶体",
       "added": "2026-12-16",
       "es": "Cristales",
-      "hookEs": "Mira cómo minerales y sal crecen en formas geométricas brillantes."
+      "hookEs": "Mira cómo minerales y sal crecen en formas geométricas brillantes.",
+      "kwEs": "cristales crecer"
     },
     {
       "cat": "Science",
@@ -4403,7 +5510,8 @@
       "kwZh": "机器人",
       "added": "2026-12-16",
       "es": "Robots",
-      "hookEs": "Máquinas que caminan, bailan y a veces se caen de forma adorable."
+      "hookEs": "Máquinas que caminan, bailan y a veces se caen de forma adorable.",
+      "kwEs": "robots"
     },
     {
       "cat": "Science",
@@ -4415,7 +5523,8 @@
       "kwZh": "化石",
       "added": "2026-12-16",
       "es": "Fósiles",
-      "hookEs": "Descubre pistas de criaturas que vivieron hace millones de años."
+      "hookEs": "Desentierra pistas de criaturas que vivieron hace millones de años.",
+      "kwEs": "fósiles"
     },
     {
       "cat": "Science",
@@ -4427,7 +5536,8 @@
       "kwZh": "视错觉",
       "added": "2026-12-16",
       "es": "Ilusiones ópticas",
-      "hookEs": "Tus ojos se dejan engañar y vas a querer saber por qué."
+      "hookEs": "Tus ojos se engañan y vas a querer saber por qué.",
+      "kwEs": "ilusiones ópticas"
     },
     {
       "cat": "Science",
@@ -4439,7 +5549,8 @@
       "kwZh": "显微镜",
       "added": "2026-12-16",
       "es": "Microscopios",
-      "hookEs": "Un mundo diminuto y oculto aparece en una sola gota de agua."
+      "hookEs": "Un mundo diminuto y oculto aparece en una gota de agua.",
+      "kwEs": "microscopio"
     },
     {
       "cat": "World",
@@ -4451,7 +5562,8 @@
       "kwZh": "街头集市",
       "added": "2026-12-16",
       "es": "Mercados callejeros",
-      "hookEs": "Recorre puestos llenos de vida, con imágenes, sonidos y mercancías."
+      "hookEs": "Pasea por puestos llenos de vida, con sus vistas, sonidos y productos.",
+      "kwEs": "mercado callejero"
     },
     {
       "cat": "World",
@@ -4463,7 +5575,8 @@
       "kwZh": "世界节日庆典",
       "added": "2026-12-16",
       "es": "Festivales",
-      "hookEs": "Faroles, desfiles y disfraces de celebraciones de todo el mundo."
+      "hookEs": "Faroles, desfiles y disfraces de celebraciones de todo el mundo.",
+      "kwEs": "festivales del mundo"
     },
     {
       "cat": "World",
@@ -4475,7 +5588,8 @@
       "kwZh": "语言",
       "added": "2026-12-16",
       "es": "Idiomas",
-      "hookEs": "Escucha lo distinto que la gente dice las mismas cosas."
+      "hookEs": "Escucha cómo la gente dice lo mismo de formas muy distintas.",
+      "kwEs": "idiomas"
     },
     {
       "cat": "World",
@@ -4487,7 +5601,8 @@
       "kwZh": "火车旅行",
       "added": "2026-12-16",
       "es": "Viajes en tren",
-      "hookEs": "Recorridos panorámicos en tren por montañas, campos y ciudades."
+      "hookEs": "Recorridos en tren por montañas, campos y ciudades.",
+      "kwEs": "viaje en tren"
     },
     {
       "cat": "World",
@@ -4499,7 +5614,8 @@
       "kwZh": "海岛",
       "added": "2026-12-16",
       "es": "Islas",
-      "hookEs": "Pedacitos de tierra con mucha personalidad."
+      "hookEs": "Pedacitos de tierra con mucha personalidad.",
+      "kwEs": "islas"
     },
     {
       "cat": "World",
@@ -4510,8 +5626,9 @@
       "kwEn": "traditional clothing",
       "kwZh": "传统服饰",
       "added": "2026-12-16",
-      "es": "Ropa tradicional",
-      "hookEs": "Trajes coloridos que cuentan historias de cada cultura."
+      "es": "Trajes tradicionales",
+      "hookEs": "Atuendos coloridos que cuentan historias de cada cultura.",
+      "kwEs": "trajes tradicionales"
     },
     {
       "cat": "World",
@@ -4523,7 +5640,8 @@
       "kwZh": "灯塔",
       "added": "2026-12-16",
       "es": "Faros",
-      "hookEs": "Torres que han guiado barcos en la oscuridad durante siglos."
+      "hookEs": "Torres que han guiado barcos en la oscuridad por siglos.",
+      "kwEs": "faros"
     },
     {
       "cat": "History",
@@ -4535,7 +5653,8 @@
       "kwZh": "古埃及",
       "added": "2026-12-16",
       "es": "Antiguo Egipto",
-      "hookEs": "Pirámides, jeroglíficos y la vida diaria en el mundo de los faraones."
+      "hookEs": "Pirámides, jeroglíficos y la vida diaria en el mundo de los faraones.",
+      "kwEs": "antiguo egipto"
     },
     {
       "cat": "History",
@@ -4547,7 +5666,8 @@
       "kwZh": "罗马帝国",
       "added": "2026-12-16",
       "es": "Imperio romano",
-      "hookEs": "Caminos, termas y obras de ingeniería que siguen en pie."
+      "hookEs": "Caminos, termas e ingeniería que siguen en pie hoy.",
+      "kwEs": "imperio romano"
     },
     {
       "cat": "History",
@@ -4559,7 +5679,8 @@
       "kwZh": "中世纪城堡",
       "added": "2026-12-16",
       "es": "Castillos medievales",
-      "hookEs": "Torres de piedra, fosos y la gente que vivía dentro."
+      "hookEs": "Torres de piedra, fosos y la gente que vivía dentro.",
+      "kwEs": "castillos medievales"
     },
     {
       "cat": "History",
@@ -4571,7 +5692,8 @@
       "kwZh": "古地图",
       "added": "2026-12-16",
       "es": "Mapas antiguos",
-      "hookEs": "Mundos dibujados a mano con monstruos marinos y continentes perdidos."
+      "hookEs": "Mundos dibujados a mano con monstruos marinos y continentes que faltan.",
+      "kwEs": "mapas antiguos"
     },
     {
       "cat": "History",
@@ -4583,7 +5705,8 @@
       "kwZh": "古董",
       "added": "2026-12-16",
       "es": "Antigüedades",
-      "hookEs": "Objetos viejos con historias sorprendentes y valores ocultos."
+      "hookEs": "Objetos viejos con historias sorprendentes y valores ocultos.",
+      "kwEs": "antigüedades"
     },
     {
       "cat": "History",
@@ -4595,7 +5718,8 @@
       "kwZh": "古希腊",
       "added": "2026-12-16",
       "es": "Antigua Grecia",
-      "hookEs": "Mitos, teatros e ideas que dieron forma al mundo moderno."
+      "hookEs": "Mitos, teatros e ideas que moldearon el mundo moderno.",
+      "kwEs": "antigua grecia"
     },
     {
       "cat": "History",
@@ -4607,7 +5731,8 @@
       "kwZh": "海盗历史",
       "added": "2026-12-16",
       "es": "Piratas",
-      "hookEs": "La historia real detrás de los barcos, los mapas del tesoro y las leyendas."
+      "hookEs": "La historia real detrás de barcos, mapas del tesoro y leyendas.",
+      "kwEs": "historia de los piratas"
     },
     {
       "cat": "Sports",
@@ -4619,7 +5744,8 @@
       "kwZh": "乒乓球",
       "added": "2026-12-16",
       "es": "Tenis de mesa",
-      "hookEs": "Intercambios veloces como rayos con efectos alucinantes."
+      "hookEs": "Intercambios ultrarrápidos con efectos que desafían la mente.",
+      "kwEs": "tenis de mesa ping pong"
     },
     {
       "cat": "Sports",
@@ -4631,7 +5757,8 @@
       "kwZh": "羽毛球",
       "added": "2026-12-16",
       "es": "Bádminton",
-      "hookEs": "Un volante diminuto vuela más rápido de lo que imaginas."
+      "hookEs": "Un pequeño volante va más rápido de lo que imaginas.",
+      "kwEs": "bádminton"
     },
     {
       "cat": "Sports",
@@ -4643,7 +5770,8 @@
       "kwZh": "体操",
       "added": "2026-12-16",
       "es": "Gimnasia",
-      "hookEs": "Volteretas, equilibrio y fuerza que parecen casi imposibles."
+      "hookEs": "Giros, equilibrio y fuerza que parecen imposibles.",
+      "kwEs": "gimnasia artística"
     },
     {
       "cat": "Sports",
@@ -4655,7 +5783,8 @@
       "kwZh": "游泳",
       "added": "2026-12-16",
       "es": "Natación",
-      "hookEs": "Brazadas elegantes y llegadas por una fracción de segundo en la piscina."
+      "hookEs": "Brazadas elegantes y llegadas en una fracción de segundo.",
+      "kwEs": "natación"
     },
     {
       "cat": "Sports",
@@ -4667,7 +5796,8 @@
       "kwZh": "排球",
       "added": "2026-12-16",
       "es": "Voleibol",
-      "hookEs": "Clavadas, remates y trabajo en equipo sobre la red."
+      "hookEs": "Clavados, remates y trabajo en equipo sobre la red.",
+      "kwEs": "voleibol"
     },
     {
       "cat": "Sports",
@@ -4679,7 +5809,8 @@
       "kwZh": "射箭",
       "added": "2026-12-16",
       "es": "Tiro con arco",
-      "hookEs": "Concentración serena y diana tras diana."
+      "hookEs": "Concentración serena y en el blanco, una y otra vez.",
+      "kwEs": "tiro con arco"
     },
     {
       "cat": "Sports",
@@ -4691,7 +5822,8 @@
       "kwZh": "赛艇",
       "added": "2026-12-16",
       "es": "Remo",
-      "hookEs": "Equipos que se deslizan sincronizados sobre el agua al amanecer."
+      "hookEs": "Equipos que se deslizan al unísono sobre el agua al amanecer.",
+      "kwEs": "remo deporte"
     },
     {
       "cat": "Art",
@@ -4703,7 +5835,8 @@
       "kwZh": "水彩画",
       "added": "2026-12-16",
       "es": "Acuarela",
-      "hookEs": "Los colores se funden y se mezclan en escenas de ensueño."
+      "hookEs": "Los colores se mezclan y fluyen en escenas de ensueño.",
+      "kwEs": "pintura en acuarela"
     },
     {
       "cat": "Art",
@@ -4715,7 +5848,8 @@
       "kwZh": "书法",
       "added": "2026-12-16",
       "es": "Caligrafía",
-      "hookEs": "Letras hermosas hechas con un solo trazo fluido."
+      "hookEs": "Letras hermosas hechas con un solo trazo fluido.",
+      "kwEs": "caligrafía"
     },
     {
       "cat": "Art",
@@ -4727,7 +5861,8 @@
       "kwZh": "雕塑",
       "added": "2026-12-16",
       "es": "Escultura",
-      "hookEs": "Arcilla, piedra o metal moldeados en formas realistas."
+      "hookEs": "Barro, piedra o metal moldeados en formas que parecen vivas.",
+      "kwEs": "escultura"
     },
     {
       "cat": "Art",
@@ -4739,7 +5874,8 @@
       "kwZh": "壁画",
       "added": "2026-12-16",
       "es": "Murales",
-      "hookEs": "Pinturas gigantes que transforman paredes enteras."
+      "hookEs": "Pinturas gigantes que transforman paredes enteras.",
+      "kwEs": "pintura de murales"
     },
     {
       "cat": "Art",
@@ -4751,7 +5887,8 @@
       "kwZh": "摄影",
       "added": "2026-12-16",
       "es": "Fotografía",
-      "hookEs": "Aprende cómo una sola imagen puede capturar toda una historia."
+      "hookEs": "Aprende cómo una sola imagen puede contar toda una historia.",
+      "kwEs": "fotografía"
     },
     {
       "cat": "Art",
@@ -4763,7 +5900,8 @@
       "kwZh": "动画制作",
       "added": "2026-12-16",
       "es": "Animación",
-      "hookEs": "Miles de dibujos cobran vida cuadro por cuadro."
+      "hookEs": "Miles de dibujos cobran vida cuadro por cuadro.",
+      "kwEs": "animación"
     },
     {
       "cat": "Art",
@@ -4775,7 +5913,8 @@
       "kwZh": "炭笔画",
       "added": "2026-12-16",
       "es": "Dibujo al carboncillo",
-      "hookEs": "Líneas negras difuminadas crean retratos sorprendentemente realistas."
+      "hookEs": "Líneas negras difuminadas crean retratos sorprendentemente realistas.",
+      "kwEs": "dibujo a carboncillo"
     },
     {
       "cat": "Odd jobs",
@@ -4787,7 +5926,8 @@
       "kwZh": "养蜂",
       "added": "2026-12-16",
       "es": "Apicultura",
-      "hookEs": "Conoce a quienes cuidan las colmenas y cosechan la miel."
+      "hookEs": "Conoce a quienes cuidan las colmenas y cosechan la miel.",
+      "kwEs": "apicultura"
     },
     {
       "cat": "Odd jobs",
@@ -4799,7 +5939,8 @@
       "kwZh": "钢琴调音",
       "added": "2026-12-16",
       "es": "Afinación de pianos",
-      "hookEs": "Un oficio de ajustes mínimos que hace que la música suene bien."
+      "hookEs": "Un oficio de pequeños ajustes que hace que la música suene bien.",
+      "kwEs": "afinación de piano"
     },
     {
       "cat": "Odd jobs",
@@ -4811,7 +5952,8 @@
       "kwZh": "钟表修理",
       "added": "2026-12-16",
       "es": "Reparación de relojes",
-      "hookEs": "Engranajes y resortes diminutos que vuelven a la vida."
+      "hookEs": "Engranajes y resortes diminutos que vuelven a la vida.",
+      "kwEs": "reparación de relojes"
     },
     {
       "cat": "Odd jobs",
@@ -4823,7 +5965,8 @@
       "kwZh": "动物饲养员的一天",
       "added": "2026-12-16",
       "es": "Cuidado de zoológico",
-      "hookEs": "Un día tras bambalinas cuidando animales."
+      "hookEs": "Un día cuidando animales tras bambalinas.",
+      "kwEs": "un día en la vida de un cuidador de zoológico"
     },
     {
       "cat": "Odd jobs",
@@ -4835,7 +5978,8 @@
       "kwZh": "手绘招牌",
       "added": "2026-12-16",
       "es": "Rotulación a mano",
-      "hookEs": "Pulso firme para pintar letras llamativas en vitrinas de tiendas."
+      "hookEs": "Pulso firme y letras atrevidas en vitrinas.",
+      "kwEs": "rotulista pintando letreros"
     },
     {
       "cat": "Odd jobs",
@@ -4847,7 +5991,8 @@
       "kwZh": "花艺师",
       "added": "2026-12-16",
       "es": "Floristería",
-      "hookEs": "Mira cómo tallos sueltos se convierten en ramos."
+      "hookEs": "Mira cómo tallos sueltos se vuelven ramos.",
+      "kwEs": "florista haciendo ramos"
     },
     {
       "cat": "Odd jobs",
@@ -4859,7 +6004,8 @@
       "kwZh": "锁匠",
       "added": "2026-12-16",
       "es": "Cerrajería",
-      "hookEs": "La ingeniosa mecánica dentro de las cerraduras y llaves de todos los días."
+      "hookEs": "La ingeniosa mecánica de cerraduras y llaves.",
+      "kwEs": "cerrajero"
     },
     {
       "cat": "Food",
@@ -4871,7 +6017,8 @@
       "kwZh": "寿司",
       "added": "2026-12-16",
       "es": "Sushi",
-      "hookEs": "Cortes precisos y rollos perfectos hechos a mano."
+      "hookEs": "Cortes precisos y rollos hechos a mano.",
+      "kwEs": "cómo hacer sushi"
     },
     {
       "cat": "Food",
@@ -4883,7 +6030,8 @@
       "kwZh": "拉面",
       "added": "2026-12-16",
       "es": "Ramen",
-      "hookEs": "Tazones humeantes de fideos, caldo y ingredientes."
+      "hookEs": "Tazones humeantes de fideos, caldo y toppings.",
+      "kwEs": "ramen"
     },
     {
       "cat": "Food",
@@ -4895,7 +6043,8 @@
       "kwZh": "饺子",
       "added": "2026-12-16",
       "es": "Dumplings",
-      "hookEs": "Doblados a mano en formas ingeniosas e infinitas."
+      "hookEs": "Doblados a mano en mil formas ingeniosas.",
+      "kwEs": "cómo hacer dumplings"
     },
     {
       "cat": "Food",
@@ -4907,7 +6056,8 @@
       "kwZh": "巧克力制作",
       "added": "2026-12-16",
       "es": "Chocolate",
-      "hookEs": "Del grano de cacao a la barra brillante, con todos los pasos derretidos del camino."
+      "hookEs": "Del grano de cacao a la barra brillante, y todo lo derretido en medio.",
+      "kwEs": "cómo se hace el chocolate"
     },
     {
       "cat": "Food",
@@ -4919,7 +6069,8 @@
       "kwZh": "松饼",
       "added": "2026-12-16",
       "es": "Panqueques",
-      "hookEs": "Pilas esponjosas, volteos perfectos y toppings creativos."
+      "hookEs": "Pilas esponjosas, volteos perfectos y toppings creativos.",
+      "kwEs": "panqueques"
     },
     {
       "cat": "Food",
@@ -4931,7 +6082,8 @@
       "kwZh": "奶酪",
       "added": "2026-12-16",
       "es": "Queso",
-      "hookEs": "Elástico, derretido y madurado de formas sorprendentes."
+      "hookEs": "Elástico, derretido y madurado de formas sorprendentes.",
+      "kwEs": "queso"
     },
     {
       "cat": "Food",
@@ -4943,7 +6095,8 @@
       "kwZh": "腌菜",
       "added": "2026-12-16",
       "es": "Encurtidos",
-      "hookEs": "Frascos crujientes y ácidos de vegetales en conserva de muchas culturas."
+      "hookEs": "Frascos crujientes y ácidos de vegetales en conserva de todo el mundo.",
+      "kwEs": "encurtidos caseros"
     },
     {
       "cat": "Gaming",
@@ -4955,7 +6108,8 @@
       "kwZh": "桌游",
       "added": "2026-12-16",
       "es": "Juegos de mesa",
-      "hookEs": "Dados, cartas y mucha estrategia alrededor de la mesa."
+      "hookEs": "Dados, cartas y estrategia alrededor de la mesa.",
+      "kwEs": "juegos de mesa"
     },
     {
       "cat": "Gaming",
@@ -4967,7 +6121,8 @@
       "kwZh": "复古游戏",
       "added": "2026-12-16",
       "es": "Juegos retro",
-      "hookEs": "Clásicos pixelados y las viejas consolas que los hacían funcionar."
+      "hookEs": "Clásicos pixelados y las consolas viejas que los corrían.",
+      "kwEs": "juegos retro"
     },
     {
       "cat": "Gaming",
@@ -4979,7 +6134,8 @@
       "kwZh": "街机游戏",
       "added": "2026-12-16",
       "es": "Juegos de arcade",
-      "hookEs": "Luces parpadeantes, joysticks y la gloria del puntaje más alto."
+      "hookEs": "Luces parpadeantes, joysticks y la gloria del récord.",
+      "kwEs": "juegos de arcade"
     },
     {
       "cat": "Gaming",
@@ -4991,7 +6147,8 @@
       "kwZh": "游戏速通",
       "added": "2026-12-16",
       "es": "Speedrunning",
-      "hookEs": "Jugadores que terminan juegos completos en tiempo récord."
+      "hookEs": "Jugadores terminan juegos enteros en tiempo récord.",
+      "kwEs": "speedrun"
     },
     {
       "cat": "Gaming",
@@ -5003,7 +6160,8 @@
       "kwZh": "像素画",
       "added": "2026-12-16",
       "es": "Pixel art",
-      "hookEs": "Cuadritos diminutos crean personajes y mundos encantadores."
+      "hookEs": "Cuadritos que crean personajes y mundos encantadores.",
+      "kwEs": "pixel art"
     },
     {
       "cat": "Gaming",
@@ -5015,7 +6173,8 @@
       "kwZh": "角色扮演游戏",
       "added": "2026-12-16",
       "es": "Juegos de rol",
-      "hookEs": "Crea un héroe y entra en una historia que es solo tuya."
+      "hookEs": "Crea un héroe y entra en tu propia historia.",
+      "kwEs": "juegos de rol"
     },
     {
       "cat": "Gaming",
@@ -5027,7 +6186,8 @@
       "kwZh": "解谜游戏",
       "added": "2026-12-16",
       "es": "Juegos de ingenio",
-      "hookEs": "Retos que ponen a prueba tu mente, con momentos de ¡ajá! muy satisfactorios."
+      "hookEs": "Retos mentales con esos momentos de ¡ajá! que dan gusto.",
+      "kwEs": "juegos de rompecabezas"
     },
     {
       "cat": "Beauty",
@@ -5039,7 +6199,8 @@
       "kwZh": "美甲",
       "added": "2026-12-16",
       "es": "Uñas decoradas",
-      "hookEs": "Lienzos diminutos con diseños delicados y acabados brillantes."
+      "hookEs": "Lienzos diminutos con diseños delicados y acabados brillantes.",
+      "kwEs": "diseños de uñas"
     },
     {
       "cat": "Beauty",
@@ -5051,7 +6212,8 @@
       "kwZh": "护肤",
       "added": "2026-12-16",
       "es": "Cuidado de la piel",
-      "hookEs": "Rutinas y consejos para un rostro fresco y luminoso."
+      "hookEs": "Rutinas y consejos para un rostro fresco y radiante.",
+      "kwEs": "rutina de skincare"
     },
     {
       "cat": "Beauty",
@@ -5063,7 +6225,8 @@
       "kwZh": "编发",
       "added": "2026-12-16",
       "es": "Trenzas",
-      "hookEs": "Trenzas intrincadas que parecen obras de arte tejidas."
+      "hookEs": "Trenzas intrincadas que parecen obras de arte tejidas.",
+      "kwEs": "trenzas de pelo"
     },
     {
       "cat": "Beauty",
@@ -5074,8 +6237,9 @@
       "kwEn": "face painting",
       "kwZh": "面部彩绘",
       "added": "2026-12-16",
-      "es": "Pintura facial",
-      "hookEs": "Los pinceles convierten rostros en animales, flores y criaturas fantásticas."
+      "es": "Pintacaritas",
+      "hookEs": "Con pinceles, las caras se vuelven animales, flores y criaturas fantásticas.",
+      "kwEs": "pintacaritas"
     },
     {
       "cat": "Beauty",
@@ -5087,7 +6251,8 @@
       "kwZh": "香水",
       "added": "2026-12-16",
       "es": "Perfumes",
-      "hookEs": "Cómo se mezclan, combinan y embotellan las fragancias."
+      "hookEs": "Cómo se mezclan, combinan y embotellan las fragancias.",
+      "kwEs": "cómo se hace el perfume"
     },
     {
       "cat": "Beauty",
@@ -5099,7 +6264,8 @@
       "kwZh": "眼影妆容",
       "added": "2026-12-16",
       "es": "Sombras de ojos",
-      "hookEs": "Colores difuminados para lograr looks de ojos glamorosos y creativos."
+      "hookEs": "Colores difuminados en looks de ojos glamorosos y creativos.",
+      "kwEs": "maquillaje de ojos sombras"
     },
     {
       "cat": "Beauty",
@@ -5111,7 +6277,8 @@
       "kwZh": "染发",
       "added": "2026-12-16",
       "es": "Tinte de cabello",
-      "hookEs": "Transformaciones radicales, de un tono común a colores vibrantes."
+      "hookEs": "Cambios drásticos, de un tono simple a colores vibrantes.",
+      "kwEs": "teñir el cabello"
     }
   ]
 }
