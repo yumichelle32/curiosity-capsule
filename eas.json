@@ -12,13 +12,15 @@
       "distribution": "internal"
     },
     "production": {
-      "autoIncrement": true
+      "autoIncrement": true,
+      "channel": "production"
     },
     "beta": {
       "extends": "production",
       "env": {
         "EXPO_PUBLIC_TEST_TOOLS": "1"
-      }
+      },
+      "channel": "beta"
     }
   },
   "submit": {

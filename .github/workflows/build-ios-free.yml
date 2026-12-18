@@ -1,0 +1,60 @@
+name: Build iPhone app on GitHub (free)
+
+# Same result as "Build app for the stores", but the iPhone app is built on a GitHub Mac
+# instead of Expo's cloud, so it doesn't use up Expo's monthly free builds.
+# Signing certificate and profile are the ones EAS already keeps; then the app goes to TestFlight.
+env:
+  ASC_KEY_ID: C3PST28T9R
+  ASC_ISSUER_ID: 19f24cd7-9629-499f-a078-f94e46ba0ab6
+  APPLE_TEAM_ID: 6755VVF95H
+  ASC_APP_ID: '6848932674'
+
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: beta = test version with the reset button (TestFlight); production = App Store version
+        type: choice
+        options: [beta, production]
+        default: beta
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Use the newest Xcode on this Mac
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v beta | sort -V | tail -1)
+          echo "Using $X"; sudo xcode-select -s "$X"; xcodebuild -version
+      - name: Prepare App Store Connect key
+        env:
+          P8: ${{ secrets.ASC_API_KEY_P8 }}
+        run: |
+          node -e "
+            const body = (process.env.P8 || '').replace(/-----(BEGIN|END) PRIVATE KEY-----/g, '').replace(/[^A-Za-z0-9+\/=]/g, '');
+            const pem = '-----BEGIN PRIVATE KEY-----\n' + body.match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n';
+            require('fs').writeFileSync(process.env.RUNNER_TEMP + '/asc_key.p8', pem);
+            require('crypto').createPrivateKey(pem);
+          "
+          node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios={ascAppId:process.env.ASC_APP_ID,ascApiKeyPath:process.env.RUNNER_TEMP+'/asc_key.p8',ascApiKeyIssuerId:process.env.ASC_ISSUER_ID,ascApiKeyId:process.env.ASC_KEY_ID};require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+      - name: Build iPhone app on this Mac
+        env:
+          EXPO_ASC_API_KEY_PATH: ${{ runner.temp }}/asc_key.p8
+          EXPO_ASC_KEY_ID: ${{ env.ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ env.ASC_ISSUER_ID }}
+          EXPO_APPLE_TEAM_ID: ${{ env.APPLE_TEAM_ID }}
+          EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+        run: eas build --platform ios --profile ${{ inputs.profile }} --local --non-interactive --output "$RUNNER_TEMP/app.ipa"
+      - name: Send to TestFlight
+        run: eas submit --platform ios --profile production --path "$RUNNER_TEMP/app.ipa" --non-interactive --wait
