@@ -149,7 +149,9 @@ function AppInner() {
   const cat = (k) => CATS[k][S.lang] || CATS[k].en;
   // Topic text in the chosen language; English when a translation is missing.
   // What to type in the search box: Spanish term for Spanish users, English otherwise.
-  const withQ = (x) => ({ ...x, q: (S.lang === 'es' && x.kwEs) || x.kwEn });
+  // What to type in the search box: Spanish term for Spanish users, English otherwise.
+  // On X, trends carry a longer search (kwX) so X shows posts about that exact story.
+  const withQ = (x, plat) => ({ ...x, q: (plat === PLATFORMS.x && x.kwX) || (S.lang === 'es' && x.kwEs) || x.kwEn });
   const nameOf = (x) => (S.lang === 'zh' ? x.zh : S.lang === 'es' ? x.es : x.en) || x.en;
   const hookOf = (x) => (S.lang === 'zh' ? x.hookZh : S.lang === 'es' ? x.hookEs : x.hookEn) || x.hookEn;
 
@@ -234,7 +236,7 @@ function AppInner() {
   };
 
   const openIt = async (x0 = t, plat = P) => {
-    const x = withQ(x0);
+    const x = withQ(x0, plat);
     // On desktop there is no phone app to deep-link into, so only web links are used.
     const urls = Platform.OS === 'web' ? plat.urls(x).filter((u) => u.startsWith('http')) : plat.urls(x);
     // No automatic copy to the clipboard here: TikTok reads the clipboard when it opens,
@@ -316,7 +318,7 @@ function AppInner() {
               <Text style={[st.topic, { color: C.ink }]}>{nameOf(t)}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{hookOf(t)}</Text>
               {t.likes > 0 && <Text style={[st.small, { color: C.soft }]}>♥ {t.likes >= 1000 ? (t.likes / 1000).toFixed(1) + 'k' : t.likes}{t.author ? ` · @${t.author}` : ''}</Text>}
-              <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(withQ(t))}</Text>
+              <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(withQ(t, P))}</Text>
               </Pressable>
               <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
               {/* A trend from X can also be seen where it started. */}

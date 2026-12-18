@@ -251,7 +251,8 @@
    "kwEs": "Luka 31 puntos cuarto",
    "hookEs": "Luka Dončić anotó 31 puntos en un solo cuarto contra los Timberwolves, un récord de los Lakers.",
    "videos": [],
-   "origin": "x"
+   "origin": "x",
+   "kwX": "Luka 31 points quarter"
   },
   {
    "cat": "Film & TV",
@@ -266,7 +267,8 @@
    "kwEs": "Survivor 51 final",
    "hookEs": "Sharonda Cox ganó la final de Survivor 51 por voto unánime del jurado.",
    "videos": [],
-   "origin": "x"
+   "origin": "x",
+   "kwX": "Survivor 51 winner"
   },
   {
    "cat": "Money",
@@ -281,7 +283,8 @@
    "kwEs": "X Money lanzamiento",
    "hookEs": "El servicio de pagos de X ya está abierto a todos los usuarios elegibles de EE. UU., con tarjeta de débito e intereses.",
    "videos": [],
-   "origin": "x"
+   "origin": "x",
+   "kwX": "X Money launch"
   },
   {
    "cat": "Music",
@@ -296,7 +299,8 @@
    "kwEs": "Beyonce medio tiempo Super Bowl",
    "hookEs": "Según informes, Beyoncé se unirá a Jay-Z en el espectáculo de medio tiempo del Super Bowl 2027.",
    "videos": [],
-   "origin": "x"
+   "origin": "x",
+   "kwX": "Beyonce Super Bowl halftime"
   },
   {
    "cat": "Sports",
@@ -311,7 +315,8 @@
    "kwEs": "AEW Dynamite mejores momentos",
    "hookEs": "Los fans reaccionan al programa semanal de lucha libre de All Elite Wrestling.",
    "videos": [],
-   "origin": "x"
+   "origin": "x",
+   "kwX": "AEW Dynamite tonight"
   },
   {
    "cat": "Film & TV",
@@ -326,7 +331,8 @@
    "kwEs": "Avengers Doomsday estreno",
    "hookEs": "Los fans de Marvel esperan con ilusión Avengers: Doomsday, que se estrena el 18 de diciembre.",
    "videos": [],
-   "origin": "x"
+   "origin": "x",
+   "kwX": "Avengers Doomsday reactions"
   },
   {
    "cat": "Sports",
@@ -341,7 +347,8 @@
    "kwEs": "Jokic Lakers traspaso",
    "hookEs": "Los fans debaten un posible fichaje de Nikola Jokic por los Lakers mientras él se frustra en Denver.",
    "videos": [],
-   "origin": "x"
+   "origin": "x",
+   "kwX": "Jokic Lakers trade"
   },
   {
    "cat": "Sports",
@@ -356,7 +363,8 @@
    "kwEs": "Kobe Bryant homenaje",
    "hookEs": "Videos y recuerdos de Kobe Bryant son tendencia entre los fans de los Lakers.",
    "videos": [],
-   "origin": "x"
+   "origin": "x",
+   "kwX": "Kobe Bryant tribute"
   }
  ]
 }

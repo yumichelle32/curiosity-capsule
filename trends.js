@@ -19,7 +19,7 @@ function clean(data, today) {
     .map((t) => ({
       ...Object.fromEntries(['cat', ...FIELDS].map((k) => [k, t[k]])),
       // Spanish is optional: older files and failed translations fall back to English.
-      es: typeof t.es === 'string' ? t.es.slice(0, 120) : '', kwEs: typeof t.kwEs === 'string' ? t.kwEs.slice(0, 80) : '', hookEs: typeof t.hookEs === 'string' ? t.hookEs.slice(0, 240) : '',
+      es: typeof t.es === 'string' ? t.es.slice(0, 120) : '', kwEs: typeof t.kwEs === 'string' ? t.kwEs.slice(0, 80) : '', kwX: typeof t.kwX === 'string' ? t.kwX.slice(0, 120) : '', hookEs: typeof t.hookEs === 'string' ? t.hookEs.slice(0, 240) : '',
       videos: Array.isArray(t.videos) ? t.videos.filter((v) => typeof v === 'string' && VIDEO.test(v)).slice(0, 3) : [],
       origin: t.origin === 'x' ? 'x' : 'tiktok',
       hot: true,

@@ -145,7 +145,7 @@ Skip: politics, politicians, elections, government, wars, tragedies, deaths, dis
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"2-5 words naming this specific story, used to search both TikTok and X","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"Spanish TikTok search for the same trend: keep the tag, song or name as it is and add one or two Spanish words, for example \"boom clap sonido\" or \"eyetrend reto\"","source":"URL that shows it is trending on X"}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"2-5 words naming this specific story, for TikTok search","kwX":"what to type into X search to find posts about this exact story: the trending name plus 1-3 words that pin down the story and that most posts about it would contain (X only shows posts that contain every word), for example \"Jokic Lakers trade\"","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"Spanish TikTok search for the same trend: keep the tag, song or name as it is and add one or two Spanish words, for example \"boom clap sonido\" or \"eyetrend reto\"","source":"URL that shows it is trending on X"}]}
 \`\`\``;
 
 export function parseTopics(text) {
@@ -157,7 +157,7 @@ export function parseTopics(text) {
       FIELDS.every((f) => typeof t[f] === 'string' && t[f].trim() && t[f].length < 200))
     .slice(0, 15)
     .map((t) => ({ cat: t.cat, ...Object.fromEntries(FIELDS.map((f) => [f, t[f].trim()])), source: String(t.source || ''),
-      es: String(t.es || '').trim().slice(0, 120), kwEs: spanishSearch(t), hookEs: String(t.hookEs || '').trim().slice(0, 240),
+      es: String(t.es || '').trim().slice(0, 120), kwEs: spanishSearch(t), kwX: String(t.kwX || '').trim().slice(0, 120), hookEs: String(t.hookEs || '').trim().slice(0, 240),
       videos: (Array.isArray(t.videos) ? t.videos : []).map(cleanVideo).filter((v) => VIDEO.test(v)).slice(0, 5),
     }));
 }
