@@ -48,13 +48,19 @@ jobs:
           printf '%s' "${{ secrets.ASC_API_KEY_P8 }}" > "$RUNNER_TEMP/asc_key.p8"
           echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc_key.p8" >> "$GITHUB_ENV"
           node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios={ascAppId:process.env.ASC_APP_ID};require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
-      - name: Build
+      - name: Build iPhone app
+        if: inputs.platform != 'android'
         env:
           EXPO_ASC_KEY_ID: ${{ env.ASC_KEY_ID }}
           EXPO_ASC_ISSUER_ID: ${{ env.ASC_ISSUER_ID }}
           EXPO_APPLE_TEAM_ID: ${{ env.APPLE_TEAM_ID }}
           EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+        run: |
+          sudo apt-get install -y -qq expect > /dev/null
+          expect scripts/eas-build-ios.exp "${{ inputs.submit }}"
+      - name: Build Android app
+        if: inputs.platform != 'ios'
         run: >
-          eas build --platform ${{ inputs.platform }} --profile production
+          eas build --platform android --profile production
           --non-interactive --no-wait
           ${{ inputs.submit && '--auto-submit' || '' }}

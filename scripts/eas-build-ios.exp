@@ -1,0 +1,23 @@
+#!/usr/bin/expect -f
+# Runs `eas build` for iOS in interactive mode, so EAS can create the signing
+# certificate and provisioning profile itself (it refuses to in --non-interactive mode).
+# Apple sign-in happens with the App Store Connect API key from the environment,
+# never with a password. Every question EAS asks is answered with its default (Enter).
+# If it ever asks for an Apple ID or password, stop instead of guessing.
+set timeout 900
+set submit [lindex $argv 0]
+if {$submit eq "true"} {
+  spawn eas build --platform ios --profile production --no-wait --auto-submit
+} else {
+  spawn eas build --platform ios --profile production --no-wait
+}
+expect {
+  -re {Apple ID:} { puts "\n>>> EAS asked for an Apple ID; stopping."; exit 3 }
+  -re {[Pp]assword:} { puts "\n>>> EAS asked for a password; stopping."; exit 4 }
+  -re {›} { sleep 1; send "\r"; exp_continue }
+  -re {\(Y/n\)} { send "y\r"; exp_continue }
+  timeout { puts "\n>>> Timed out waiting for EAS."; exit 5 }
+  eof
+}
+set result [wait]
+exit [lindex $result 3]
