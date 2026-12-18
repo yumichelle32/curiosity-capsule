@@ -36,6 +36,7 @@ const STR = {
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
+    save: '♡ 收藏', saved: '♥ 已收藏', hide: '✕ 不想看', hiddenMsg: '好的，以后不会再出现这颗。', undo: '撤销', favs: '我的收藏', favsEmpty: '在扭蛋上点「♡ 收藏」，就会存在这里。点一下就能再去搜。', hiddenTitle: '不想看到的', hiddenHint: '点一下可以恢复。',
     language: '语言', reset: '重置今天的次数（测试版）', privacy: '隐私政策', support: '帮助与反馈',
     search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', xNote: '这是 X 上的热门，原帖在 X 上。', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
@@ -49,6 +50,7 @@ const STR = {
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
     search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', xNote: 'This is trending on X. See the original posts there.', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
+    save: '♡ Save', saved: '♥ Saved', hide: '✕ Not for me', hiddenMsg: "Got it. You won't get this one again.", undo: 'Undo', favs: 'Favorites', favsEmpty: 'Tap ♡ Save on a capsule to keep it here. Tap one to search it again.', hiddenTitle: 'Hidden capsules', hiddenHint: 'Tap one to bring it back.',
     language: 'Language', reset: "Reset today's twists (test version)", privacy: 'Privacy policy', support: 'Help & feedback',
   },
   es: {
@@ -61,6 +63,7 @@ const STR = {
     prefs: '¿Qué ves normalmente?', prefsHint: 'Toca una categoría para que no salga en tus cápsulas.',
     platform: 'Ver en', coll: 'Mi colección de cápsulas', collEmpty: 'Aquí aparecen los temas que abres.',
     search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', xNote: 'Esto es tendencia en X. Mira las publicaciones originales allí.', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
+    save: '♡ Guardar', saved: '♥ Guardado', hide: '✕ No me interesa', hiddenMsg: 'Entendido. No te saldrá otra vez.', undo: 'Deshacer', favs: 'Favoritos', favsEmpty: 'Toca ♡ Guardar en una cápsula para guardarla aquí. Toca una para buscarla otra vez.', hiddenTitle: 'Cápsulas ocultas', hiddenHint: 'Toca una para recuperarla.',
     language: 'Idioma', reset: 'Reiniciar giros de hoy (versión de prueba)', privacy: 'Política de privacidad', support: 'Ayuda y comentarios',
   },
 };
@@ -84,11 +87,13 @@ const dayKey = (d = new Date()) =>
 
 // Every video of every trending topic is its own gold capsule.
 // One gold capsule per trending topic; opening it plays the topic's best video if it has one.
+// One id per capsule, for favorites and hidden ones (trends and keywords alike).
+const idOf = (x) => x.key || 'kw:' + String(x.en || '').toLowerCase();
 const hotCapsules = (trends) => trends.map((t) => ({ ...t, key: 'topic:' + t.en.toLowerCase() }));
 
 
 const initial = (today) => ({
-  date: today, cur: null, count: 0, done: false, hist: [], seenHot: [], recent: [],
+  date: today, cur: null, count: 0, done: false, hist: [], seenHot: [], recent: [], favs: [], hidden: [],
   exclude: ['Food', 'Gaming', 'Beauty'], platform: 'tiktok', lang: null,
 });
 
@@ -108,6 +113,7 @@ function AppInner() {
   const shake = useRef(new Animated.Value(0)).current;
   const pop = useRef(new Animated.Value(1)).current;
   const [busy, setBusy] = useState(false);
+  const [undo, setUndo] = useState(null); // capsule just hidden, so it can be brought back
   const [trends, setTrends] = useState([]);
   const [pool, setPool] = useState([]);
   const lastRefresh = useRef(0);
@@ -160,10 +166,11 @@ function AppInner() {
   const hookOf = (x) => (S.lang === 'zh' ? x.hookZh : S.lang === 'es' ? x.hookEs : x.hookEn) || x.hookEn;
 
   const pick = (st, hotList) => {
-    const hot = hotList.filter((x) => !st.seenHot.includes(x.key));
+    const hidden = new Set((st.hidden || []).map((h) => h.id));
+    const hot = hotList.filter((x) => !st.seenHot.includes(x.key) && !hidden.has(idOf(x)));
     // Blind-box draws come from the server's keyword library; the built-in topics are only a fallback.
     const source = pool.length ? pool : TOPICS;
-    const allowed = source.filter((x) => !st.exclude.includes(x.cat));
+    const allowed = source.filter((x) => !st.exclude.includes(x.cat) && !hidden.has(idOf(x)));
     const unseen = allowed.filter((x) => !st.recent.includes(x.en));
     // Everything seen already: draw from the third that was seen longest ago.
     const oldest = [...allowed].sort((p, q) => st.recent.indexOf(q.en) - st.recent.indexOf(p.en))
@@ -178,7 +185,7 @@ function AppInner() {
 
   const twist = async () => {
     if (busy || S.count >= DAILY_LIMIT) return;
-    setBusy(true); setMsg('');
+    setBusy(true); setMsg(''); setUndo(null);
     let hotList = hotCapsules(trends);
     // All trending videos watched: ask the server for the newest list before picking.
     if (trends.length && !hotList.some((x) => !S.seenHot.includes(x.key)) && Date.now() - lastRefresh.current > 10 * 60 * 1000) {
@@ -252,6 +259,22 @@ function AppInner() {
     setMsg(L.openFail);
   };
 
+
+  // Favorites and hidden capsules are stored with everything needed to show or search them later.
+  const snap = (x) => ({ id: idOf(x), en: x.en, zh: x.zh, es: x.es, cat: x.cat, hot: !!x.hot, origin: x.origin,
+    kwEn: x.kwEn, kwEs: x.kwEs, kwX: x.kwX, hookEn: x.hookEn, hookEs: x.hookEs, hookZh: x.hookZh });
+  const isFav = (x) => (S.favs || []).some((f) => f.id === idOf(x));
+  const toggleFav = (x) => {
+    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+    update({ favs: isFav(x) ? S.favs.filter((f) => f.id !== idOf(x)) : [snap(x), ...(S.favs || [])].slice(0, 300) });
+  };
+  const hideIt = (x) => {
+    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+    update({ hidden: [snap(x), ...(S.hidden || []).filter((h) => h.id !== idOf(x))].slice(0, 500),
+      favs: (S.favs || []).filter((f) => f.id !== idOf(x)) });
+    setUndo(snap(x));
+  };
+  const unhide = (id) => { update({ hidden: (S.hidden || []).filter((h) => h.id !== id) }); setUndo(null); };
 
   const markDone = () => {
     if (S.done) return;
@@ -332,6 +355,22 @@ function AppInner() {
                   <Pressable onPress={() => openIt(t, PLATFORMS.x)} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.onX}</Text></Pressable>
                 </>
               )}
+              <View style={[st.row, { marginTop: 4 }]}>
+                <Pressable onPress={() => toggleFav(t)} style={[btn, { flex: 1, marginTop: 0 }]} accessibilityRole="button">
+                  <Text style={[st.btnT, { color: C.ink, fontSize: 15 }]}>{isFav(t) ? L.saved : L.save}</Text>
+                </Pressable>
+                <Pressable onPress={() => hideIt(t)} style={[btn, { flex: 1, marginTop: 0 }]} accessibilityRole="button">
+                  <Text style={[st.btnT, { color: C.ink, fontSize: 15 }]}>{L.hide}</Text>
+                </Pressable>
+              </View>
+              {undo && undo.id === idOf(t) && (
+                <View style={[st.row, { marginTop: 10, alignItems: 'center', justifyContent: 'space-between' }]}>
+                  <Text style={[st.small, { color: C.ink, flex: 1 }]}>{L.hiddenMsg}</Text>
+                  <Pressable onPress={() => unhide(undo.id)} hitSlop={8} accessibilityRole="button">
+                    <Text style={[st.small, { color: C.ink, fontWeight: '800', textDecorationLine: 'underline' }]}>{L.undo}</Text>
+                  </Pressable>
+                </View>
+              )}
               <Pressable onPress={() => twist()} disabled={left <= 0 || busy} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}>
                 <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.again(left)}</Text>
               </Pressable>
@@ -379,6 +418,36 @@ function AppInner() {
               );
             })}
           </View>
+          {(S.hidden || []).length > 0 && (
+            <>
+              <Text style={[st.h3, { color: C.ink, marginTop: 16 }]}>{L.hiddenTitle}</Text>
+              <Text style={[st.small, { color: C.soft, marginBottom: 8 }]}>{L.hiddenHint}</Text>
+              <View style={st.chips}>
+                {S.hidden.map((h) => (
+                  <Pressable key={h.id} onPress={() => unhide(h.id)} style={[st.chip, { borderColor: C.line }]}>
+                    <Text style={[st.chipT, { color: C.ink, textDecorationLine: 'line-through' }]}>{nameOf(h)}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            </>
+          )}
+        </View>
+
+        <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.favs}</Text>
+        {(S.favs || []).length === 0 && <Text style={[st.small, { color: C.soft }]}>{L.favsEmpty}</Text>}
+        <View style={st.grid}>
+          {(S.favs || []).map((f) => (
+            <Pressable key={f.id} onPress={() => openIt(f)} style={[st.cap, { backgroundColor: C.card, borderColor: C.line }]} accessibilityRole="button">
+              <View style={[st.dot, { borderColor: C.line, backgroundColor: f.hot ? GOLD : CATS[f.cat]?.color || '#999' }]} />
+              <View style={{ flex: 1 }}>
+                <Text style={[st.capT, { color: C.ink }]}>{nameOf(f)}</Text>
+                <Text style={[st.small, { color: C.soft }]}>{L.search}: {P.kw(withQ(f, P))}</Text>
+              </View>
+              <Pressable onPress={() => toggleFav(f)} hitSlop={10} accessibilityRole="button" accessibilityLabel={L.saved}>
+                <Text style={{ fontSize: 22, color: '#e8322b' }}>♥</Text>
+              </Pressable>
+            </Pressable>
+          ))}
         </View>
 
         <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.coll}</Text>
