@@ -16,7 +16,8 @@ const KEY = 'capsule-state-v3';
 const DAILY_LIMIT = 10;
 
 // Languages the app speaks. Tap the button in the top corner to switch.
-const LANGS = [{ k: 'en', short: 'EN', name: 'English' }, { k: 'zh', short: '中', name: '中文' }, { k: 'es', short: 'ES', name: 'Español' }];
+// Chinese is paused for now; its text stays in STR so it can come back by adding it here.
+const LANGS = [{ k: 'en', short: 'EN', name: 'English' }, { k: 'es', short: 'ES', name: 'Español' }];
 
 const STR = {
   zh: {
@@ -112,9 +113,9 @@ function AppInner() {
         if (raw) st = { ...st, ...JSON.parse(raw) };
       } catch (e) {}
       if (st.date !== today) st = { ...st, date: today, cur: null, count: 0, done: false };
-      if (!st.lang) {
+      if (!LANGS.some((l) => l.k === st.lang)) {
         const loc = Intl.DateTimeFormat().resolvedOptions().locale || 'en';
-        st.lang = loc.startsWith('zh') ? 'zh' : loc.startsWith('es') ? 'es' : 'en';
+        st.lang = loc.startsWith('es') ? 'es' : 'en';
       }
       if (!PLATFORMS[st.platform]) st.platform = 'tiktok';
       if (st.cur) drop.setValue(1);
