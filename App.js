@@ -15,6 +15,9 @@ import { loadTrends, loadKeywords, GOLD } from './trends';
 const KEY = 'capsule-state-v3';
 const DAILY_LIMIT = 10;
 
+// Privacy policy and help pages (GitHub Pages, from the docs folder).
+const SITE = 'https://yumichelle32.github.io/curiosity-capsule/';
+
 // Languages the app speaks. Tap the button in the top corner to switch.
 // Chinese is paused for now; its text stays in STR so it can come back by adding it here.
 const LANGS = [{ k: 'en', short: 'EN', name: 'English' }, { k: 'es', short: 'ES', name: 'Español' }];
@@ -29,7 +32,7 @@ const STR = {
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
-    language: '语言', reset: '重置今天的次数（测试用）',
+    language: '语言', privacy: '隐私政策', support: '帮助与反馈',
     search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
@@ -42,7 +45,7 @@ const STR = {
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
     search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
-    language: 'Language', reset: "Reset today's twists (test)",
+    language: 'Language', privacy: 'Privacy policy', support: 'Help & feedback',
   },
   es: {
     title: 'Cápsula de curiosidad', sub: 'Gira la máquina. Descubre algo que tu feed nunca te mostraría.',
@@ -54,7 +57,7 @@ const STR = {
     prefs: '¿Qué ves normalmente?', prefsHint: 'Toca una categoría para que no salga en tus cápsulas.',
     platform: 'Ver en', coll: 'Mi colección de cápsulas', collEmpty: 'Aquí aparecen los temas que abres.',
     search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
-    language: 'Idioma', reset: 'Reiniciar giros de hoy (prueba)',
+    language: 'Idioma', privacy: 'Política de privacidad', support: 'Ayuda y comentarios',
   },
 };
 
@@ -348,11 +351,6 @@ function AppInner() {
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
         </Animated.View>
 
-        {/* TEMPORARY for testing: resets today's twist count. Remove before release. */}
-        <Pressable onPress={() => update({ count: 0 })} style={[btn, { marginTop: 14, borderStyle: 'dashed' }]} accessibilityRole="button">
-          <Text style={[st.btnT, { color: C.ink }]}>{L.reset}</Text>
-        </Pressable>
-
         <View style={[box, { marginTop: 18 }]}>
           <Text style={[st.h3, { color: C.ink }]}>{L.language}</Text>
           <View style={[st.chips, { marginBottom: 16 }]}>
@@ -400,6 +398,15 @@ function AppInner() {
             </View>
           ))}
         </View>
+
+        <View style={st.footer}>
+          <Pressable onPress={() => Linking.openURL(SITE + 'privacy.html')} accessibilityRole="link" hitSlop={8}>
+            <Text style={[st.small, { color: C.soft, textDecorationLine: 'underline' }]}>{L.privacy}</Text>
+          </Pressable>
+          <Pressable onPress={() => Linking.openURL(SITE + 'support.html')} accessibilityRole="link" hitSlop={8}>
+            <Text style={[st.small, { color: C.soft, textDecorationLine: 'underline' }]}>{L.support}</Text>
+          </Pressable>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -410,6 +417,7 @@ export default function App() {
 }
 
 const st = StyleSheet.create({
+  footer: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 32 },
   wrap: { padding: 16, paddingBottom: 48, width: '100%', maxWidth: 560, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   h1: { fontSize: 32, fontWeight: '800', letterSpacing: -0.5, lineHeight: 36 },
