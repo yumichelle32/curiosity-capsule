@@ -82,8 +82,6 @@ const PROMPT = `Today is ${today}. You pick "trending today" capsules for Curios
 
 Use web search to find what is genuinely trending on TikTok in the United States in the last 48 hours: viral trends, sounds, challenges, memes, hashtags, creators' formats. Good sources are TikTok's own public trend pages (for example TikTok Creative Center trending hashtags) and recent news or culture coverage of TikTok trends. Check that each pick is actually recent.
 
-For each pick, also search for the most-viewed TikTok videos of it (for example search "site:tiktok.com <trend>") and collect up to 5 links to specific videos, in the form https://www.tiktok.com/@username/video/1234567890123456789. Only use links you actually saw in search results. Never make up or guess a link; leave the list empty if you found none.
-
 Search words matter most: the app opens TikTok search with kwEn, so it must be the real tag or phrase creators use (for example "snowfuntrend", not "AI snow trampoline crash"). If your sources don't show the real tag or phrase, skip that trend. Describe only what the sources say the videos show; don't add details.
 
 Pick the 15 best, covering different kinds of things (not 15 dances). A good pick is fun or interesting to explore by searching it on TikTok, and makes sense to someone who has never seen it.
@@ -91,7 +89,7 @@ Skip: tragedies, violence, crime, disasters, anything sexual, drugs, dangerous c
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what the videos actually show, using only what your sources say","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"Spanish TikTok search for the same trend: keep the tag, song or name as it is and add one or two Spanish words, for example \"boom clap sonido\" or \"eyetrend reto\"","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what the videos actually show, using only what your sources say","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"Spanish TikTok search for the same trend: keep the tag, song or name as it is and add one or two Spanish words, for example \"boom clap sonido\" or \"eyetrend reto\"","source":"URL that shows it is trending"}]}
 \`\`\``;
 
 // Prints what each call used and roughly cost, at Claude Sonnet 5.5 list prices
@@ -165,10 +163,9 @@ export function parseTopics(text) {
 async function main() {
   if (!API_KEY) throw new Error('Set ANTHROPIC_API_KEY, or FOUNDRY_API_KEY and FOUNDRY_RESOURCE');
   if (FOUNDRY && !process.env.FOUNDRY_RESOURCE) throw new Error('Set FOUNDRY_RESOURCE (your Azure resource name)');
-  const topics = parseTopics(await callClaude());
-  const stats = { live: 0, dead: 0, unchecked: 0 };
-  for (const t of topics) t.videos = (await keepLiveVideos(t.videos, stats)).slice(0, 3);
-  console.log('Video links checked:', stats);
+  const topics = parseTopics(await callClaude(PROMPT, 12));
+  // No video links any more: the app always opens a TikTok search, which works reliably.
+  for (const t of topics) t.videos = [];
   for (const t of topics) t.origin = 'tiktok';
   try {
     const xTopics = parseTopics(await callClaude(X_PROMPT(), 10)).slice(0, 10);

@@ -224,24 +224,12 @@ function AppInner() {
   // A platform saved by an older version (e.g. Douyin) falls back to TikTok.
   const P = PLATFORMS[S.platform] || PLATFORMS.tiktok;
 
-  // Trending capsules can carry links to real top videos; those open straight in the TikTok app.
-  const openVideo = async (x) => {
-    const url = x.videos[0];
-    const id = (url.match(/\/video\/(\d+)/) || [])[1];
-    // Straight into the TikTok app on that video; the web page is only the fallback.
-    const urls = Platform.OS === 'web' || !id ? [url] : [`snssdk1233://aweme/detail/${id}`, url];
-    for (const u of urls) {
-      try { await Linking.openURL(u); return; } catch (e) {}
-    }
-    openIt(x);
-  };
-
   // Tapping anywhere on the capsule card does its main action.
   const go = () => {
     if (!t) return;
-    // Trending capsules open their video. TikTok sometimes ignores video links while it is open
-    // in the background, so the card also offers a search, which works in both cases.
-    if (t.videos?.length) openVideo(t); else openIt();
+    // Everything opens as a search: TikTok often ignores links to a single video
+    // while it is open in the background, but search links always work.
+    openIt();
     markDone();
   };
 
@@ -330,14 +318,7 @@ function AppInner() {
               {t.likes > 0 && <Text style={[st.small, { color: C.soft }]}>♥ {t.likes >= 1000 ? (t.likes / 1000).toFixed(1) + 'k' : t.likes}{t.author ? ` · @${t.author}` : ''}</Text>}
               <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(withQ(t))}</Text>
               </Pressable>
-              {t.videos?.length ? (
-                <>
-                  <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.video}</Text></Pressable>
-                  <Pressable onPress={() => openIt()} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.more(P.name)}</Text></Pressable>
-                </>
-              ) : (
-                <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
-              )}
+              <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
               {/* A trend from X can also be seen where it started. */}
               {t.origin === 'x' && S.platform !== 'x' && (
                 <Pressable onPress={() => openIt(t, PLATFORMS.x)} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.onX}</Text></Pressable>
