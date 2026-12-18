@@ -125,6 +125,7 @@ function AppInner() {
   const [busy, setBusy] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showBad, setShowBad] = useState(false);
+  const [showGold, setShowGold] = useState(false);
   const [undo, setUndo] = useState(null);
   const [askHide, setAskHide] = useState(null); // capsule waiting for "never again" confirmation // capsule just hidden, so it can be brought back
   const [trends, setTrends] = useState([]);
@@ -436,33 +437,33 @@ function AppInner() {
           </Pressable>
         )}
 
-        {/* Golden eggs: one compact strip; only filled eggs are drawn, scrolling sideways. */}
-        <View style={[box, st.strip, { marginTop: 26 }]}>
-          <View style={st.stripHead}>
-            <GoldEgg size={24} line={C.line} />
-            <Text style={[st.h3, { color: C.ink, flex: 1, marginBottom: 0 }]}>{L.favs}</Text>
-            <Text style={[st.small, { color: C.soft, fontWeight: '700' }]}>{(S.favs || []).length}/{MAX_GOLD}</Text>
+        {/* Golden eggs: only once there is one, folded like the bad eggs until tapped. */}
+        {(S.favs || []).length > 0 && (
+          <View style={[box, st.strip, { marginTop: 26 }]}>
+            <Pressable onPress={() => setShowGold(!showGold)} style={st.stripHead} accessibilityRole="button">
+              <GoldEgg size={24} />
+              <Text style={[st.h3, { color: C.ink, flex: 1, marginBottom: 0 }]}>{L.favs}</Text>
+              <Text style={[st.small, { color: C.soft, fontWeight: '700' }]}>{S.favs.length}/{MAX_GOLD} {showGold ? '▲' : '▼'}</Text>
+            </Pressable>
+            {showGold && (
+              <>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.stripRow}>
+                  {S.favs.map((f) => (
+                    <Pressable key={f.id} onPress={() => openIt(f)} onLongPress={() => toggleFav(f)} style={st.egg} accessibilityRole="button" accessibilityLabel={nameOf(f)}>
+                      <GoldEgg size={40} />
+                      <Text numberOfLines={1} style={[st.eggT, { color: C.ink }]}>{nameOf(f)}</Text>
+                    </Pressable>
+                  ))}
+                </ScrollView>
+                <Text style={[st.small, { color: C.soft, fontSize: 12 }]}>{L.favsHint}</Text>
+              </>
+            )}
           </View>
-          {(S.favs || []).length === 0 ? (
-            <Text style={[st.small, { color: C.soft, marginTop: 6 }]}>{L.favsEmpty}</Text>
-          ) : (
-            <>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.stripRow}>
-                {S.favs.map((f) => (
-                  <Pressable key={f.id} onPress={() => openIt(f)} onLongPress={() => toggleFav(f)} style={st.egg} accessibilityRole="button" accessibilityLabel={nameOf(f)}>
-                    <GoldEgg size={40} line={C.line} />
-                    <Text numberOfLines={1} style={[st.eggT, { color: C.ink }]}>{nameOf(f)}</Text>
-                  </Pressable>
-                ))}
-              </ScrollView>
-              <Text style={[st.small, { color: C.soft, fontSize: 12 }]}>{L.favsHint}</Text>
-            </>
-          )}
-        </View>
+        )}
 
         {/* Bad eggs: only once there is one, and folded until tapped. */}
         {(S.hidden || []).length > 0 && (
-          <View style={[box, st.strip, { marginTop: 12 }]}>
+          <View style={[box, st.strip, { marginTop: (S.favs || []).length ? 12 : 26 }]}>
             <Pressable onPress={() => setShowBad(!showBad)} style={st.stripHead} accessibilityRole="button">
               <BadEgg size={24} color="#9aa0b5" line={C.line} />
               <Text style={[st.h3, { color: C.ink, flex: 1, marginBottom: 0 }]}>{L.hiddenTitle}</Text>
