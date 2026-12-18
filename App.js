@@ -9,6 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import Machine from './Machine';
+import BadEgg from './BadEgg';
 import { CATS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
 
@@ -37,7 +38,7 @@ const STR = {
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '你平时常刷什么？', prefsHint: '点掉你平时已经刷很多的类别，扭蛋就会带你去看别的东西。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
-    save: '♡ 收藏', saved: '♥ 已收藏', hide: '✕ 讨厌', hideAsk: '只用在你真的很讨厌的东西上。它会消失 3 个月，之后偶尔还会再出现。确定吗？', hideYes: '确定，先藏起来', cancel: '取消', hideFull: (n) => `已经删了 ${n} 颗。要删新的，先在下面恢复一颗。`, hiddenMsg: '好的，这颗 3 个月内不会再出现。', undo: '撤销', favs: '我的收藏', favsEmpty: '在扭蛋上点「♡ 收藏」，就会存在这里。点一下就能再去搜。', hiddenTitle: '暂时藏起来的', hiddenHint: '3 个月后会自动回来，点一下可以马上恢复。',
+    save: '♡ 收藏', saved: '♥ 已收藏', hide: '✕ 讨厌，放进坏蛋', hideAsk: '只用在你真的很讨厌的东西上。它会消失 3 个月，之后偶尔还会再出现。确定吗？', hideYes: '确定，放进坏蛋', cancel: '取消', hideFull: (n) => `${n} 颗坏蛋已经放满了。先在下面恢复一颗，才能放新的。`, hiddenMsg: '已放进坏蛋，3 个月内不会再出现。', undo: '撤销', favs: '我的收藏', favsEmpty: '在扭蛋上点「♡ 收藏」，就会存在这里。点一下就能再去搜。', hiddenTitle: '坏蛋', hiddenHint: '讨厌的扭蛋会变成坏蛋，最多放 20 颗。3 个月后会自动变回好蛋，点一颗可以马上恢复。',
     language: '语言', reset: '重置今天的次数（测试版）', privacy: '隐私政策', support: '帮助与反馈',
     search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', xNote: '这是 X 上的热门，原帖在 X 上。', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
@@ -51,7 +52,7 @@ const STR = {
     prefs: 'What do you already watch?', prefsHint: 'Turn off what you already watch a lot, so your capsules take you somewhere new.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
     search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', xNote: 'This is trending on X. See the original posts there.', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
-    save: '♡ Save', saved: '♥ Saved', hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, hide it', cancel: 'Cancel', hideFull: (n) => `You've already removed ${n}. Bring one back below to remove another.`, hiddenMsg: "Got it. You won't see this one for 3 months.", undo: 'Undo', favs: 'Favorites', favsEmpty: 'Tap ♡ Save on a capsule to keep it here. Tap one to search it again.', hiddenTitle: 'Hidden for now', hiddenHint: 'They come back after 3 months. Tap one to bring it back now.',
+    save: '♡ Save', saved: '♥ Saved', hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, make it a bad egg', cancel: 'Cancel', hideFull: (n) => `All ${n} bad egg spots are full. Bring one back below to add another.`, hiddenMsg: "Into the bad eggs. You won't see it for 3 months.", undo: 'Undo', favs: 'Favorites', favsEmpty: 'Tap ♡ Save on a capsule to keep it here. Tap one to search it again.', hiddenTitle: 'Bad eggs', hiddenHint: 'Capsules you hate turn into bad eggs, up to 20. After 3 months they turn good again. Tap one to bring it back now.',
     language: 'Language', reset: "Reset today's twists (test version)", privacy: 'Privacy policy', support: 'Help & feedback',
   },
   es: {
@@ -64,7 +65,7 @@ const STR = {
     prefs: '¿Qué ves normalmente?', prefsHint: 'Desactiva lo que ya ves mucho, para que tus cápsulas te lleven a algo nuevo.',
     platform: 'Ver en', coll: 'Mi colección de cápsulas', collEmpty: 'Aquí aparecen los temas que abres.',
     search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', xNote: 'Esto es tendencia en X. Mira las publicaciones originales allí.', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
-    save: '♡ Guardar', saved: '♥ Guardado', hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, ocúltalo', cancel: 'Cancelar', hideFull: (n) => `Ya quitaste ${n}. Recupera una abajo para quitar otra.`, hiddenMsg: 'Entendido. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Favoritos', favsEmpty: 'Toca ♡ Guardar en una cápsula para guardarla aquí. Toca una para buscarla otra vez.', hiddenTitle: 'Ocultas por ahora', hiddenHint: 'Vuelven a los 3 meses. Toca una para recuperarla ya.',
+    save: '♡ Guardar', saved: '♥ Guardado', hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, rómpela', cancel: 'Cancelar', hideFull: (n) => `Los ${n} espacios de cápsulas rotas están llenos. Recupera una abajo para romper otra.`, hiddenMsg: 'A las cápsulas rotas. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Favoritos', favsEmpty: 'Toca ♡ Guardar en una cápsula para guardarla aquí. Toca una para buscarla otra vez.', hiddenTitle: 'Cápsulas rotas', hiddenHint: 'Las cápsulas que odias se rompen, hasta 20. A los 3 meses vuelven a estar bien. Toca una para recuperarla ya.',
     language: 'Idioma', reset: 'Reiniciar giros de hoy (versión de prueba)', privacy: 'Política de privacidad', support: 'Ayuda y comentarios',
   },
 };
@@ -445,19 +446,18 @@ function AppInner() {
               );
             })}
           </View>
-          {(S.hidden || []).length > 0 && (
-            <>
-              <Text style={[st.h3, { color: C.ink, marginTop: 16 }]}>{L.hiddenTitle}</Text>
-              <Text style={[st.small, { color: C.soft, marginBottom: 8 }]}>{L.hiddenHint}</Text>
-              <View style={st.chips}>
-                {S.hidden.map((h) => (
-                  <Pressable key={h.id} onPress={() => unhide(h.id)} style={[st.chip, { borderColor: C.line }]}>
-                    <Text style={[st.chipT, { color: C.ink, textDecorationLine: 'line-through' }]}>{nameOf(h)}</Text>
-                  </Pressable>
-                ))}
-              </View>
-            </>
-          )}
+          <Text style={[st.h3, { color: C.ink, marginTop: 16 }]}>{L.hiddenTitle} {(S.hidden || []).length}/{MAX_HIDDEN}</Text>
+          <Text style={[st.small, { color: C.soft, marginBottom: 8 }]}>{L.hiddenHint}</Text>
+          <View style={st.eggs}>
+            {Array.from({ length: MAX_HIDDEN }, (_, i) => (S.hidden || [])[i]).map((h, i) => h ? (
+              <Pressable key={h.id} onPress={() => unhide(h.id)} style={st.egg} accessibilityRole="button" accessibilityLabel={nameOf(h)}>
+                <BadEgg size={44} color={h.hot ? GOLD : CATS[h.cat]?.color || '#999'} line={C.line} />
+                <Text numberOfLines={1} style={[st.eggT, { color: C.ink }]}>{nameOf(h)}</Text>
+              </Pressable>
+            ) : (
+              <View key={'empty' + i} style={st.egg}><BadEgg size={44} line={C.line} /></View>
+            ))}
+          </View>
         </View>
 
         <Text style={[st.h3, { color: C.ink, marginTop: 26 }]}>{L.favs}</Text>
@@ -509,6 +509,9 @@ export default function App() {
 }
 
 const st = StyleSheet.create({
+  eggs: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
+  egg: { width: 58, alignItems: 'center' },
+  eggT: { fontSize: 10, fontWeight: '600', width: 56, textAlign: 'center' },
   footer: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 32 },
   wrap: { padding: 16, paddingBottom: 48, width: '100%', maxWidth: 560, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
