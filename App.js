@@ -163,8 +163,8 @@ function AppInner() {
     const oldest = [...allowed].sort((p, q) => st.recent.indexOf(q.en) - st.recent.indexOf(p.en))
       .slice(0, Math.max(1, Math.ceil(allowed.length / 3)));
     const base = unseen.length ? unseen : oldest;
-    // About 6 in 10 twists are trending videos, 4 in 10 are explore keywords.
-    const useHot = hot.length && (Math.random() < 0.6 || !base.length);
+    // About 8 in 10 twists are trending, 2 in 10 are explore keywords.
+    const useHot = hot.length && (Math.random() < 0.8 || !base.length);
     const bag = useHot ? hot : base;
     if (!bag.length) return null;
     return bag[Math.floor(Math.random() * bag.length)];
