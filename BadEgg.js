@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import Svg, { Circle, Defs, G, LinearGradient, Path, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Stop } from 'react-native-svg';
 
 const INK = '#1b1f3b';
 
@@ -42,24 +42,37 @@ function BadEgg({ size = 48, color, line = INK, whole = false }) {
 
 export default memo(BadEgg);
 
-// A "golden egg": a real egg shape in shiny gold, with a highlight and two sparkles.
+// A "golden egg": a real egg shape in polished metallic gold (radial shine, darker rim,
+// a reflected band near the bottom) with sparkles.
 const EGG = 'M24 5 C32.5 5 39 17.5 39 28.5 C39 38 32.5 44 24 44 C15.5 44 9 38 9 28.5 C9 17.5 15.5 5 24 5 Z';
-const star = (x, y, r) => `M${x} ${y - r} L${x + r * 0.3} ${y - r * 0.3} L${x + r} ${y} L${x + r * 0.3} ${y + r * 0.3} L${x} ${y + r} L${x - r * 0.3} ${y + r * 0.3} L${x - r} ${y} L${x - r * 0.3} ${y - r * 0.3} Z`;
-export const GoldEgg = memo(function GoldEgg({ size = 48, line = INK }) {
+const star = (x, y, r) => `M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`;
+export const GoldEgg = memo(function GoldEgg({ size = 48 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48">
       <Defs>
-        <LinearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor="#fff3b0" />
-          <Stop offset="0.45" stopColor="#ffc928" />
-          <Stop offset="1" stopColor="#d98e00" />
+        <RadialGradient id="goldBody" cx="0.36" cy="0.34" r="0.75" fx="0.36" fy="0.34">
+          <Stop offset="0" stopColor="#fffbe0" />
+          <Stop offset="0.18" stopColor="#ffe46b" />
+          <Stop offset="0.45" stopColor="#f6b80c" />
+          <Stop offset="0.75" stopColor="#c47f00" />
+          <Stop offset="1" stopColor="#7d4a00" />
+        </RadialGradient>
+        <LinearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor="#7d4a00" stopOpacity="0" />
+          <Stop offset="0.6" stopColor="#7d4a00" stopOpacity="0.35" />
+          <Stop offset="0.8" stopColor="#ffd84d" stopOpacity="0.55" />
+          <Stop offset="1" stopColor="#7d4a00" stopOpacity="0" />
         </LinearGradient>
       </Defs>
-      <Path d={EGG} fill="url(#gold)" stroke={line} strokeWidth={2} />
-      <Path d="M16 16 C17.5 12 20 10 22 9.5" fill="none" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.9} />
-      <Path d="M14.5 22 L14.5 25" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.7} />
-      <Path d={star(37, 9, 5)} fill="#fff" stroke={line} strokeWidth={1} strokeLinejoin="round" />
-      <Path d={star(41, 19, 3)} fill="#fff" stroke={line} strokeWidth={0.8} strokeLinejoin="round" />
+      <Path d={EGG} fill="url(#goldBody)" />
+      <Path d={EGG} fill="url(#goldBand)" />
+      <Path d={EGG} fill="none" stroke="#6b3f00" strokeWidth={1.6} />
+      <Path d="M14.5 20 C15 14 18.5 9.5 22.5 8.2" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" opacity={0.95} />
+      <Ellipse cx={15.6} cy={25.5} rx={1.4} ry={2.2} fill="#fff" opacity={0.8} />
+      <Path d="M31 39 C34 37 36 34 36.6 30.5" fill="none" stroke="#ffe680" strokeWidth={1.6} strokeLinecap="round" opacity={0.9} />
+      <Path d={star(36, 10, 6)} fill="#fff" stroke="#e0a000" strokeWidth={0.6} />
+      <Path d={star(42, 20, 3.2)} fill="#fff8c4" stroke="#e0a000" strokeWidth={0.5} />
+      <Path d={star(8, 9, 2.6)} fill="#fff8c4" stroke="#e0a000" strokeWidth={0.5} />
     </Svg>
   );
 });
