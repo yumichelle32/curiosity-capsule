@@ -11,11 +11,15 @@ import * as Haptics from 'expo-haptics';
 import Machine from './Machine';
 import BadEgg, { GoldEgg } from './BadEgg';
 import EggFx from './EggFx';
+import ShareCard from './ShareCard';
+import { captureRef } from 'react-native-view-shot';
+import * as Sharing from 'expo-sharing';
 import { CATS, GROUPS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
 
 const KEY = 'capsule-state-v3';
 const DAILY_LIMIT = 10;
+const MAX_BONUS = 5; // each day in a row adds one bonus twist, up to this many
 const HIDE_DAYS = 90; // a capsule someone hates stays away this long, then can come back
 
 // Test builds (TestFlight "beta" profile and the phone preview) get a reset button.
@@ -32,28 +36,32 @@ const LANGS = [{ k: 'en', short: 'EN', name: 'English' }, { k: 'es', short: 'ES'
 const STR = {
   zh: {
     title: '每日兴趣盲盒', sub: '拧一下，开出一个你平时刷不到的东西。',
-    streak: '连续天数', opened: '已开话题', closed: '今天的盲盒还没开',
+    streak: '连续来了几天', opened: '已开话题', closed: '今天的盲盒还没开',
     closedHint: '点一下扭蛋机，看看开出什么。', twist: '拧一下',
     open: (p) => `打开${p}搜索 →`, video: '▶ 在 TikTok 看这个视频', more: (p) => `在${p}搜这个话题`,
-    again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: `今天的 ${DAILY_LIMIT} 次用完了，明天再来。`,
+    again: (n) => `再拧一个（今天还剩 ${n} 次）`, limit: (n) => `今天的 ${n} 次用完了，明天再来，连续来还有额外的扭蛋。`,
     tipBefore: '看两三个视频就行，算法会记住你开始对它感兴趣了。', tipAfter: '不错！再拧一个试试。',
     prefs: '跳过你常看的（可选）', prefsHint: '大部分扭蛋是热门。这里只影响探索类扭蛋：点掉你已经刷很多的类别。', settings: '设置',
     platform: '去哪里看', coll: '今天开过的', collEmpty: '',
     save: '★ 放进金蛋', saved: '★ 已放金蛋', goldFull: (n) => `${n} 颗金蛋已经放满了。先在下面长按一颗拿出来，才能放新的。`, hide: '✕ 讨厌，放进坏蛋', hideAsk: '只用在你真的很讨厌的东西上。它会消失 3 个月，之后偶尔还会再出现。确定吗？', hideYes: '确定，放进坏蛋', cancel: '取消', hideFull: (n) => `${n} 颗坏蛋已经放满了。先在下面恢复一颗，才能放新的。`, hiddenMsg: '已放进坏蛋，3 个月内不会再出现。', undo: '撤销', favs: '金蛋', favsEmpty: '在特别喜欢的扭蛋上点「★ 放进金蛋」，最多 10 颗。', favsHint: '点一下再去搜 · 长按拿出来', hiddenTitle: '坏蛋', hiddenHint: '讨厌的扭蛋会变成坏蛋，最多放 20 颗。3 个月后会自动变回好蛋，点一颗可以马上恢复。',
+    welcome: (n, b, max) => n <= 1 ? '欢迎回来！明天再来，就能多拿 1 次扭蛋。' : `连续第 ${n} 天！今天多送你 ${b} 次扭蛋 🎁${max ? ' 已经是最多的奖励了，继续保持！' : ' 明天再来还会更多。'}`,
+    rareTitle: 'Bravo！', rareSub: '抽到大热门了！', rareBadge: '★ 大热门', share: '分享', shareFooter: '你会扭到什么？ · Curiosity Capsule', shareFail: '没能生成图片，再试一次。',
     language: '语言', reset: '重置今天的次数（测试版）', privacy: '隐私政策', support: '帮助与反馈',
     search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', xNote: '这是 X 上的热门，原帖在 X 上。', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
     title: 'Daily curiosity capsule', sub: 'Twist it. Get something your feed would never show you.',
-    streak: 'Day streak', opened: 'Topics opened', closed: "Today's capsule is still closed",
+    streak: 'Days in a row', opened: 'Topics opened', closed: "Today's capsule is still closed",
     closedHint: 'Tap the machine and see what comes out.', twist: 'Twist it',
     open: (p) => `Search on ${p} →`, video: '▶ Watch it on TikTok', more: (p) => `Search it on ${p}`,
-    again: (n) => `Twist another (${n} left today)`, limit: `You've used all ${DAILY_LIMIT} twists today. Come back tomorrow.`,
+    again: (n) => `Twist another (${n} left today)`, limit: (n) => `You've used all ${n} twists today. Come back tomorrow for more, and keep your streak for bonus twists.`,
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'Skip what you already watch (optional)', prefsHint: 'Most capsules are trending. This only changes the explore ones: turn off a group you already see all the time.', settings: 'Settings',
     platform: 'Watch on', coll: 'Opened today', collEmpty: '',
     search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', xNote: 'This is trending on X. See the original posts there.', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
     save: '★ Golden egg', saved: '★ Golden!', goldFull: (n) => `All ${n} golden spots are full. Long-press one below to free a spot.`, hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, make it a bad egg', cancel: 'Cancel', hideFull: (n) => `All ${n} bad egg spots are full. Bring one back below to add another.`, hiddenMsg: "Into the bad eggs. You won't see it for 3 months.", undo: 'Undo', favs: 'Golden eggs', favsEmpty: 'Tap ★ Golden egg on a capsule you love. Up to 10.', favsHint: 'Tap to search again · hold to take out', hiddenTitle: 'Bad eggs', hiddenHint: 'Capsules you hate turn into bad eggs, up to 20. After 3 months they turn good again. Tap one to bring it back now.',
+    welcome: (n, b, max) => n <= 1 ? 'Welcome! Come back tomorrow for a bonus twist.' : `Day ${n} in a row! +${b} bonus twist${b > 1 ? 's' : ''} today 🎁${max ? ' That is the max bonus. Keep it going!' : ' Come back tomorrow for even more.'}`,
+    rareTitle: 'Bravo!', rareSub: 'You got a big trend!', rareBadge: '★ Big trend', share: 'Share', shareFooter: 'What will you get? · Curiosity Capsule', shareFail: "Couldn't make the picture. Try again.",
     language: 'Language', reset: "Reset today's twists (test version)", privacy: 'Privacy policy', support: 'Help & feedback',
   },
   es: {
@@ -61,12 +69,14 @@ const STR = {
     streak: 'Días seguidos', opened: 'Temas abiertos', closed: 'La cápsula de hoy sigue cerrada',
     closedHint: 'Toca la máquina y mira qué sale.', twist: 'Girar',
     open: (p) => `Buscar en ${p} →`, video: '▶ Verlo en TikTok', more: (p) => `Buscarlo en ${p}`,
-    again: (n) => `Girar otra (quedan ${n} hoy)`, limit: `Ya usaste tus ${DAILY_LIMIT} giros de hoy. Vuelve mañana.`,
+    again: (n) => `Girar otra (quedan ${n} hoy)`, limit: (n) => `Ya usaste tus ${n} giros de hoy. Vuelve mañana y sigue tu racha para ganar giros extra.`,
     tipBefore: 'Con dos o tres videos basta. El algoritmo notará que te interesa.', tipAfter: '¡Bien! Gira otra.',
     prefs: 'Omite lo que ya ves (opcional)', prefsHint: 'La mayoría de las cápsulas son tendencias. Esto solo cambia las de explorar: desactiva un grupo que ya ves todo el tiempo.', settings: 'Ajustes',
     platform: 'Ver en', coll: 'Abiertas hoy', collEmpty: '',
     search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', xNote: 'Esto es tendencia en X. Mira las publicaciones originales allí.', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
     save: '★ Huevo de oro', saved: '★ ¡De oro!', goldFull: (n) => `Los ${n} huevos de oro están llenos. Mantén pulsado uno abajo para liberar un espacio.`, hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, rómpela', cancel: 'Cancelar', hideFull: (n) => `Los ${n} espacios de cápsulas rotas están llenos. Recupera una abajo para romper otra.`, hiddenMsg: 'A las cápsulas rotas. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Huevos de oro', favsEmpty: 'Toca ★ Huevo de oro en una cápsula que te encante. Hasta 10.', favsHint: 'Toca para buscar · mantén pulsado para sacar', hiddenTitle: 'Cápsulas rotas', hiddenHint: 'Las cápsulas que odias se rompen, hasta 20. A los 3 meses vuelven a estar bien. Toca una para recuperarla ya.',
+    welcome: (n, b, max) => n <= 1 ? '¡Bienvenido! Vuelve mañana y gana un giro extra.' : `¡Día ${n} seguido! +${b} giro${b > 1 ? 's' : ''} extra hoy 🎁${max ? ' Ya tienes el máximo. ¡Sigue así!' : ' Vuelve mañana y habrá más.'}`,
+    rareTitle: '¡Bravo!', rareSub: '¡Te salió una gran tendencia!', rareBadge: '★ Gran tendencia', share: 'Compartir', shareFooter: '¿Qué te saldrá a ti? · Curiosity Capsule', shareFail: 'No se pudo crear la imagen. Inténtalo otra vez.',
     language: 'Idioma', reset: 'Reiniciar giros de hoy (versión de prueba)', privacy: 'Política de privacidad', support: 'Ayuda y comentarios',
   },
 };
@@ -114,10 +124,12 @@ function AppInner() {
   const drop = useRef(new Animated.Value(0)).current;
   const cardIn = useRef(new Animated.Value(1)).current;
   const fxP = useRef(new Animated.Value(0)).current;
+  const shareRef = useRef(null);
   const [fx, setFx] = useState(null); // { type: 'gold' | 'bad', color } while its animation plays
   const playFx = (type, color) => {
     fxP.stopAnimation(); fxP.setValue(0); setFx({ type, color });
-    Animated.timing(fxP, { toValue: 1, duration: type === 'gold' ? 1100 : 1300, easing: Easing.out(Easing.quad), useNativeDriver: true })
+    const ms = { gold: 1100, bad: 1300, rare: 2000 }[type];
+    Animated.timing(fxP, { toValue: 1, duration: ms, easing: type === 'rare' ? Easing.linear : Easing.out(Easing.quad), useNativeDriver: true })
       .start(({ finished }) => finished && setFx(null));
   };
   const shake = useRef(new Animated.Value(0)).current;
@@ -139,7 +151,12 @@ function AppInner() {
         const raw = await AsyncStorage.getItem(KEY);
         if (raw) st = { ...st, ...JSON.parse(raw) };
       } catch (e) {}
-      if (st.date !== today) st = { ...st, date: today, cur: null, count: 0, done: false };
+      if (st.date !== today) {
+        // Gentle streak: a day in a row adds one; a missed day only takes one away (never back to zero).
+        const gap = st.lastVisit ? Math.round((new Date(today) - new Date(st.lastVisit)) / 864e5) : 0;
+        const run = !st.lastVisit ? 1 : gap <= 1 ? (st.run || 0) + 1 : Math.max(1, (st.run || 1) - (gap - 1));
+        st = { ...st, date: today, cur: null, count: 0, done: false, lastVisit: today, run, bonus: Math.min(run - 1, MAX_BONUS), welcome: true };
+      }
       if (!LANGS.some((l) => l.k === st.lang)) {
         const loc = Intl.DateTimeFormat().resolvedOptions().locale || 'en';
         st.lang = loc.startsWith('es') ? 'es' : 'en';
@@ -200,7 +217,7 @@ function AppInner() {
   };
 
   const twist = async () => {
-    if (busy || S.count >= DAILY_LIMIT) return;
+    if (busy || S.count >= DAILY_LIMIT + (S.bonus || 0)) return;
     setBusy(true); setMsg(''); setUndo(null); setAskHide(null);
     let hotList = hotCapsules(trends);
     // All trending videos watched: ask the server for the newest list before picking.
@@ -244,6 +261,15 @@ function AppInner() {
             // 4. The card springs up out of the capsule.
             Animated.sequence([Animated.delay(180), Animated.spring(cardIn, { toValue: 1, friction: 5, tension: 70, useNativeDriver: true })]),
           ]).start(() => setBusy(false));
+          // 5. Trending capsules are the rare ones: "Bravo!" over the card and a drum-roll of taps.
+          if (i.hot) {
+            setTimeout(() => {
+              playFx('rare');
+              [0, 110, 220, 330, 520].forEach((ms, k) => setTimeout(() => buzz(() => (k === 4
+                ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+                : Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium))), ms));
+            }, 300);
+          }
         }, 120);
       });
     });
@@ -304,6 +330,16 @@ function AppInner() {
       favs: (S.favs || []).filter((f) => f.id !== idOf(x)) });
     setUndo(snap(x));
   };
+  // Turn the current capsule into a 1080x1350 picture and open the share sheet.
+  const shareIt = async () => {
+    try {
+      if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+      const uri = await captureRef(shareRef, { format: 'png', quality: 1, result: 'tmpfile', width: 1080, height: 1350 });
+      await Sharing.shareAsync(uri, { mimeType: 'image/png', UTI: 'public.png', dialogTitle: L.share });
+    } catch (e) {
+      setMsg(L.shareFail);
+    }
+  };
   const unhide = (id) => { update({ hidden: (S.hidden || []).filter((h) => h.id !== id) }); setUndo(null); };
 
   const markDone = () => {
@@ -318,16 +354,10 @@ function AppInner() {
     update({ exclude: ex });
   };
 
-  const streak = (() => {
-    const days = new Set(S.hist.map((h) => h.d));
-    const d = new Date(); let n = 0;
-    if (!days.has(today)) d.setDate(d.getDate() - 1);
-    while (days.has(dayKey(d))) { n++; d.setDate(d.getDate() - 1); }
-    return n;
-  })();
 
   const mW = Math.min(width - 32, 300);
-  const left = Math.max(DAILY_LIMIT - S.count, 0);
+  const limit = DAILY_LIMIT + (S.bonus || 0);
+  const left = Math.max(limit - S.count, 0);
   const hotLeft = hotCapsules(trends).filter((x) => !S.seenHot.includes(x.key)).length;
   const box = [st.box, { backgroundColor: C.card, borderColor: C.line, shadowColor: C.line }];
   const btn = [st.btn, { backgroundColor: C.card, borderColor: C.line }];
@@ -347,13 +377,19 @@ function AppInner() {
         </View>
 
         <View style={st.pills}>
-          {[[streak, L.streak], [S.hist.length, L.opened]].map(([n, l]) => (
+          {[[S.run || 1, L.streak], [S.hist.length, L.opened]].map(([n, l]) => (
             <View key={l} style={[st.pill, { backgroundColor: C.card, borderColor: C.line }]}>
               <Text style={[st.pillN, { color: C.ink }]}>{n}</Text>
               <Text style={[st.small, { color: C.soft }]}>{l}</Text>
             </View>
           ))}
         </View>
+
+        {S.welcome && S.count === 0 && (
+          <View style={[st.welcome, { backgroundColor: C.card, borderColor: C.line }]}>
+            <Text style={[st.welcomeT, { color: C.ink }]}>{L.welcome(S.run || 1, S.bonus || 0, (S.bonus || 0) >= MAX_BONUS)}</Text>
+          </View>
+        )}
 
         <Pressable onPress={() => twist()} style={{ alignSelf: 'center', marginVertical: 8 }} accessibilityRole="button" accessibilityLabel={L.twist}>
           <Machine width={mW} knob={knob} drop={drop} shake={shake} pop={pop} hot={Math.min(hotLeft, 4)} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} />
@@ -364,7 +400,7 @@ function AppInner() {
             <View>
               <Text style={[st.topic, { color: C.soft }]}>{L.closed}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{L.closedHint}</Text>
-              <Pressable onPress={() => twist()} disabled={busy || left <= 0} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}><Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.twist}</Text></Pressable>
+              <Pressable onPress={() => twist()} disabled={busy || left <= 0} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}><Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit(limit) : L.twist}</Text></Pressable>
             </View>
           ) : (
             <View>
@@ -393,6 +429,11 @@ function AppInner() {
                 <Pressable onPress={() => setAskHide(idOf(t))} style={[btn, { flex: 1, marginTop: 0 }]} accessibilityRole="button">
                   <Text style={[st.btnT, { color: C.ink, fontSize: 15 }]}>{L.hide}</Text>
                 </Pressable>
+                {Platform.OS !== 'web' && (
+                  <Pressable onPress={shareIt} style={[btn, { marginTop: 0, width: 52, paddingHorizontal: 0 }]} accessibilityRole="button" accessibilityLabel={L.share}>
+                    <Text style={[st.btnT, { color: C.ink, fontSize: 20 }]}>↗</Text>
+                  </Pressable>
+                )}
               </View>
               {askHide === idOf(t) && (
                 <View style={{ marginTop: 10 }}>
@@ -422,13 +463,13 @@ function AppInner() {
                 </View>
               )}
               <Pressable onPress={() => twist()} disabled={left <= 0 || busy} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}>
-                <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.again(left)}</Text>
+                <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit(limit) : L.again(left)}</Text>
               </Pressable>
               <Text style={[st.small, { color: C.soft, marginTop: 12 }]}>{left <= 0 ? '' : S.done ? L.tipAfter : L.tipBefore}</Text>
             </View>
           )}
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
-          <EggFx type={fx?.type} p={fxP} color={fx?.color} line={C.line} />
+          <EggFx type={fx?.type} p={fxP} color={fx?.color} line={C.line} title={L.rareTitle} sub={L.rareSub} />
         </Animated.View>
 
         {TEST_TOOLS && (
@@ -550,6 +591,13 @@ function AppInner() {
           </Pressable>
         </View>
       </ScrollView>
+      {/* Drawn off-screen so it can be turned into the share picture. */}
+      {t && (
+        <View pointerEvents="none" style={st.offscreen} nativeID="share-card">
+          <ShareCard ref={shareRef} item={t} L={L} catName={cat(t.cat)} catColor={CATS[t.cat]?.color || '#999'}
+            name={nameOf(t)} hook={hookOf(t)} date={today} />
+        </View>
+      )}
     </SafeAreaView>
   );
 }
@@ -565,6 +613,9 @@ const st = StyleSheet.create({
   stripRow: { gap: 6, paddingVertical: 8 },
   egg: { width: 58, alignItems: 'center' },
   eggT: { fontSize: 10, fontWeight: '600', width: 56, textAlign: 'center' },
+  welcome: { marginTop: 12, borderWidth: 2, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 14, borderStyle: 'dashed' },
+  welcomeT: { fontSize: 15, fontWeight: '700', lineHeight: 21 },
+  offscreen: { position: 'absolute', left: -2000, top: 0 },
   footer: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 32 },
   wrap: { padding: 16, paddingBottom: 48, width: '100%', maxWidth: 560, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
