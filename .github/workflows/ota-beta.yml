@@ -1,0 +1,29 @@
+name: Send quick update to TestFlight app
+
+# Pushes the newest app code straight to phones that already have the TestFlight build
+# (build 20 or newer). No new build needed; people get it after reopening the app once or twice.
+# Only works for code changes, not for new phone features (those need a new build).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['App.js', 'themes.js', 'Machine.js', 'EggFx.js', 'BadEgg.js', 'ShareCard.js', 'topics.js', 'trends.js', 'config.js']
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Publish update to the beta channel
+        env:
+          EXPO_PUBLIC_TEST_TOOLS: '1'
+        run: eas update --channel beta --platform ios --message "${{ github.event.head_commit.message || 'Quick update' }}" --non-interactive

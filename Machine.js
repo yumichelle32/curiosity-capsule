@@ -21,31 +21,32 @@ const CAPS = (() => {
   return pts.sort((a, b) => a.y - b.y);
 })();
 
-const Capsule = ({ x, y, R, color, a = 0 }) => {
+const Capsule = ({ x, y, R, color, a = 0, ln = INK, sw = 1 }) => {
   const gold = color === GOLD;
   return (
   <G rotation={a} origin={`${x}, ${y}`}>
-    <Circle cx={x} cy={y} r={R} fill={color} stroke={INK} strokeWidth={2} />
-    <Path d={`M${x - R} ${y}A${R} ${R} 0 0 0 ${x + R} ${y}Z`} fill={gold ? '#ffe680' : '#fff'} stroke={INK} strokeWidth={2} />
+    <Circle cx={x} cy={y} r={R} fill={color} stroke={ln} strokeWidth={2 * sw} />
+    <Path d={`M${x - R} ${y}A${R} ${R} 0 0 0 ${x + R} ${y}Z`} fill={gold ? '#ffe680' : '#fff'} stroke={ln} strokeWidth={2 * sw} />
     {gold && <Path d={`M${x + R * 0.35} ${y - R * 0.75}l${R * 0.12} ${R * 0.28}l${R * 0.28} ${R * 0.12}l${-R * 0.28} ${R * 0.12}l${-R * 0.12} ${R * 0.28}l${-R * 0.12} ${-R * 0.28}l${-R * 0.28} ${-R * 0.12}l${R * 0.28} ${-R * 0.12}Z`} fill="#fff" />}
     <Ellipse cx={x - R * 0.4} cy={y - R * 0.5} rx={R * 0.25} ry={R * 0.14} fill="#fff" opacity={0.7} />
   </G>
   );
 };
 
-const Body = memo(({ width, hot }) => (
+const SKIN = { body: '#e8322b', dark: '#b9221d', knob: '#ffd23f', glass: '#eaf6ff', face: '#fffaf0', slot: '#2a3060', line: INK };
+const Body = memo(({ width, hot, m }) => (
   <Svg width={width} height={width * (470 / 300)} viewBox="0 0 300 470">
-    <Ellipse cx={150} cy={458} rx={120} ry={9} fill={INK} opacity={0.18} />
-    <Rect x={120} y={20} width={60} height={22} rx={8} fill="#b9221d" stroke={INK} strokeWidth={3} />
-    <Circle cx={150} cy={130} r={112} fill="#eaf6ff" fillOpacity={0.55} stroke={INK} strokeWidth={4} />
-    {CAPS.map((p, i) => <Capsule key={i} {...p} color={i % 6 === 2 && i / 6 < hot ? GOLD : COLORS[i % COLORS.length]} />)}
+    <Ellipse cx={150} cy={458} rx={120} ry={9} fill={m.line} opacity={0.18} />
+    <Rect x={120} y={20} width={60} height={22} rx={8} fill={m.dark} stroke={m.line} strokeWidth={3 * (m.sw || 1)} />
+    <Circle cx={150} cy={130} r={112} fill={m.glass} fillOpacity={0.55} stroke={m.line} strokeWidth={4 * (m.sw || 1)} />
+    {CAPS.map((p, i) => <Capsule key={i} {...p} ln={m.line} sw={m.sw || 1} color={i % 6 === 2 && i / 6 < hot ? GOLD : (m.caps || COLORS)[i % (m.caps || COLORS).length]} />)}
     <Path d="M80 60 A100 100 0 0 1 120 35" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.85} />
-    <Path d="M60 232 H240 L262 450 H38 Z" fill="#e8322b" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    <Path d="M60 232 H240 L244 262 H56 Z" fill="#b9221d" />
-    <Path d="M232 262 L240 262 L258 446 L250 446 Z" fill="#b9221d" opacity={0.6} />
-    <Circle cx={150} cy={330} r={44} fill="#fffaf0" stroke={INK} strokeWidth={4} />
-    <Rect x={104} y={392} width={92} height={46} rx={12} fill={INK} />
-    <Rect x={112} y={398} width={76} height={34} rx={8} fill="#2a3060" />
+    <Path d="M60 232 H240 L262 450 H38 Z" fill={m.body} stroke={m.line} strokeWidth={4 * (m.sw || 1)} strokeLinejoin="round" />
+    <Path d="M60 232 H240 L244 262 H56 Z" fill={m.dark} />
+    <Path d="M232 262 L240 262 L258 446 L250 446 Z" fill={m.dark} opacity={0.6} />
+    <Circle cx={150} cy={330} r={44} fill={m.face} stroke={m.line} strokeWidth={4 * (m.sw || 1)} />
+    <Rect x={104} y={392} width={92} height={46} rx={12} fill={m.line} />
+    <Rect x={112} y={398} width={76} height={34} rx={8} fill={m.slot} />
   </Svg>
 ));
 
@@ -56,7 +57,8 @@ const BURST = Array.from({ length: 32 }, (_, i) => {
   return { dx: Math.cos(a) * d, dy: Math.sin(a) * d - 40, size: 8 + (i % 3) * 3, round: i % 3 !== 0 };
 });
 
-export default function Machine({ width, knob, drop, shake, pop, color, hot = 0 }) {
+export default function Machine({ width, knob, drop, shake, pop, color, hot = 0, skin }) {
+  const m = skin || SKIN;
   const k = width / 300;
   const gold = color === GOLD;
   const rotate = knob.interpolate({ inputRange: [0, 3], outputRange: ['0deg', '1080deg'] });
@@ -79,24 +81,24 @@ export default function Machine({ width, knob, drop, shake, pop, color, hot = 0 
     <Svg width={R * 2 + 4} height={R + 4} viewBox={`${-R - 2} ${top ? -R - 2 : -2} ${R * 2 + 4} ${R + 4}`}>
       {top ? (
         <>
-          <Path d={`M${-R} 0A${R} ${R} 0 0 1 ${R} 0Z`} fill={color} stroke={INK} strokeWidth={2.5} />
+          <Path d={`M${-R} 0A${R} ${R} 0 0 1 ${R} 0Z`} fill={color} stroke={m.line} strokeWidth={2.5 * (m.sw || 1)} />
           <Ellipse cx={-R * 0.4} cy={-R * 0.5} rx={R * 0.25} ry={R * 0.14} fill="#fff" opacity={0.7} />
         </>
       ) : (
-        <Path d={`M${-R} 0A${R} ${R} 0 0 0 ${R} 0Z`} fill={gold ? '#ffe680' : '#fff'} stroke={INK} strokeWidth={2.5} />
+        <Path d={`M${-R} 0A${R} ${R} 0 0 0 ${R} 0Z`} fill={gold ? '#ffe680' : '#fff'} stroke={m.line} strokeWidth={2.5 * (m.sw || 1)} />
       )}
     </Svg>
   );
   return (
     <Animated.View style={{ width, height: width * (470 / 300), transform: [{ translateX: wobbleX }, { rotate: wobble }] }}>
-      <Body width={width} hot={hot} />
+      <Body width={width} hot={hot} m={m} />
       {/* knob */}
       <Animated.View pointerEvents="none" style={{
         position: 'absolute', left: 104 * k, top: 320 * k, width: 92 * k, height: 20 * k,
-        borderRadius: 10 * k, backgroundColor: '#ffd23f', borderWidth: 4 * k, borderColor: INK,
+        borderRadius: 10 * k, backgroundColor: m.knob, borderWidth: 4 * k * (m.sw || 1), borderColor: m.line,
         alignItems: 'center', justifyContent: 'center', transform: [{ rotate }],
       }}>
-        <View style={{ width: 20 * k, height: 20 * k, borderRadius: 10 * k, backgroundColor: INK }} />
+        <View style={{ width: 20 * k, height: 20 * k, borderRadius: 10 * k, backgroundColor: m.line }} />
       </Animated.View>
       {color && (
         <>
