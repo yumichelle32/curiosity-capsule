@@ -6,10 +6,12 @@
 # If it ever asks for an Apple ID or password, stop instead of guessing.
 set timeout 900
 set submit [lindex $argv 0]
+set profile [lindex $argv 1]
+if {$profile eq ""} { set profile production }
 if {$submit eq "true"} {
-  spawn eas build --platform ios --profile production --no-wait --auto-submit
+  spawn eas build --platform ios --profile $profile --no-wait --auto-submit-with-profile production
 } else {
-  spawn eas build --platform ios --profile production --no-wait
+  spawn eas build --platform ios --profile $profile --no-wait
 }
 expect {
   -re {Apple ID:} { puts "\n>>> EAS asked for an Apple ID; stopping."; exit 3 }

@@ -41,6 +41,7 @@ jobs:
       - name: Publish preview
         id: publish
         run: |
+          export EXPO_PUBLIC_TEST_TOOLS=1   # test preview shows the reset button
           eas update --branch preview --message "Preview ${GITHUB_SHA::7}" --non-interactive --json > update.json
           cat update.json
           node -e "
