@@ -77,12 +77,14 @@ Use web search to find what is genuinely trending on TikTok in the United States
 
 For each pick, also search for the most-viewed TikTok videos of it (for example search "site:tiktok.com <trend>") and collect up to 5 links to specific videos, in the form https://www.tiktok.com/@username/video/1234567890123456789. Only use links you actually saw in search results. Never make up or guess a link; leave the list empty if you found none.
 
+Search words matter most: the app opens TikTok search with kwEn, so it must be the real tag or phrase creators use (for example "snowfuntrend", not "AI snow trampoline crash"). If your sources don't show the real tag or phrase, skip that trend. Describe only what the sources say the videos show; don't add details.
+
 Pick the 15 best, covering different kinds of things (not 15 dances). A good pick is fun or interesting to explore by searching it on TikTok, and makes sense to someone who has never seen it.
 Skip: tragedies, violence, crime, disasters, anything sexual, drugs, dangerous challenges, elections and partisan politics, and trends centered on a private (non-public) person.
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on why it is worth a look","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"what a Spanish speaker would type in TikTok search to find this same English-language US trend (keep names, song titles and hashtags as they are)","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what the videos actually show, using only what your sources say","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"what a Spanish speaker would type in TikTok search to find this same English-language US trend (keep names, song titles and hashtags as they are)","source":"URL that shows it is trending","videos":["https://www.tiktok.com/@username/video/..."]}]}
 \`\`\``;
 
 // Prints what each call used and roughly cost, at Claude Sonnet 5.5 list prices
@@ -136,7 +138,7 @@ Skip: politics, politicians, elections, government, wars, tragedies, deaths, dis
 
 Return ONLY a JSON code block, nothing after it, in exactly this shape:
 \`\`\`json
-{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"what to type in TikTok search","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"what a Spanish speaker would type in TikTok search to find this same English-language US trend (keep names, song titles and hashtags as they are)","source":"URL that shows it is trending on X"}]}
+{"topics":[{"cat":"one of ${CATS.join(' | ')}","en":"short English name, max 5 words","zh":"同一个话题的简短中文名","kwEn":"the exact hashtag (without #), sound name or phrase people actually use for it on TikTok, as written in your sources; never your own description","kwZh":"中文搜索词","hookEn":"one short sentence on what it is","hookZh":"一句中文介绍","es":"mismo tema en español, nombre corto","hookEs":"una frase corta en español","kwEs":"what a Spanish speaker would type in TikTok search to find this same English-language US trend (keep names, song titles and hashtags as they are)","source":"URL that shows it is trending on X"}]}
 \`\`\``;
 
 export function parseTopics(text) {
