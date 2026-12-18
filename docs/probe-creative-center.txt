@@ -1,0 +1,20 @@
+
+=== hashtags page | HTTP 200 | 21755 bytes | https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en?countryCode=US&period=7
+no __NEXT_DATA__; first 400 chars:
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no,viewport-fit=cover,minimum-scale=1,maximum-scale=1,user-scalable=no"><meta http-equiv="x-ua-compatible" content="ie=edge"><meta name="renderer" content="webkit"><meta name="layoutmode" content="standard"><meta name="imagemode" content="force"><meta name="wap-font-scal
+
+=== videos page | HTTP 200 | 21755 bytes | https://ads.tiktok.com/business/creativecenter/inspiration/popular/pc/en?countryCode=US&period=7
+no __NEXT_DATA__; first 400 chars:
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no,viewport-fit=cover,minimum-scale=1,maximum-scale=1,user-scalable=no"><meta http-equiv="x-ua-compatible" content="ie=edge"><meta name="renderer" content="webkit"><meta name="layoutmode" content="standard"><meta name="imagemode" content="force"><meta name="wap-font-scal
+
+=== songs page | HTTP 200 | 21755 bytes | https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en?countryCode=US&period=7
+no __NEXT_DATA__; first 400 chars:
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no,viewport-fit=cover,minimum-scale=1,maximum-scale=1,user-scalable=no"><meta http-equiv="x-ua-compatible" content="ie=edge"><meta name="renderer" content="webkit"><meta name="layoutmode" content="standard"><meta name="imagemode" content="force"><meta name="wap-font-scal
+
+=== hashtag api | HTTP 200 | 86 bytes | https://ads.tiktok.com/creative_radar_api/v1/popular_trend/hashtag/list?page=1&limit=20&period=7&country_code=US&sort_by=popular
+no __NEXT_DATA__; first 400 chars:
+{"code":40101,"msg":"no permission","request_id":"20261218083927CD680F0318E992F2F287"}
+
+=== video api | HTTP 200 | 86 bytes | https://ads.tiktok.com/creative_radar_api/v1/popular_trend/list?period=7&page=1&limit=20&order_by=vv&country_code=US
+no __NEXT_DATA__; first 400 chars:
+{"code":40101,"msg":"no permission","request_id":"2026121808392779C1078320610F0A52DA"}
