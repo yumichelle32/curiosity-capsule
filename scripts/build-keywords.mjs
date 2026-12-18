@@ -8,7 +8,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { callClaude, API_KEY } from './generate-trends.mjs';
 
 const OUT = new URL('../docs/keywords.json', import.meta.url);
-const PER_RUN = Number(process.env.KEYWORDS_PER_RUN || 100);
+const PER_RUN = Number(process.env.KEYWORDS_PER_RUN || 60);
 const MAX_LIBRARY = 3000;
 const CATS = JSON.parse(readFileSync(new URL('./categories.json', import.meta.url), 'utf8'));
 
@@ -46,9 +46,15 @@ async function main() {
   const seen = new Set(lib.map((t) => norm(t.en)));
   // Show Claude a random sample of what exists, so new ones don't repeat it.
   const sample = lib.map((t) => t.en).slice(0, 600);
-  const text = await callClaude(prompt(PER_RUN, sample), 0);
-  const blocks = [...text.matchAll(/```json\s*([\s\S]*?)```/g)];
-  const topics = JSON.parse(blocks.length ? blocks[blocks.length - 1][1] : text).topics || [];
+  let topics = [];
+  try {
+    const text = await callClaude(prompt(PER_RUN, sample), 0);
+    const blocks = [...text.matchAll(/```json\s*([\s\S]*?)```/g)];
+    topics = JSON.parse(blocks.length ? blocks[blocks.length - 1][1] : text).topics || [];
+  } catch (e) {
+    // Keep going: the Spanish backfill below can still run.
+    console.log('New keywords step failed:', e.message);
+  }
   const today = new Date().toISOString().slice(0, 10);
   const fresh = [];
   for (const t of topics) {

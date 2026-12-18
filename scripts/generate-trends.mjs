@@ -109,7 +109,7 @@ export async function callClaude(prompt = PROMPT, maxUses = 20) {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 16000,
+        max_tokens: 32000,
         ...(maxUses > 0 ? { tools: [{ type: SEARCH_TOOL, name: 'web_search', max_uses: maxUses }] } : {}),
         messages,
       }),
