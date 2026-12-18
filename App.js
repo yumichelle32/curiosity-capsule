@@ -33,7 +33,7 @@ const STR = {
     prefs: '你平时常刷什么？', prefsHint: '点掉的类别，盲盒就不会开出来。',
     platform: '去哪里看', coll: '我的扭蛋收藏', collEmpty: '开过并看过的话题会出现在这里。',
     language: '语言', privacy: '隐私政策', support: '帮助与反馈',
-    search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
+    search: '搜索词', hot: 'TikTok 热门', hotX: 'X 上的热门', onX: '在 X 上看', xNote: '这是 X 上的热门，原帖在 X 上。', refreshing: '热门视频看完了，正在拿新的…', openFail: '打不开，已复制搜索词，去 App 里粘贴吧。', allOut: '能开的话题都开完了，放开几个类别试试。',
   },
   en: {
     title: 'Daily curiosity capsule', sub: 'Twist it. Get something your feed would never show you.',
@@ -44,7 +44,7 @@ const STR = {
     tipBefore: 'Two or three videos is enough. The algorithm will notice you are into it.', tipAfter: 'Nice! Twist another one.',
     prefs: 'What do you already watch?', prefsHint: 'Tap a category to keep it out of your capsules.',
     platform: 'Watch on', coll: 'My capsule collection', collEmpty: 'Topics you open and watch land here.',
-    search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
+    search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', xNote: 'This is trending on X. See the original posts there.', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
     language: 'Language', privacy: 'Privacy policy', support: 'Help & feedback',
   },
   es: {
@@ -56,7 +56,7 @@ const STR = {
     tipBefore: 'Con dos o tres videos basta. El algoritmo notará que te interesa.', tipAfter: '¡Bien! Gira otra.',
     prefs: '¿Qué ves normalmente?', prefsHint: 'Toca una categoría para que no salga en tus cápsulas.',
     platform: 'Ver en', coll: 'Mi colección de cápsulas', collEmpty: 'Aquí aparecen los temas que abres.',
-    search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
+    search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', xNote: 'Esto es tendencia en X. Mira las publicaciones originales allí.', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
     language: 'Idioma', privacy: 'Política de privacidad', support: 'Ayuda y comentarios',
   },
 };
@@ -321,7 +321,10 @@ function AppInner() {
               <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
               {/* A trend from X can also be seen where it started. */}
               {t.origin === 'x' && S.platform !== 'x' && (
-                <Pressable onPress={() => openIt(t, PLATFORMS.x)} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.onX}</Text></Pressable>
+                <>
+                  <Text style={[st.small, { color: C.soft, marginTop: 4, marginBottom: 6, textAlign: 'center' }]}>{L.xNote}</Text>
+                  <Pressable onPress={() => openIt(t, PLATFORMS.x)} style={btn}><Text style={[st.btnT, { color: C.ink }]}>{L.onX}</Text></Pressable>
+                </>
               )}
               <Pressable onPress={() => twist()} disabled={left <= 0 || busy} style={[st.btn, st.red, left <= 0 && { opacity: 0.4 }]}>
                 <Text style={[st.btnT, { color: '#fff' }]}>{left <= 0 ? L.limit : L.again(left)}</Text>
