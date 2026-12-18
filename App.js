@@ -40,7 +40,8 @@ const STR = {
 };
 
 // Quotes, hashtags and other symbols can make TikTok's search come up empty, so they are removed.
-const cleanKw = (s) => String(s || '').replace(/[“”"'‘’#@!?,.:;()\[\]{}|*~^`<>]/g, ' ').replace(/\s+/g, ' ').trim();
+// Apostrophes are kept (they're, Patrick's): only a curly one is straightened.
+const cleanKw = (s) => String(s || '').replace(/[‘’]/g, "'").replace(/[“”"#@!?,.:;()\[\]{}|*~^`<>]/g, ' ').replace(/\s+/g, ' ').trim();
 
 const PLATFORMS = {
   // snssdk1233://search?keyword= opens TikTok's in-app search results (tested on iPhone, Dec 2026); the web address is the fallback.
