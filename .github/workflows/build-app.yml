@@ -25,6 +25,10 @@ on:
         description: Send the build to App Store Connect / Google Play when it finishes
         type: boolean
         default: true
+      submit_latest_only:
+        description: Don't build; just send the newest finished iPhone build to TestFlight
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -57,9 +61,13 @@ jobs:
             console.log('App Store Connect key looks valid (' + body.length + ' base64 characters).');
           "
           echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc_key.p8" >> "$GITHUB_ENV"
-          node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios={ascAppId:process.env.ASC_APP_ID};require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+          # Upload to TestFlight with this same key, so EAS doesn't try to make a new one.
+          node -e "const f='eas.json',j=require('./'+f);j.submit.production.ios={ascAppId:process.env.ASC_APP_ID,ascApiKeyPath:process.env.RUNNER_TEMP+'/asc_key.p8',ascApiKeyIssuerId:process.env.ASC_ISSUER_ID,ascApiKeyId:process.env.ASC_KEY_ID};require('fs').writeFileSync(f,JSON.stringify(j,null,2))"
+      - name: Send newest iPhone build to TestFlight
+        if: inputs.submit_latest_only
+        run: eas submit --platform ios --profile production --latest --non-interactive --wait
       - name: Build iPhone app
-        if: inputs.platform != 'android'
+        if: inputs.platform != 'android' && !inputs.submit_latest_only
         env:
           EXPO_ASC_KEY_ID: ${{ env.ASC_KEY_ID }}
           EXPO_ASC_ISSUER_ID: ${{ env.ASC_ISSUER_ID }}
@@ -71,7 +79,7 @@ jobs:
           env -u CI -u GITHUB_ACTIONS -u CONTINUOUS_INTEGRATION -u BUILD_NUMBER -u RUN_ID \
             expect scripts/eas-build-ios.exp "${{ inputs.submit }}"
       - name: Build Android app
-        if: inputs.platform != 'ios'
+        if: inputs.platform != 'ios' && !inputs.submit_latest_only
         run: >
           eas build --platform android --profile production
           --non-interactive --no-wait
