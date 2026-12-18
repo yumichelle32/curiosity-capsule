@@ -2,7 +2,7 @@ name: Daily trending capsules
 
 on:
   schedule:
-    - cron: '23 0,12 * * *'   # twice a day: 4:23 AM and 4:23 PM Pacific
+    - cron: '23 12 * * *'   # once a day: 4:23 AM Pacific
   workflow_dispatch:
   # Also run right away when its own script changes.
   push:
