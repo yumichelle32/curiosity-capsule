@@ -3,7 +3,7 @@ import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, St
 
 const INK = '#1b1f3b';
 
-// A "bad egg": a capsule cracked open along a jagged line, the halves knocked apart.
+// A "dud": a capsule cracked open along a jagged line, the halves knocked apart.
 // With no color it draws an empty slot (dashed outline) instead.
 function BadEgg({ size = 48, color, line = INK, whole = false, shell = '#f1ece0', sw = 1 }) {
   const r = 18;
@@ -42,37 +42,38 @@ function BadEgg({ size = 48, color, line = INK, whole = false, shell = '#f1ece0'
 
 export default memo(BadEgg);
 
-// A "golden egg": a real egg shape in polished metallic gold (radial shine, darker rim,
-// a reflected band near the bottom) with sparkles.
-const EGG = 'M24 5 C32.5 5 39 17.5 39 28.5 C39 38 32.5 44 24 44 C15.5 44 9 38 9 28.5 C9 17.5 15.5 5 24 5 Z';
+// A "gold capsule": the same round capsule as everywhere else, in polished metallic gold
+// (shiny gold top, paler gold bottom, a darker seam) with sparkles.
 const star = (x, y, r) => `M${x} ${y - r} L${x + r * 0.28} ${y - r * 0.28} L${x + r} ${y} L${x + r * 0.28} ${y + r * 0.28} L${x} ${y + r} L${x - r * 0.28} ${y + r * 0.28} L${x - r} ${y} L${x - r * 0.28} ${y - r * 0.28} Z`;
-export const GoldEgg = memo(function GoldEgg({ size = 48 }) {
+export const GoldCapsule = memo(function GoldCapsule({ size = 48 }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 48 48">
       <Defs>
-        <RadialGradient id="goldBody" cx="0.36" cy="0.34" r="0.75" fx="0.36" fy="0.34">
+        <RadialGradient id="goldTop" cx="0.36" cy="0.3" r="0.8" fx="0.36" fy="0.3">
           <Stop offset="0" stopColor="#fffbe0" />
-          <Stop offset="0.18" stopColor="#ffe46b" />
-          <Stop offset="0.45" stopColor="#f6b80c" />
-          <Stop offset="0.75" stopColor="#c47f00" />
-          <Stop offset="1" stopColor="#7d4a00" />
+          <Stop offset="0.2" stopColor="#ffe46b" />
+          <Stop offset="0.55" stopColor="#f2b10a" />
+          <Stop offset="1" stopColor="#a86a00" />
         </RadialGradient>
-        <LinearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#7d4a00" stopOpacity="0" />
-          <Stop offset="0.6" stopColor="#7d4a00" stopOpacity="0.35" />
-          <Stop offset="0.8" stopColor="#ffd84d" stopOpacity="0.55" />
-          <Stop offset="1" stopColor="#7d4a00" stopOpacity="0" />
+        <LinearGradient id="goldBottom" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor="#fff3c2" />
+          <Stop offset="0.55" stopColor="#f4d77a" />
+          <Stop offset="1" stopColor="#c99a2e" />
         </LinearGradient>
       </Defs>
-      <Path d={EGG} fill="url(#goldBody)" />
-      <Path d={EGG} fill="url(#goldBand)" />
-      <Path d={EGG} fill="none" stroke="#6b3f00" strokeWidth={1.6} />
-      <Path d="M14.5 20 C15 14 18.5 9.5 22.5 8.2" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" opacity={0.95} />
-      <Ellipse cx={15.6} cy={25.5} rx={1.4} ry={2.2} fill="#fff" opacity={0.8} />
-      <Path d="M31 39 C34 37 36 34 36.6 30.5" fill="none" stroke="#ffe680" strokeWidth={1.6} strokeLinecap="round" opacity={0.9} />
-      <Path d={star(36, 10, 6)} fill="#fff" stroke="#e0a000" strokeWidth={0.6} />
-      <Path d={star(42, 20, 3.2)} fill="#fff8c4" stroke="#e0a000" strokeWidth={0.5} />
-      <Path d={star(8, 9, 2.6)} fill="#fff8c4" stroke="#e0a000" strokeWidth={0.5} />
+      <G transform="rotate(-14 24 26)">
+        <Path d="M6 26 A18 18 0 0 1 42 26 Z" fill="url(#goldTop)" />
+        <Path d="M6 26 A18 18 0 0 0 42 26 Z" fill="url(#goldBottom)" />
+        <Circle cx={24} cy={26} r={18} fill="none" stroke="#7d4a00" strokeWidth={1.4} />
+        <Path d="M6 26 L42 26" stroke="#7d4a00" strokeWidth={1.4} />
+        <Path d="M12.5 20 C13.5 15 17 11.5 21.5 10.2" fill="none" stroke="#fff" strokeWidth={2.6} strokeLinecap="round" opacity={0.95} />
+        <Path d="M30 38.5 C33.5 37 36.5 34 37.6 30" fill="none" stroke="#fff8d6" strokeWidth={1.6} strokeLinecap="round" opacity={0.9} />
+      </G>
+      <Path d={star(38, 8, 6)} fill="#fff" stroke="#e0a000" strokeWidth={0.6} />
+      <Path d={star(44, 19, 3.2)} fill="#fff8c4" stroke="#e0a000" strokeWidth={0.5} />
+      <Path d={star(6, 9, 2.6)} fill="#fff8c4" stroke="#e0a000" strokeWidth={0.5} />
     </Svg>
   );
 });
+// Older name, kept so existing code keeps working.
+export const GoldEgg = GoldCapsule;

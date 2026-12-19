@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle, Path, Ellipse, G } from 'react-native-svg';
-import { GoldEgg } from './BadEgg';
+import { GoldCapsule } from './BadEgg';
 
 const INK = '#1b1f3b';
 
@@ -37,7 +37,7 @@ const ShareCard = forwardRef(function ShareCard({ item, L, catName, catColor, na
         <Text style={st.date}>{date}</Text>
       </View>
       <View style={st.hero}>
-        {rare ? <GoldEgg size={150} /> : <Capsule size={140} color={catColor} />}
+        {rare ? <GoldCapsule size={150} /> : <Capsule size={140} color={catColor} />}
       </View>
       <View style={st.paper}>
         <View style={st.tags}>

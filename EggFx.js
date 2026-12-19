@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Animated, StyleSheet, Text, View } from 'react-native';
-import BadEgg, { GoldEgg } from './BadEgg';
+import BadEgg, { GoldCapsule } from './BadEgg';
 
 const RAYS = Array.from({ length: 10 }, (_, i) => (i / 10) * Math.PI * 2);
 
@@ -14,7 +14,7 @@ const DEFAULT_FX = {
 };
 const font = (o) => (o.font ? { fontFamily: o.font } : { fontWeight: o.weight });
 
-// Little animation shown over the capsule card when it becomes a golden egg or a bad egg.
+// Little animation shown over the capsule card when it becomes a gold capsule or a dud.
 // `p` runs from 0 to 1; the parent starts it and clears `type` when it ends.
 function EggFx({ type, p, color, line, title, sub, fx: themeFx }) {
   if (!type) return null;
@@ -83,12 +83,12 @@ function EggFx({ type, p, color, line, title, sub, fx: themeFx }) {
           );
         })}
         <Animated.View style={{ opacity: fade, transform: [{ translateY: y }, { scale }, { rotate: spin }] }}>
-          <GoldEgg size={110} line={line} />
+          <GoldCapsule size={110} />
         </Animated.View>
       </View>
     );
   }
-  // Bad egg: an intact capsule shakes, cracks, then tumbles down and fades.
+  // Dud: an intact capsule shakes, cracks, then tumbles down and fades.
   const shake = p.interpolate({ inputRange: [0, 0.08, 0.16, 0.24, 0.32, 0.4, 0.45], outputRange: [0, -10, 10, -8, 8, -4, 0], extrapolate: 'clamp' });
   const appear = p.interpolate({ inputRange: [0, 0.06], outputRange: [0, 1], extrapolate: 'clamp' });
   const whole = p.interpolate({ inputRange: [0.44, 0.46], outputRange: [1, 0], extrapolate: 'clamp' });

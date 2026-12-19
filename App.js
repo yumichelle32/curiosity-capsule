@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 import Machine from './Machine';
-import BadEgg, { GoldEgg } from './BadEgg';
+import BadEgg, { GoldCapsule } from './BadEgg';
 import EggFx from './EggFx';
 import ShareCard from './ShareCard';
 import { captureRef } from 'react-native-view-shot';
@@ -63,7 +63,7 @@ const STR = {
     prefs: 'Skip what you already watch (optional)', prefsHint: 'Most capsules are trending. This only changes the explore ones: turn off a group you already see all the time.', settings: 'Settings',
     platform: 'Watch on', coll: 'Opened today', collEmpty: '',
     search: 'Search', hot: 'Trending on TikTok', hotX: 'Trending on X', onX: 'See it on X', xNote: 'This is trending on X. See the original posts there.', refreshing: 'You watched all the trending videos. Getting new ones…', openFail: "Couldn't open it. The search term is copied, paste it in the app.", allOut: 'Nothing left to open. Turn a few categories back on.',
-    save: '★ Golden egg', saved: '★ Golden!', goldFull: (n) => `All ${n} golden spots are full. Long-press one below to free a spot.`, hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, make it a bad egg', cancel: 'Cancel', hideFull: (n) => `All ${n} bad egg spots are full. Bring one back below to add another.`, hiddenMsg: "Into the bad eggs. You won't see it for 3 months.", undo: 'Undo', favs: 'Golden eggs', favsEmpty: 'Tap ★ Golden egg on a capsule you love. Up to 10.', favsHint: 'Tap to search again · hold to take out', hiddenTitle: 'Bad eggs', hiddenHint: 'Capsules you hate turn into bad eggs, up to 20. After 3 months they turn good again. Tap one to bring it back now.',
+    save: '★ Gold capsule', saved: '★ Gold!', goldFull: (n) => `All ${n} gold capsule spots are full. Long-press one below to free a spot.`, hide: '✕ Hate it', hideAsk: "Only for things you really can't stand. It disappears for 3 months, then may show up now and then. Sure?", hideYes: 'Yes, make it a dud', cancel: 'Cancel', hideFull: (n) => `All ${n} dud spots are full. Bring one back below to add another.`, hiddenMsg: "Into the duds. You won't see it for 3 months.", undo: 'Undo', favs: 'Gold capsules', favsEmpty: 'Tap ★ Gold capsule on one you love. Up to 10.', favsHint: 'Tap to search again · hold to take out', hiddenTitle: 'Duds', hiddenHint: 'Capsules you hate become duds, up to 20. After 3 months they come back. Tap one to bring it back now.',
     welcome: (n, b, max) => n <= 1 ? 'Welcome! Come back tomorrow for a bonus twist.' : `Day ${n} in a row! +${b} bonus twist${b > 1 ? 's' : ''} today 🎁${max ? ' That is the max bonus. Keep it going!' : ' Come back tomorrow for even more.'}`,
     rareTitle: 'Bravo!', rareSub: 'You got a big trend!', rareBadge: '★ Big trend', share: 'Share', shareFooter: 'What will you get? · Curiosity Capsule', shareFail: "Couldn't make the picture. Try again.",
     theme: 'Look',
@@ -79,7 +79,7 @@ const STR = {
     prefs: 'Omite lo que ya ves (opcional)', prefsHint: 'La mayoría de las cápsulas son tendencias. Esto solo cambia las de explorar: desactiva un grupo que ya ves todo el tiempo.', settings: 'Ajustes',
     platform: 'Ver en', coll: 'Abiertas hoy', collEmpty: '',
     search: 'Buscar', hot: 'Tendencia en TikTok', hotX: 'Tendencia en X', onX: 'Verlo en X', xNote: 'Esto es tendencia en X. Mira las publicaciones originales allí.', refreshing: 'Ya viste todas las tendencias. Buscando nuevas…', openFail: 'No se pudo abrir. Copiamos el término; pégalo en la app.', allOut: 'No queda nada por abrir. Vuelve a activar algunas categorías.',
-    save: '★ Huevo de oro', saved: '★ ¡De oro!', goldFull: (n) => `Los ${n} huevos de oro están llenos. Mantén pulsado uno abajo para liberar un espacio.`, hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, rómpela', cancel: 'Cancelar', hideFull: (n) => `Los ${n} espacios de cápsulas rotas están llenos. Recupera una abajo para romper otra.`, hiddenMsg: 'A las cápsulas rotas. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Huevos de oro', favsEmpty: 'Toca ★ Huevo de oro en una cápsula que te encante. Hasta 10.', favsHint: 'Toca para buscar · mantén pulsado para sacar', hiddenTitle: 'Cápsulas rotas', hiddenHint: 'Las cápsulas que odias se rompen, hasta 20. A los 3 meses vuelven a estar bien. Toca una para recuperarla ya.',
+    save: '★ Cápsula dorada', saved: '★ ¡Dorada!', goldFull: (n) => `Las ${n} cápsulas doradas están llenas. Mantén pulsada una abajo para liberar un espacio.`, hide: '✕ No lo soporto', hideAsk: 'Solo para lo que de verdad no soportas. Desaparece 3 meses y luego puede volver de vez en cuando. ¿Seguro?', hideYes: 'Sí, rómpela', cancel: 'Cancelar', hideFull: (n) => `Los ${n} espacios de cápsulas rotas están llenos. Recupera una abajo para romper otra.`, hiddenMsg: 'A las cápsulas rotas. No la verás en 3 meses.', undo: 'Deshacer', favs: 'Cápsulas doradas', favsEmpty: 'Toca ★ Cápsula dorada en una cápsula que te encante. Hasta 10.', favsHint: 'Toca para buscar · mantén pulsado para sacar', hiddenTitle: 'Cápsulas rotas', hiddenHint: 'Las cápsulas que odias se rompen, hasta 20. A los 3 meses vuelven a estar bien. Toca una para recuperarla ya.',
     welcome: (n, b, max) => n <= 1 ? '¡Bienvenido! Vuelve mañana y gana un giro extra.' : `¡Día ${n} seguido! +${b} giro${b > 1 ? 's' : ''} extra hoy 🎁${max ? ' Ya tienes el máximo. ¡Sigue así!' : ' Vuelve mañana y habrá más.'}`,
     rareTitle: '¡Bravo!', rareSub: '¡Te salió una gran tendencia!', rareBadge: '★ Gran tendencia', share: 'Compartir', shareFooter: '¿Qué te saldrá a ti? · Curiosity Capsule', shareFail: 'No se pudo crear la imagen. Inténtalo otra vez.',
     theme: 'Apariencia',
@@ -502,11 +502,11 @@ function AppInner() {
           </Pressable>
         )}
 
-        {/* Golden eggs: only once there is one, folded like the bad eggs until tapped. */}
+        {/* Gold capsules: only once there is one, folded like the duds until tapped. */}
         {(S.favs || []).length > 0 && (
           <View style={[box, st.strip, { marginTop: 26 }]}>
             <Pressable onPress={() => setShowGold(!showGold)} style={st.stripHead} accessibilityRole="button">
-              <GoldEgg size={24} />
+              <GoldCapsule size={24} />
               <Text style={[st.h3, { color: C.ink, flex: 1, marginBottom: 0 }]}>{L.favs}</Text>
               <Text style={[st.small, { color: C.soft, fontWeight: '700' }]}>{S.favs.length}/{MAX_GOLD} {showGold ? '▲' : '▼'}</Text>
             </Pressable>
@@ -515,7 +515,7 @@ function AppInner() {
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.stripRow}>
                   {S.favs.map((f) => (
                     <Pressable key={f.id} onPress={() => openIt(f)} onLongPress={() => toggleFav(f)} style={st.egg} accessibilityRole="button" accessibilityLabel={nameOf(f)}>
-                      <GoldEgg size={40} />
+                      <GoldCapsule size={40} />
                       <Text numberOfLines={1} style={[st.eggT, { color: C.ink }]}>{nameOf(f)}</Text>
                     </Pressable>
                   ))}
@@ -526,7 +526,7 @@ function AppInner() {
           </View>
         )}
 
-        {/* Bad eggs: only once there is one, and folded until tapped. */}
+        {/* Duds: only once there is one, and folded until tapped. */}
         {(S.hidden || []).length > 0 && (
           <View style={[box, st.strip, { marginTop: (S.favs || []).length ? 12 : 26 }]}>
             <Pressable onPress={() => setShowBad(!showBad)} style={st.stripHead} accessibilityRole="button">
