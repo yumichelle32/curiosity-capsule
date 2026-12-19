@@ -111,6 +111,18 @@ const idOf = (x) => x.key || 'kw:' + String(x.en || '').toLowerCase();
 const hotCapsules = (trends) => trends.map((t) => ({ ...t, key: 'topic:' + t.en.toLowerCase() }));
 
 
+// A new day: twists refill and the gentle streak moves on.
+// A day in a row adds one; a missed day only takes one away (never back to zero).
+// People who used the app before streaks existed have no lastVisit yet, so their last
+// day of use (date) counts instead.
+const newDay = (st, today) => {
+  const last = st.lastVisit || st.date;
+  const gap = last ? Math.round((new Date(today) - new Date(last)) / 864e5) : 0;
+  const prev = st.run || 1;
+  const run = !last ? 1 : gap <= 1 ? prev + 1 : Math.max(1, prev - (gap - 1));
+  return { ...st, date: today, cur: null, count: 0, done: false, lastVisit: today, run, bonus: Math.min(run - 1, MAX_BONUS), welcome: true };
+};
+
 const initial = (today) => ({
   date: today, cur: null, count: 0, done: false, hist: [], seenHot: [], recent: [], favs: [], hidden: [],
   exclude: [], platform: 'tiktok', lang: null,
@@ -160,12 +172,7 @@ function AppInner() {
         const raw = await AsyncStorage.getItem(KEY);
         if (raw) st = { ...st, ...JSON.parse(raw) };
       } catch (e) {}
-      if (st.date !== today) {
-        // Gentle streak: a day in a row adds one; a missed day only takes one away (never back to zero).
-        const gap = st.lastVisit ? Math.round((new Date(today) - new Date(st.lastVisit)) / 864e5) : 0;
-        const run = !st.lastVisit ? 1 : gap <= 1 ? (st.run || 0) + 1 : Math.max(1, (st.run || 1) - (gap - 1));
-        st = { ...st, date: today, cur: null, count: 0, done: false, lastVisit: today, run, bonus: Math.min(run - 1, MAX_BONUS), welcome: true };
-      }
+      if (st.date !== today) st = newDay(st, today);
       if (!LANGS.some((l) => l.k === st.lang)) {
         const loc = Intl.DateTimeFormat().resolvedOptions().locale || 'en';
         st.lang = loc.startsWith('es') ? 'es' : 'en';
@@ -183,7 +190,17 @@ function AppInner() {
     // Coming back to the app: if the last check was over 30 minutes ago, fetch the newest
     // trending videos and keywords (the server updates trending twice a day).
     const sub = AppState.addEventListener('change', (state) => {
-      if (state !== 'active' || Date.now() - lastRefresh.current < 30 * 60 * 1000) return;
+      if (state !== 'active') return;
+      // The phone kept the app open past midnight: start the new day without a restart.
+      const now = dayKey();
+      setS((cur) => {
+        if (!cur || cur.date === now) return cur;
+        const next = newDay(cur, now);
+        AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
+        drop.setValue(0);
+        return next;
+      });
+      if (Date.now() - lastRefresh.current < 30 * 60 * 1000) return;
       lastRefresh.current = Date.now();
       loadTrends(dayKey(), true).then((t) => t.length && setTrends(t));
       loadKeywords().then((k) => k.length && setPool(k));
