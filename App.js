@@ -318,9 +318,7 @@ function AppInner() {
   const openIt = async (x0 = t, plat = P) => {
     const x = withQ(x0, plat);
     // On desktop there is no phone app to deep-link into, so only web links are used.
-    let urls = Platform.OS === 'web' ? plat.urls(x).filter((u) => u.startsWith('http')) : plat.urls(x);
-    // Test switch: try TikTok's web search link first (iOS hands it to the TikTok app).
-    if (plat === PLATFORMS.tiktok && S.ttWeb) urls = [...urls].reverse();
+    const urls = Platform.OS === 'web' ? plat.urls(x).filter((u) => u.startsWith('http')) : plat.urls(x);
     // No automatic copy to the clipboard here: TikTok reads the clipboard when it opens,
     // which can stop it from following the link.
     for (const url of urls) {
@@ -521,20 +519,6 @@ function AppInner() {
           <Pressable onPress={() => update({ count: 0 })} style={[btn, { marginTop: 14, borderStyle: 'dashed' }]} accessibilityRole="button">
             <Text style={[st.btnT, { color: C.ink }]}>{L.reset}</Text>
           </Pressable>
-        )}
-
-        {TEST_TOOLS && (
-          <View style={{ marginTop: 14 }}>
-            <Text style={[st.small, { color: C.soft, marginBottom: 6 }]}>TikTok link (test version)</Text>
-            <View style={st.chips}>
-              {[[false, 'App link'], [true, 'Web link']].map(([v, label]) => (
-                <Pressable key={label} onPress={() => update({ ttWeb: v })} accessibilityRole="button"
-                  style={[st.chip, { borderColor: C.line, backgroundColor: !!S.ttWeb === v ? C.ink : 'transparent' }]}>
-                  <Text style={[st.chipT, { color: !!S.ttWeb === v ? C.bg : C.ink }]}>{label}</Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
         )}
 
         {/* Gold capsules: only once there is one, folded like the duds until tapped. */}
