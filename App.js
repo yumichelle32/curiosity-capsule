@@ -16,7 +16,9 @@ import { captureRef } from 'react-native-view-shot';
 import * as Sharing from 'expo-sharing';
 import { CATS, GROUPS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
-import { THEMES, THEME_KEYS, themeFor } from './themes';
+import { THEMES, THEME_KEYS, themeFor, FONT_FILES } from './themes';
+import { useFonts } from 'expo-font';
+import CapsuleHero, { Contour } from './CapsuleHero';
 
 const KEY = 'capsule-state-v3';
 const DAILY_LIMIT = 10;
@@ -117,6 +119,7 @@ const initial = (today) => ({
 function AppInner() {
   const scheme = useColorScheme();
   const dark = scheme === 'dark';
+  useFonts(FONT_FILES); // text falls back to the phone's font until these are ready
   const [themeKey, setThemeKey] = useState('sunny');
   const T = themeFor(themeKey, dark);
   const C = T.C;
@@ -171,7 +174,7 @@ function AppInner() {
       // Hidden capsules come back after HIDE_DAYS, so nobody builds a permanent bubble.
       st.hidden = (st.hidden || []).filter((h) => !h.at || Date.now() - h.at < HIDE_DAYS * 864e5);
       if (st.cur) drop.setValue(1);
-      setThemeKey(THEMES[st.theme] ? st.theme : 'sunny');
+      setThemeKey(themeFor(st.theme).key);
       setS(st);
     })();
     loadTrends(today).then(setTrends);
@@ -366,16 +369,27 @@ function AppInner() {
   const limit = DAILY_LIMIT + (S.bonus || 0);
   const left = Math.max(limit - S.count, 0);
   const hotLeft = hotCapsules(trends).filter((x) => !S.seenHot.includes(x.key)).length;
-  const box = [st.box, { backgroundColor: C.card, borderColor: C.line, shadowColor: T.soft ? '#b0707f' : C.line }];
-  const btn = [st.btn, { backgroundColor: C.card, borderColor: C.line }];
+  const box = [st.box, { backgroundColor: C.card, borderColor: C.line, shadowColor: T.boxShadow === 'soft' ? '#5a3a2a' : C.line }];
+  const btn = [st.btn, { backgroundColor: T.btn2 ? T.btn2.bg : C.card, borderColor: C.line }];
+  // How a tag looks depends on the look: solid color, soft tint, outlined, or just colored text.
+  const tagStyle = (color, hot) => {
+    const h = T.hotTag || { bg: GOLD, fg: '#1b1f3b' };
+    if (T.tags === 'text') return [{ backgroundColor: 'transparent', paddingHorizontal: 0 }, { color: hot ? h.fg : C.soft }];
+    if (T.tags === 'outline') return [{ backgroundColor: 'transparent', borderWidth: 1, borderColor: hot ? h.fg : C.line }, { color: hot ? h.fg : C.soft }];
+    if (hot) return [{ backgroundColor: h.bg }, { color: h.fg }];
+    if (T.tags === 'soft') return [{ backgroundColor: color + '22' }, { color }];
+    return [{ backgroundColor: color }, null];
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'left', 'right']}>
       <StatusBar style={T.isDark ? 'light' : 'dark'} />
+      {T.pattern === 'contour' && <Contour color={T.primary} />}
       <ScrollView contentContainerStyle={st.wrap}>
         <View style={st.head}>
           <View style={{ flex: 1 }}>
-            <Text style={[st.h1, { color: C.ink }]}>{L.title}</Text>
+            {!!T.kicker && <Text style={[st.kicker, { color: T.kickerColor || C.soft }]}>{T.kicker[S.lang] || T.kicker.en}</Text>}
+            <Text style={[st.h1, { color: C.ink }]}>{L.title}{T.decor ? ' ' + T.decor : ''}</Text>
             <Text style={[st.sub, { color: C.soft }]}>{L.sub}</Text>
           </View>
           <Pressable onPress={() => update({ lang: LANGS[(LANGS.findIndex((l) => l.k === S.lang) + 1) % LANGS.length].k })} style={[btn, st.langBtn]} accessibilityRole="button" accessibilityLabel={L.language}>
@@ -399,7 +413,9 @@ function AppInner() {
         )}
 
         <Pressable onPress={() => twist()} style={{ alignSelf: 'center', marginVertical: 8 }} accessibilityRole="button" accessibilityLabel={L.twist}>
-          <Machine width={mW} knob={knob} drop={drop} shake={shake} pop={pop} hot={Math.min(hotLeft, 4)} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} skin={T.machine} />
+          {T.hero === 'capsule'
+            ? <CapsuleHero width={Math.min(width - 32, 360)} knob={knob} drop={drop} shake={shake} pop={pop} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} skin={T.capsule} motion={T.motion} />
+            : <Machine width={mW} knob={knob} drop={drop} shake={shake} pop={pop} hot={Math.min(hotLeft, 4)} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} skin={T.machine} />}
         </Pressable>
 
         <Animated.View style={[box, { opacity: cardIn, transform: [{ translateY: cardIn.interpolate({ inputRange: [0, 1], outputRange: [-60, 0] }) }, { scale: cardIn.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}>
@@ -413,15 +429,15 @@ function AppInner() {
             <View>
               <Pressable onPress={go} accessibilityRole="button" style={({ pressed }) => pressed && { opacity: 0.6 }}>
               <View style={[st.row, { gap: 8 }]}>
-                {t.hot && <View style={[st.tag, { backgroundColor: T.softTags ? '#fbe7c2' : GOLD }]}><Text style={[st.tagT, { color: T.softTags ? '#9a6a12' : '#1b1f3b' }]}>{t.origin === 'x' ? L.hotX : L.hot}</Text></View>}
-                <View style={[st.tag, { backgroundColor: T.softTags ? CATS[t.cat].color + '22' : CATS[t.cat].color }]}><Text style={[st.tagT, T.softTags && { color: CATS[t.cat].color }]}>{cat(t.cat)}</Text></View>
+                {t.hot && <View style={[st.tag, tagStyle(GOLD, true)[0]]}><Text style={[st.tagT, tagStyle(GOLD, true)[1]]}>{t.origin === 'x' ? L.hotX : L.hot}</Text></View>}
+                <View style={[st.tag, tagStyle(CATS[t.cat].color)[0]]}><Text style={[st.tagT, tagStyle(CATS[t.cat].color)[1]]}>{cat(t.cat)}</Text></View>
               </View>
               <Text style={[st.topic, { color: C.ink }]}>{nameOf(t)}</Text>
               <Text style={[st.hook, { color: C.ink }]}>{hookOf(t)}</Text>
               {t.likes > 0 && <Text style={[st.small, { color: C.soft }]}>♥ {t.likes >= 1000 ? (t.likes / 1000).toFixed(1) + 'k' : t.likes}{t.author ? ` · @${t.author}` : ''}</Text>}
               <Text style={[st.small, { color: C.soft, marginBottom: 14 }]}>{L.search}: {P.kw(withQ(t, P))}</Text>
               </Pressable>
-              <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: '#fff' }]}>{L.open(P.name)}</Text></Pressable>
+              <Pressable onPress={go} style={[st.btn, st.black]}><Text style={[st.btnT, { color: T.onSecond }]}>{L.open(P.name)}</Text></Pressable>
               {/* A trend from X can also be seen where it started. */}
               {t.origin === 'x' && S.platform !== 'x' && (
                 <>
@@ -627,45 +643,55 @@ const makeStyles = (T) => {
   const H = T.heavy || '800';
   const f = (n) => Math.round(n * T.fs);
   const r = (n) => Math.round(n * T.radius);
+  // A look's own font if it has one; otherwise the phone's font at the given weight.
+  const F = (fam, w) => (fam ? { fontFamily: fam } : w ? { fontWeight: w } : {});
+  const ff = T.ff || {};
+  const shadow = T.boxShadow === 'soft'
+    ? { shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.08, shadowRadius: 20, elevation: 2 }
+    : T.boxShadow === 'none' ? { shadowOpacity: 0 }
+    : { shadowOffset: { width: T.shadow, height: T.shadow }, shadowOpacity: T.shadow ? 1 : 0, shadowRadius: 0 };
+  const upper = T.upperButtons ? { textTransform: 'uppercase', letterSpacing: 0.5 } : {};
+  const titleCase = T.titleCase === 'lower' ? { textTransform: 'lowercase' } : T.titleCase === 'upper' ? { textTransform: 'uppercase' } : {};
   return StyleSheet.create({
+  kicker: { fontSize: f(12), marginBottom: 2, ...F(ff.mono || ff.med, '600'), letterSpacing: ff.mono ? 1 : 0 },
   eggs: { flexDirection: 'row', flexWrap: 'wrap', gap: 4 },
   strip: { paddingVertical: 14 },
   stripHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   stripRow: { gap: 6, paddingVertical: 8 },
   egg: { width: 58, alignItems: 'center' },
-  eggT: { fontSize: f(10), fontWeight: '600', width: 56, textAlign: 'center' },
+  eggT: { fontSize: f(10), ...F(ff.med, '600'), width: 56, textAlign: 'center' },
   welcome: { marginTop: 12, borderWidth: bw, borderRadius: r(16), paddingVertical: 10, paddingHorizontal: 14, borderStyle: 'dashed' },
-  welcomeT: { fontSize: f(15), fontWeight: '700', lineHeight: f(21) },
+  welcomeT: { fontSize: f(15), ...F(ff.med, '700'), lineHeight: f(21) },
   offscreen: { position: 'absolute', left: -2000, top: 0 },
   footer: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 32 },
   wrap: { padding: 16, paddingBottom: 48, width: '100%', maxWidth: 560, alignSelf: 'center' },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  h1: { fontSize: f(32), fontWeight: H, letterSpacing: -0.5, lineHeight: f(36) },
-  sub: { fontSize: f(16), marginTop: 4 },
+  h1: { fontSize: f(32 * (T.titleScale || 1)), ...F(ff.display, H), letterSpacing: T.titleSpacing, lineHeight: f(38 * (T.titleScale || 1)), ...titleCase },
+  sub: { fontSize: f(16), marginTop: 4, ...F(ff.body) },
   langBtn: { minWidth: 48, paddingHorizontal: 12 },
   pills: { flexDirection: 'row', gap: 10, marginTop: 14 },
   pill: { borderWidth: bw, borderRadius: r(14), paddingVertical: 6, paddingHorizontal: 14, alignItems: 'center' },
-  pillN: { fontSize: f(24), fontWeight: H, fontVariant: ['tabular-nums'] },
-  small: { fontSize: f(13) },
-  box: { borderWidth: bw, borderRadius: r(22), padding: 20, ...(T.soft ? { shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.12, shadowRadius: 18, elevation: 3 } : { shadowOffset: { width: T.shadow, height: T.shadow }, shadowOpacity: T.shadow ? 1 : 0, shadowRadius: 0 }) },
+  pillN: { fontSize: f(24), ...F(ff.bold, H), fontVariant: ['tabular-nums'] },
+  small: { fontSize: f(13), ...F(ff.body) },
+  box: { borderWidth: bw, borderRadius: r(22), padding: 20, ...shadow },
   tag: { alignSelf: 'flex-start', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 3 },
-  tagT: { color: '#fff', fontWeight: '700', fontSize: f(14) },
-  topic: { fontSize: f(34), fontWeight: H, letterSpacing: -0.5, marginTop: 10, marginBottom: 6 },
-  hook: { fontSize: f(17), lineHeight: f(24), marginBottom: 12 },
-  btn: { borderWidth: bw, borderRadius: r(14), minHeight: Math.round(48 * Math.max(T.fs, 1)), paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
-  btnT: { fontSize: f(16), fontWeight: '700' },
+  tagT: { color: '#fff', ...F(ff.med, '700'), fontSize: f(14), ...upper },
+  topic: { fontSize: f(34 * (T.titleScale || 1)), ...F(ff.display, H), letterSpacing: T.titleSpacing, marginTop: 10, marginBottom: 6, ...(T.titleCase === 'upper' ? titleCase : {}) },
+  hook: { fontSize: f(17), lineHeight: f(24), marginBottom: 12, ...F(ff.body) },
+  btn: { borderWidth: T.btnBw != null ? T.btnBw : bw, borderRadius: T.btnRadius != null ? T.btnRadius : r(14), minHeight: Math.round(48 * Math.max(T.fs, 1)), paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', marginTop: 10 },
+  btnT: { fontSize: f(16), ...F(ff.med, '700'), ...upper },
   red: { backgroundColor: T.primary, borderColor: T.primaryLine },
   black: { backgroundColor: T.second, borderColor: T.second },
   green: { backgroundColor: T.good, borderColor: T.goodLine },
   row: { flexDirection: 'row', gap: 10 },
   flex: { flex: 1 },
-  h3: { fontSize: f(17), fontWeight: H, marginBottom: 6 },
+  h3: { fontSize: f(17), ...F(ff.bold, H), marginBottom: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { borderWidth: bw, borderRadius: 999, paddingHorizontal: 12, minHeight: 40, justifyContent: 'center' },
-  chipT: { fontSize: f(14), fontWeight: '600' },
+  chip: { borderWidth: Math.max(bw, 1), borderRadius: 999, paddingHorizontal: 12, minHeight: 40, justifyContent: 'center' },
+  chipT: { fontSize: f(14), ...F(ff.med, '600') },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 8 },
-  cap: { width: '48%', flexGrow: 1, borderWidth: bw, borderRadius: r(16), padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  dot: { width: 20, height: 20, borderRadius: 10, borderWidth: bw },
-  capT: { fontSize: f(15), fontWeight: '700' },
+  cap: { width: '48%', flexGrow: 1, borderWidth: Math.max(bw, 1), borderRadius: r(16), padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  dot: { width: 20, height: 20, borderRadius: 10, borderWidth: Math.max(bw, 1) },
+  capT: { fontSize: f(15), ...F(ff.med, '700') },
   });
 };
