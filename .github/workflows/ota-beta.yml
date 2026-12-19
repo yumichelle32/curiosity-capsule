@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['App.js', 'themes.js', 'CapsuleHero.js', 'Machine.js', 'EggFx.js', 'BadEgg.js', 'ShareCard.js', 'topics.js', 'trends.js', 'config.js']
+    paths: ['App.js', 'themes.js', 'CapsuleHero.js', 'Machine.js', 'EggFx.js', 'BadEgg.js', 'ShareCard.js', 'themes.js', 'topics.js', 'trends.js', 'config.js']
 
 jobs:
   update:

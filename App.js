@@ -331,7 +331,7 @@ function AppInner() {
   const MAX_GOLD = 10;
   const hideIt = (x) => {
     setAskHide(null);
-    playFx('bad', x.hot ? GOLD : CATS[x.cat]?.color || '#999');
+    playFx('bad', T.capsule ? (x.hot ? T.capsule.hot : T.capsule.top) : x.hot ? GOLD : CATS[x.cat]?.color || '#999');
     if (Platform.OS !== 'web') {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
       setTimeout(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {}), 550); // the crack
@@ -377,6 +377,7 @@ function AppInner() {
     if (T.tags === 'text') return [{ backgroundColor: 'transparent', paddingHorizontal: 0 }, { color: hot ? h.fg : C.soft }];
     if (T.tags === 'outline') return [{ backgroundColor: 'transparent', borderWidth: 1, borderColor: hot ? h.fg : C.line }, { color: hot ? h.fg : C.soft }];
     if (hot) return [{ backgroundColor: h.bg }, { color: h.fg }];
+    if (T.catTag) return [{ backgroundColor: T.catTag.bg }, { color: T.catTag.fg }];
     if (T.tags === 'soft') return [{ backgroundColor: color + '22' }, { color }];
     return [{ backgroundColor: color }, null];
   };
@@ -492,7 +493,7 @@ function AppInner() {
             </View>
           )}
           {!!msg && <Text style={[st.small, { color: C.ink, marginTop: 10, fontWeight: '700' }]}>{msg}</Text>}
-          <EggFx type={fx?.type} p={fxP} color={fx?.color} line={C.line} title={L.rareTitle} sub={L.rareSub} />
+          <EggFx type={fx?.type} p={fxP} color={fx?.color} line={C.line} title={L.rareTitle} sub={L.rareSub} fx={T.fx} />
         </Animated.View>
 
         {TEST_TOOLS && (

@@ -24,6 +24,10 @@ export const FONT_FILES = {
   'Outfit-SemiBold': require('@expo-google-fonts/outfit/600SemiBold/Outfit_600SemiBold.ttf'),
   'Barlow-Bold': require('@expo-google-fonts/barlow-condensed/700Bold/BarlowCondensed_700Bold.ttf'),
   'Barlow-SemiBold': require('@expo-google-fonts/barlow-condensed/600SemiBold/BarlowCondensed_600SemiBold.ttf'),
+  'Bodoni-SemiBoldItalic': require('@expo-google-fonts/bodoni-moda/600SemiBold_Italic/BodoniModa_600SemiBold_Italic.ttf'),
+  'Jost-Regular': require('@expo-google-fonts/jost/400Regular/Jost_400Regular.ttf'),
+  'Jost-Medium': require('@expo-google-fonts/jost/500Medium/Jost_500Medium.ttf'),
+  'Jost-SemiBold': require('@expo-google-fonts/jost/600SemiBold/Jost_600SemiBold.ttf'),
   'PlexMono-Regular': require('@expo-google-fonts/ibm-plex-mono/400Regular/IBMPlexMono_400Regular.ttf'),
 };
 
@@ -51,6 +55,9 @@ export const THEMES = {
   // ---- For girls ----
   clean: {
     name: { en: 'Clean Girl', es: 'Clean Girl', zh: '奶咖白' }, emoji: '🤍',
+    fx: { spark: '#c9a46a', glyphs: ['✦', '·'], sparkSize: 18, rareBg: 'rgba(255,255,255,0.95)', rays: 24, ray: '#d8c3a5', rayW: 2, rayH: 80, rayOpacity: 0.8, ring: '#d8c3a5',
+      bravo: { color: '#2b2522', size: 60, font: 'Fraunces-Italic', spacing: -0.5 }, sub: { color: '#8b7f76', size: 16, font: 'Inter-Regular' },
+      badShell: '#fbf8f3', badLine: '#b8a998', badSw: 0.6 },
     hero: 'capsule', capsule: { top: '#d8c3a5', bottom: '#fbf8f3', hot: '#c9a46a', gloss: true },
     ff: { display: 'Fraunces-Italic', body: 'Inter-Regular', med: 'Inter-Medium', bold: 'Inter-SemiBold' },
     titleCase: 'lower', titleSpacing: -0.3, bw: 1, boxShadow: 'soft', shadow: 0, radius: 1,
@@ -60,6 +67,9 @@ export const THEMES = {
   },
   coquette: {
     name: { en: 'Coquette', es: 'Coquette', zh: '芭蕾粉' }, emoji: '🎀',
+    fx: { spark: '#e0577c', glyphs: ['♡', '✦'], sparkSize: 18, rareBg: 'rgba(255,250,250,0.95)', rays: 24, ray: '#f2a7b5', rayW: 2, rayH: 80, rayOpacity: 0.8, ring: '#f2a7b5',
+      bravo: { color: '#8c2638', size: 60, font: 'Playfair-MediumItalic' }, sub: { color: '#a06a74', size: 16, font: 'DMSans-Regular' },
+      badShell: '#fffafa', badLine: '#d99aab', badSw: 0.6 },
     hero: 'capsule', capsule: { top: '#f2a7b5', bottom: '#fffafa', hot: '#e0577c', gloss: true },
     ff: { display: 'Playfair-MediumItalic', body: 'DMSans-Regular', med: 'DMSans-Medium', bold: 'DMSans-Bold' },
     titleSpacing: -0.3, bw: 1, boxShadow: 'soft', shadow: 0, radius: 1.1, decor: '🎀',
@@ -69,6 +79,9 @@ export const THEMES = {
   },
   astro: {
     name: { en: 'Mono', es: 'Mono', zh: '黑白星座' }, emoji: '🌙',
+    fx: { spark: '#f2efe9', glyphs: ['✦', '✧', '·'], sparkSize: 16, rareBg: 'rgba(14,14,14,0.95)', rays: 36, ray: '#f2efe9', rayW: 1, rayH: 90, rayOpacity: 0.45, ring: '#f2efe9',
+      bravo: { color: '#f2efe9', size: 68, font: 'Cormorant-Medium' }, sub: { color: '#9b978f', size: 14, font: 'SpaceMono-Regular' },
+      badShell: '#2a2a2a', badLine: '#9b978f', badSw: 0.6 },
     hero: 'capsule', capsule: { top: '#e9e4da', bottom: '#2a2a2a', hot: '#c9a46a', gloss: true },
     ff: { display: 'Cormorant-Medium', body: 'SpaceMono-Regular', med: 'SpaceMono-Regular', bold: 'SpaceMono-Bold' },
     titleSpacing: 0, titleScale: 1.15, bw: 1, boxShadow: 'none', shadow: 0, radius: 1,
@@ -78,6 +91,9 @@ export const THEMES = {
   },
   mocha: {
     name: { en: 'Mocha', es: 'Moca', zh: '摩卡' }, emoji: '☕',
+    fx: { spark: '#c9a46a', glyphs: ['✦', '·'], sparkSize: 18, rareBg: 'rgba(250,244,238,0.95)', rays: 24, ray: '#c9a46a', rayW: 2, rayH: 80, rayOpacity: 0.7, ring: '#a66f52',
+      bravo: { color: '#3b2419', size: 62, font: 'DMSerif-Regular' }, sub: { color: '#8a6a58', size: 16, font: 'Outfit-Regular' },
+      badShell: '#faf4ee', badLine: '#8a6a58', badSw: 0.6 },
     hero: 'capsule', capsule: { top: '#a66f52', bottom: '#faf4ee', hot: '#c9a46a', gloss: true },
     ff: { display: 'DMSerif-Regular', body: 'Outfit-Regular', med: 'Outfit-Medium', bold: 'Outfit-SemiBold' },
     titleSpacing: -0.3, bw: 1, boxShadow: 'soft', shadow: 0, radius: 1,
@@ -85,10 +101,26 @@ export const THEMES = {
     colors: { bg: '#efe2d6', ink: '#3b2419', soft: '#8a6a58', card: '#faf4ee', line: '#e2cfbf' },
     primary: '#7a4a33', primaryLine: '#7a4a33', second: '#7a4a33', good: '#7a4a33', goodLine: '#7a4a33', onPrimary: '#fff',
   },
+  editorial: {
+    name: { en: 'Editorial', es: 'Revista', zh: '杂志风' }, emoji: '📰',
+    fx: { spark: '#d81f3a', glyphs: ['✦', '·'], sparkSize: 16, rareBg: 'rgba(255,255,255,0.96)', rays: 36, ray: '#111111', rayW: 1, rayH: 90, rayOpacity: 0.25, ring: '#d81f3a',
+      bravo: { color: '#d81f3a', size: 66, font: 'Bodoni-SemiBoldItalic' }, sub: { color: '#111111', size: 15, font: 'Jost-Regular' },
+      badShell: '#f6f6f6', badLine: '#777777', badSw: 0.6 },
+    hero: 'capsule', capsule: { top: '#d81f3a', bottom: '#f6f6f6', hot: '#111111', gloss: true },
+    ff: { display: 'Bodoni-SemiBoldItalic', body: 'Jost-Regular', med: 'Jost-Medium', bold: 'Jost-SemiBold', mono: 'Jost-Medium' },
+    kicker: { en: 'THE CURIOSITY ISSUE · NO. 12', es: 'LA EDICIÓN CURIOSA · N.º 12', zh: 'THE CURIOSITY ISSUE · NO. 12' }, kickerColor: '#d81f3a',
+    titleSpacing: -0.5, titleScale: 1.05, bw: 1, boxShadow: 'none', shadow: 0, radius: 0.2, btnRadius: 2,
+    tags: 'solid', hotTag: { bg: '#111111', fg: '#ffffff' }, catTag: { bg: '#f3f3f3', fg: '#111111' },
+    colors: { bg: '#ffffff', ink: '#111111', soft: '#777777', card: '#ffffff', line: '#e2e2e2' },
+    primary: '#d81f3a', primaryLine: '#d81f3a', second: '#d81f3a', good: '#d81f3a', goodLine: '#d81f3a', onPrimary: '#fff',
+  },
 
   // ---- For boys ----
   minimal: {
     name: { en: 'Minimal', es: 'Minimal', zh: '简约' }, emoji: '⚪️',
+    fx: { spark: '#0071e3', glyphs: ['●'], sparkSize: 8, rareBg: 'rgba(255,255,255,0.96)', rays: 0, ring: '#0071e3',
+      bravo: { color: '#1d1d1f', size: 56, weight: '700', spacing: -1.5 }, sub: { color: '#6e6e73', size: 16, weight: '500' },
+      badShell: '#f5f5f7', badLine: '#86868b', badSw: 0.6 },
     hero: 'capsule', capsule: { top: '#1d1d1f', bottom: '#f5f5f7', hot: '#ff9f0a', gloss: true },
     ff: {}, // the phone's own font (San Francisco), like Apple's apps
     kicker: { en: 'Today', es: 'Hoy', zh: '今天' }, titleSpacing: -0.8,
@@ -99,6 +131,9 @@ export const THEMES = {
   },
   outdoor: {
     name: { en: 'Outdoor', es: 'Montaña', zh: '户外' }, emoji: '⛰️',
+    fx: { spark: '#c8f169', glyphs: ['▲', '·'], sparkSize: 14, rareBg: 'rgba(43,47,44,0.96)', rays: 36, ray: '#c8f169', rayW: 1, rayH: 90, rayOpacity: 0.45, ring: '#c8f169',
+      bravo: { color: '#c8f169', size: 64, font: 'Barlow-Bold', upper: true, spacing: 1 }, sub: { color: '#a3aa9f', size: 15, font: 'Inter-Regular' },
+      badShell: '#3d433e', badLine: '#a3aa9f', badSw: 0.6 },
     hero: 'capsule', capsule: { top: '#7d8b6a', bottom: '#3d433e', hot: '#c8f169', gloss: false },
     ff: { display: 'Barlow-Bold', body: 'Inter-Regular', med: 'Barlow-SemiBold', bold: 'Barlow-Bold', mono: 'PlexMono-Regular' },
     titleCase: 'upper', titleSpacing: 0.2, titleScale: 1.15, kickerColor: '#c8f169', kicker: { en: 'ALT 2,341M · N 47°36′', es: 'ALT 2.341M · N 47°36′', zh: 'ALT 2,341M · N 47°36′' },

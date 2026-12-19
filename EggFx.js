@@ -4,10 +4,23 @@ import BadEgg, { GoldEgg } from './BadEgg';
 
 const RAYS = Array.from({ length: 10 }, (_, i) => (i / 10) * Math.PI * 2);
 
+// How the effects look in the original Sunny style. Each look can change any of these (themes.js `fx`).
+const DEFAULT_FX = {
+  spark: '#f5b301', glyphs: ['★', '✦'], sparkSize: 22,
+  rareBg: 'rgba(255, 250, 240, 0.88)', rays: 12, ray: '#ffd84d', rayW: 14, rayH: 70, rayOpacity: 0.7, ring: null,
+  bravo: { color: '#e8322b', size: 54, weight: '900', spacing: -1, shadow: '#f5b301' },
+  sub: { color: '#1b1f3b', size: 20, weight: '800' },
+  badShell: '#f1ece0', badLine: null, badSw: 1,
+};
+const font = (o) => (o.font ? { fontFamily: o.font } : { fontWeight: o.weight });
+
 // Little animation shown over the capsule card when it becomes a golden egg or a bad egg.
 // `p` runs from 0 to 1; the parent starts it and clears `type` when it ends.
-function EggFx({ type, p, color, line, title, sub }) {
+function EggFx({ type, p, color, line, title, sub, fx: themeFx }) {
   if (!type) return null;
+  const fx = { ...DEFAULT_FX, ...(themeFx || {}) };
+  const glyph = (i) => fx.glyphs[i % fx.glyphs.length];
+  const sparkStyle = { color: fx.spark, fontSize: fx.sparkSize };
   if (type === 'rare') {
     // A trending ("rare") capsule: gold rays spin out behind a bouncing "Bravo!".
     const show = p.interpolate({ inputRange: [0, 0.08, 0.82, 1], outputRange: [0, 1, 1, 0] });
@@ -15,25 +28,39 @@ function EggFx({ type, p, color, line, title, sub }) {
     const turn = p.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '70deg'] });
     const rayLen = p.interpolate({ inputRange: [0, 0.3], outputRange: [0.2, 1], extrapolate: 'clamp' });
     return (
-      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, st.center, st.rareBg, { opacity: show }]}>
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, st.center, st.rareBg, { backgroundColor: fx.rareBg, opacity: show }]}>
         <Animated.View style={[st.center, st.over, { transform: [{ rotate: turn }, { scale: rayLen }] }]}>
-          {Array.from({ length: 12 }, (_, i) => (
-            <View key={i} style={[st.ray, { transform: [{ rotate: `${i * 30}deg` }, { translateY: -95 }] }]} />
+          {Array.from({ length: fx.rays }, (_, i) => (
+            <View key={i} style={[st.ray, {
+              width: fx.rayW, height: fx.rayH, borderRadius: fx.rayW / 2, backgroundColor: fx.ray, opacity: fx.rayOpacity,
+              transform: [{ rotate: `${(i * 360) / fx.rays}deg` }, { translateY: -(fx.rayH / 2 + 60) }],
+            }]} />
           ))}
         </Animated.View>
+        {fx.ring && [0, 0.12].map((delay, i) => (
+          <Animated.View key={'r' + i} style={[st.over, {
+            width: 120, height: 120, borderRadius: 60, borderWidth: 1.5, borderColor: fx.ring,
+            opacity: p.interpolate({ inputRange: [delay, delay + 0.1, delay + 0.6], outputRange: [0, 0.9, 0], extrapolate: 'clamp' }),
+            transform: [{ scale: p.interpolate({ inputRange: [delay, delay + 0.6], outputRange: [0.4, 2.6], extrapolate: 'clamp' }) }],
+          }]} />
+        ))}
         {RAYS.map((a, i) => {
           const d = p.interpolate({ inputRange: [0.1, 0.55], outputRange: [20, 130], extrapolate: 'clamp' });
           const o = p.interpolate({ inputRange: [0.1, 0.25, 0.6], outputRange: [0, 1, 0], extrapolate: 'clamp' });
           return (
-            <Animated.Text key={i} style={[st.spark, { opacity: o, transform: [
+            <Animated.Text key={i} style={[st.spark, sparkStyle, { opacity: o, transform: [
               { translateX: Animated.multiply(d, Math.cos(a)) }, { translateY: Animated.multiply(d, Math.sin(a) * 0.7) }] }]}>
-              {i % 2 ? '✦' : '★'}
+              {glyph(i)}
             </Animated.Text>
           );
         })}
         <Animated.View style={[st.center, { transform: [{ scale: pop }] }]}>
-          <Text style={st.bravo}>{title}</Text>
-          <Text style={st.bravoSub}>{sub}</Text>
+          <Text style={[st.bravo, font(fx.bravo), {
+            color: fx.bravo.color, fontSize: fx.bravo.size, letterSpacing: fx.bravo.spacing || 0,
+            textShadowColor: fx.bravo.shadow || 'transparent', textShadowOffset: fx.bravo.shadow ? { width: 3, height: 3 } : { width: 0, height: 0 },
+            ...(fx.bravo.upper ? { textTransform: 'uppercase' } : {}),
+          }]}>{title}</Text>
+          <Text style={[st.bravoSub, font(fx.sub), { color: fx.sub.color, fontSize: fx.sub.size }]}>{sub}</Text>
         </Animated.View>
       </Animated.View>
     );
@@ -49,9 +76,9 @@ function EggFx({ type, p, color, line, title, sub }) {
           const d = p.interpolate({ inputRange: [0.15, 0.6], outputRange: [10, 85], extrapolate: 'clamp' });
           const o = p.interpolate({ inputRange: [0.15, 0.3, 0.65], outputRange: [0, 1, 0], extrapolate: 'clamp' });
           return (
-            <Animated.Text key={i} style={[st.spark, { opacity: o, transform: [
+            <Animated.Text key={i} style={[st.spark, sparkStyle, { opacity: o, transform: [
               { translateX: Animated.multiply(d, Math.cos(a)) }, { translateY: Animated.multiply(d, Math.sin(a)) }] }]}>
-              {i % 2 ? '✦' : '★'}
+              {glyph(i)}
             </Animated.Text>
           );
         })}
@@ -71,10 +98,10 @@ function EggFx({ type, p, color, line, title, sub }) {
   return (
     <View pointerEvents="none" style={[StyleSheet.absoluteFill, st.center]}>
       <Animated.View style={{ opacity: Animated.multiply(appear, whole), transform: [{ translateX: shake }] }}>
-        <BadEgg size={110} color={color} line={line} whole />
+        <BadEgg size={110} color={color} line={fx.badLine || line} shell={fx.badShell} sw={fx.badSw} whole />
       </Animated.View>
       <Animated.View style={[st.over, { opacity: cracked, transform: [{ translateY: fall }, { rotate: tilt }] }]}>
-        <BadEgg size={110} color={color} line={line} />
+        <BadEgg size={110} color={color} line={fx.badLine || line} shell={fx.badShell} sw={fx.badSw} />
       </Animated.View>
     </View>
   );
@@ -83,11 +110,11 @@ function EggFx({ type, p, color, line, title, sub }) {
 const st = StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
   over: { position: 'absolute' },
-  spark: { position: 'absolute', fontSize: 22, color: '#f5b301', fontWeight: '900' },
+  spark: { position: 'absolute', fontWeight: '900' },
   rareBg: { backgroundColor: 'rgba(255, 250, 240, 0.88)', borderRadius: 20 },
-  ray: { position: 'absolute', width: 14, height: 70, borderRadius: 7, backgroundColor: '#ffd84d', opacity: 0.7 },
-  bravo: { fontSize: 54, fontWeight: '900', color: '#e8322b', letterSpacing: -1, textShadowColor: '#f5b301', textShadowOffset: { width: 3, height: 3 }, textShadowRadius: 0 },
-  bravoSub: { fontSize: 20, fontWeight: '800', color: '#1b1f3b', marginTop: 4, textAlign: 'center' },
+  ray: { position: 'absolute' },
+  bravo: { textShadowRadius: 0, textAlign: 'center' },
+  bravoSub: { marginTop: 4, textAlign: 'center', paddingHorizontal: 16 },
 });
 
 export default memo(EggFx);
