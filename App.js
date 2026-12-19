@@ -318,7 +318,9 @@ function AppInner() {
   const openIt = async (x0 = t, plat = P) => {
     const x = withQ(x0, plat);
     // On desktop there is no phone app to deep-link into, so only web links are used.
-    const urls = Platform.OS === 'web' ? plat.urls(x).filter((u) => u.startsWith('http')) : plat.urls(x);
+    let urls = Platform.OS === 'web' ? plat.urls(x).filter((u) => u.startsWith('http')) : plat.urls(x);
+    // Test switch: try TikTok's web search link first (iOS hands it to the TikTok app).
+    if (plat === PLATFORMS.tiktok && S.ttWeb) urls = [...urls].reverse();
     // No automatic copy to the clipboard here: TikTok reads the clipboard when it opens,
     // which can stop it from following the link.
     for (const url of urls) {
@@ -388,6 +390,8 @@ function AppInner() {
   const hotLeft = hotCapsules(trends).filter((x) => !S.seenHot.includes(x.key)).length;
   const box = [st.box, { backgroundColor: C.card, borderColor: C.line, shadowColor: T.boxShadow === 'soft' ? '#5a3a2a' : C.line }];
   const btn = [st.btn, { backgroundColor: T.btn2 ? T.btn2.bg : C.card, borderColor: C.line }];
+  // Capsule colors come from the look's own palette when it has one.
+  const capColor = (c) => (T.machine?.caps ? T.machine.caps[Math.max(0, Object.keys(CATS).indexOf(c)) % T.machine.caps.length] : CATS[c]?.color || '#999');
   // How a tag looks depends on the look: solid color, soft tint, outlined, or just colored text.
   const tagStyle = (color, hot) => {
     const h = T.hotTag || { bg: GOLD, fg: '#1b1f3b' };
@@ -433,7 +437,7 @@ function AppInner() {
         <Pressable onPress={() => twist()} style={{ alignSelf: 'center', marginVertical: 8 }} accessibilityRole="button" accessibilityLabel={L.twist}>
           {T.hero === 'capsule'
             ? <CapsuleHero width={Math.min(width - 32, 360)} knob={knob} drop={drop} shake={shake} pop={pop} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} skin={T.capsule} motion={T.motion} />
-            : <Machine width={mW} knob={knob} drop={drop} shake={shake} pop={pop} hot={Math.min(hotLeft, 4)} color={t ? (t.hot ? GOLD : CATS[t.cat].color) : null} skin={T.machine} />}
+            : <Machine width={mW} knob={knob} drop={drop} shake={shake} pop={pop} hot={Math.min(hotLeft, 4)} color={t ? (t.hot ? GOLD : capColor(t.cat)) : null} skin={T.machine} />}
         </Pressable>
 
         <Animated.View style={[box, { opacity: cardIn, transform: [{ translateY: cardIn.interpolate({ inputRange: [0, 1], outputRange: [-60, 0] }) }, { scale: cardIn.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}>
@@ -517,6 +521,20 @@ function AppInner() {
           <Pressable onPress={() => update({ count: 0 })} style={[btn, { marginTop: 14, borderStyle: 'dashed' }]} accessibilityRole="button">
             <Text style={[st.btnT, { color: C.ink }]}>{L.reset}</Text>
           </Pressable>
+        )}
+
+        {TEST_TOOLS && (
+          <View style={{ marginTop: 14 }}>
+            <Text style={[st.small, { color: C.soft, marginBottom: 6 }]}>TikTok link (test version)</Text>
+            <View style={st.chips}>
+              {[[false, 'App link'], [true, 'Web link']].map(([v, label]) => (
+                <Pressable key={label} onPress={() => update({ ttWeb: v })} accessibilityRole="button"
+                  style={[st.chip, { borderColor: C.line, backgroundColor: !!S.ttWeb === v ? C.ink : 'transparent' }]}>
+                  <Text style={[st.chipT, { color: !!S.ttWeb === v ? C.bg : C.ink }]}>{label}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
         )}
 
         {/* Gold capsules: only once there is one, folded like the duds until tapped. */}
