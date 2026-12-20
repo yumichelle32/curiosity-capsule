@@ -5,7 +5,7 @@
 //   drop  0→1  it hops and lands (bounce)
 //   pop   0→1  the top half lifts open with a soft flash
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, View } from 'react-native';
+import { Animated, Easing, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { GOLD } from './trends';
 
@@ -108,6 +108,27 @@ export function Contour({ color }) {
           <Circle key={i} cx="82%" cy="12%" r={18 + i * 22 + (i % 3) * 3} stroke={color} strokeOpacity={0.09} strokeWidth={1} fill="none" />
         ))}
       </Svg>
+    </View>
+  );
+}
+
+// A light sprinkle of little shapes (hearts, stars, dots…) behind the top of the screen,
+// so the calmer looks still feel playful.
+const SPOTS = (() => {
+  let s = 7;
+  const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return Array.from({ length: 22 }, (_, i) => ({ x: r(), y: r() * 900, size: 10 + r() * 12, rot: r() * 40 - 20, i }));
+})();
+export function Sprinkles({ set }) {
+  if (!set) return null;
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 900 }}>
+      {SPOTS.map((p) => (
+        <Text key={p.i} style={{
+          position: 'absolute', left: `${p.x * 92}%`, top: p.y, fontSize: p.size, opacity: 0.55,
+          color: set.colors[p.i % set.colors.length], transform: [{ rotate: `${p.rot}deg` }],
+        }}>{set.glyphs[p.i % set.glyphs.length]}</Text>
+      ))}
     </View>
   );
 }

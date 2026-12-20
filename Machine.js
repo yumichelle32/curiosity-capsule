@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Animated, View } from 'react-native';
-import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Ellipse, G, Path, Rect, Text as SvgText } from 'react-native-svg';
 import { CATS } from './topics';
 import { GOLD } from './trends';
 
@@ -33,6 +33,128 @@ const Capsule = ({ x, y, R, color, a = 0, ln = INK, sw = 1, cb = '#fff' }) => {
   );
 };
 
+// Little decorations that give each look's machine its own personality.
+const heart = (x, y, k) => `M${x} ${y + 3 * k} C${x - 6 * k} ${y - 2 * k} ${x - 3 * k} ${y - 7 * k} ${x} ${y - 3.5 * k} C${x + 3 * k} ${y - 7 * k} ${x + 6 * k} ${y - 2 * k} ${x} ${y + 3 * k} Z`;
+const star4 = (x, y, r) => `M${x} ${y - r} Q${x + r * 0.18} ${y - r * 0.18} ${x + r} ${y} Q${x + r * 0.18} ${y + r * 0.18} ${x} ${y + r} Q${x - r * 0.18} ${y + r * 0.18} ${x - r} ${y} Q${x - r * 0.18} ${y - r * 0.18} ${x} ${y - r} Z`;
+const Flower = ({ x, y, r, c, mid }) => (
+  <G>
+    {[0, 72, 144, 216, 288].map((a) => (
+      <Circle key={a} cx={x + Math.cos((a * Math.PI) / 180) * r} cy={y + Math.sin((a * Math.PI) / 180) * r} r={r * 0.75} fill={c} />
+    ))}
+    <Circle cx={x} cy={y} r={r * 0.6} fill={mid} />
+  </G>
+);
+function Deco({ m }) {
+  const L = m.line;
+  switch (m.deco) {
+    case 'bow': // Coquette: a satin bow on the lid, pearls on the band, hearts on the body
+      return (
+        <G>
+          {Array.from({ length: 9 }, (_, i) => <Circle key={i} cx={74 + i * 19} cy={247} r={4.5} fill="#fffaf5" stroke={L} strokeWidth={0.8} />)}
+          <Path d={heart(88, 300, 2.2)} fill="#e0577c" />
+          <Path d={heart(214, 372, 1.8)} fill="#fff" stroke={L} strokeWidth={0.8} />
+          <Path d={heart(80, 410, 1.5)} fill="#fff" stroke={L} strokeWidth={0.8} />
+          <Path d={heart(222, 300, 1.4)} fill="#e0577c" />
+          <G>
+            <Path d="M150 30 C128 8 106 14 110 32 C113 46 134 40 150 30 Z" fill="#e0577c" stroke={L} strokeWidth={1.4} />
+            <Path d="M150 30 C172 8 194 14 190 32 C187 46 166 40 150 30 Z" fill="#e0577c" stroke={L} strokeWidth={1.4} />
+            <Path d="M146 32 L132 62 L142 58 L148 66 Z" fill="#c43a63" stroke={L} strokeWidth={1.2} />
+            <Path d="M154 32 L168 62 L158 58 L152 66 Z" fill="#c43a63" stroke={L} strokeWidth={1.2} />
+            <Circle cx={150} cy={31} r={7} fill="#f2a7b5" stroke={L} strokeWidth={1.4} />
+          </G>
+        </G>
+      );
+    case 'flower': // Clean Girl: daisies and gold sparkles
+      return (
+        <G>
+          <Flower x={86} y={300} r={7} c="#ffffff" mid="#e9b949" />
+          <Flower x={216} y={392} r={5.5} c="#f6d6c8" mid="#c9a46a" />
+          <Flower x={78} y={408} r={4.5} c="#ffffff" mid="#e9b949" />
+          <Path d={star4(220, 296, 9)} fill="#c9a46a" />
+          <Path d={star4(232, 318, 5)} fill="#c9a46a" />
+          <Path d={star4(46, 70, 8)} fill="#c9a46a" />
+          <Path d={star4(258, 52, 6)} fill="#e9b949" />
+          <Rect x={60} y={258} width={180} height={3} fill="#c9a46a" />
+        </G>
+      );
+    case 'stars': // Mono: a crescent moon and a little constellation
+      return (
+        <G>
+          <Path d="M92 280 A22 22 0 1 0 108 318 A17 17 0 1 1 92 280 Z" fill="#f2efe9" />
+          <Path d={star4(212, 292, 7)} fill="#f2efe9" />
+          <Path d={star4(226, 330, 4)} fill="#c9a46a" />
+          <Path d={star4(206, 360, 5)} fill="#f2efe9" />
+          <Path d="M212 292 L226 330 L206 360" stroke="#f2efe9" strokeWidth={0.8} strokeDasharray="2 3" fill="none" />
+          <Path d={star4(80, 404, 4)} fill="#c9a46a" />
+          <Path d={star4(40, 80, 7)} fill="#f2efe9" />
+          <Path d={star4(262, 40, 5)} fill="#c9a46a" />
+          <Circle cx={270} cy={110} r={2} fill="#f2efe9" />
+          <Circle cx={28} cy={150} r={2} fill="#f2efe9" />
+        </G>
+      );
+    case 'coffee': // Mocha: a latte cup sticker and coffee beans
+      return (
+        <G>
+          <G transform="rotate(-10 88 310)">
+            <Rect x={70} y={296} width={34} height={30} rx={6} fill="#faf4ee" stroke={L} strokeWidth={1.6} />
+            <Path d="M104 304 C116 304 116 320 104 320" fill="none" stroke={L} strokeWidth={1.6} />
+            <Path d="M78 300 C82 302 92 302 96 300" stroke="#c9a46a" strokeWidth={2} fill="none" />
+            <Path d="M80 288 C76 282 84 280 80 274 M92 288 C88 282 96 280 92 274" stroke="#faf4ee" strokeWidth={2} fill="none" strokeLinecap="round" />
+          </G>
+          {[[214, 300, 20], [226, 360, -30], [78, 404, 40], [208, 410, 10]].map(([x, y, a], i) => (
+            <G key={i} rotation={a} origin={`${x}, ${y}`}>
+              <Ellipse cx={x} cy={y} rx={7} ry={10} fill="#3b2419" />
+              <Path d={`M${x} ${y - 8} C${x - 3} ${y - 2} ${x + 3} ${y + 2} ${x} ${y + 8}`} stroke="#a66f52" strokeWidth={1.5} fill="none" />
+            </G>
+          ))}
+        </G>
+      );
+    case 'stamp': // Editorial: a red "No. 12" stamp and newspaper lines
+      return (
+        <G>
+          <G transform="rotate(-14 90 300)">
+            <Circle cx={90} cy={300} r={22} fill="none" stroke="#d81f3a" strokeWidth={2} />
+            <Circle cx={90} cy={300} r={17} fill="none" stroke="#d81f3a" strokeWidth={0.8} />
+            <SvgText x={90} y={298} fontSize={9} fontWeight="700" fill="#d81f3a" textAnchor="middle">NO.</SvgText>
+            <SvgText x={90} y={310} fontSize={12} fontWeight="700" fill="#d81f3a" textAnchor="middle">12</SvgText>
+          </G>
+          {[0, 1, 2, 3, 4].map((i) => <Rect key={i} x={200} y={286 + i * 9} width={i === 4 ? 18 : 32} height={3} fill="#111" opacity={0.75} />)}
+          <Rect x={66} y={404} width={30} height={14} fill="#f5c518" />
+          <SvgText x={81} y={414} fontSize={8} fontWeight="700" fill="#111" textAnchor="middle">EXTRA</SvgText>
+          <Path d={star4(220, 404, 7)} fill="#1d4ed8" />
+        </G>
+      );
+    case 'stripe': // Minimal: a playful rainbow stripe across the body
+      return (
+        <G>
+          {['#30d158', '#ffd60a', '#ff9f0a', '#ff453a', '#bf5af2', '#0a84ff'].map((c, i) => (
+            <Rect key={c} x={61 - i * 0.2} y={264 + i * 3.4} width={178 + i * 0.4} height={3.4} fill={c} />
+          ))}
+          <Circle cx={88} cy={404} r={5} fill="#30d158" />
+          <Circle cx={212} cy={404} r={5} fill="#ff9f0a" />
+        </G>
+      );
+    case 'rivets': // Outdoor: rivets, a mountain badge and a compass
+      return (
+        <G>
+          {[[70, 274], [230, 274], [56, 432], [244, 432], [150, 274]].map(([x, y], i) => <Circle key={i} cx={x} cy={y} r={3.5} fill="#a3aa9f" stroke="#1c201d" strokeWidth={1} />)}
+          <G>
+            <Rect x={66} y={292} width={40} height={30} rx={4} fill="#c8f169" />
+            <Path d="M70 318 L82 300 L88 308 L94 298 L102 318 Z" fill="#2b2f2c" />
+            <Path d="M80 303 L82 300 L84 303 Z" fill="#fff" />
+          </G>
+          <Circle cx={214} cy={312} r={15} fill="#e8e4d6" stroke="#1c201d" strokeWidth={1.5} />
+          <Path d="M214 300 L218 312 L214 324 L210 312 Z" fill="#e46b3c" />
+          <Path d="M214 312 L218 312 L214 324 L210 312 Z" fill="#2b2f2c" />
+          <Path d={`M74 406 l8 0 M78 402 l0 8`} stroke="#c8f169" strokeWidth={2} />
+          <Path d={`M218 404 l8 8 M226 404 l-8 8`} stroke="#c8f169" strokeWidth={2} />
+        </G>
+      );
+    default:
+      return null;
+  }
+}
+
 const SKIN = { body: '#e8322b', dark: '#b9221d', knob: '#ffd23f', glass: '#eaf6ff', face: '#fffaf0', slot: '#2a3060', line: INK };
 const Body = memo(({ width, hot, m }) => (
   <Svg width={width} height={width * (470 / 300)} viewBox="0 0 300 470">
@@ -47,6 +169,7 @@ const Body = memo(({ width, hot, m }) => (
     <Circle cx={150} cy={330} r={44} fill={m.face} stroke={m.line} strokeWidth={4 * (m.sw || 1)} />
     <Rect x={104} y={392} width={92} height={46} rx={12} fill={m.line} />
     <Rect x={112} y={398} width={76} height={34} rx={8} fill={m.slot} />
+    <Deco m={m} />
   </Svg>
 ));
 

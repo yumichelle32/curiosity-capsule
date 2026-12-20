@@ -18,7 +18,7 @@ import { CATS, GROUPS, TOPICS } from './topics';
 import { loadTrends, loadKeywords, GOLD } from './trends';
 import { THEMES, THEME_KEYS, themeFor, FONT_FILES } from './themes';
 import { useFonts } from 'expo-font';
-import CapsuleHero, { Contour } from './CapsuleHero';
+import CapsuleHero, { Contour, Sprinkles } from './CapsuleHero';
 
 const KEY = 'capsule-state-v3';
 const DAILY_LIMIT = 10;
@@ -406,6 +406,7 @@ function AppInner() {
       <StatusBar style={T.isDark ? 'light' : 'dark'} />
       {T.pattern === 'contour' && <Contour color={T.primary} />}
       <ScrollView contentContainerStyle={st.wrap}>
+        <Sprinkles set={T.sprinkles} />
         <View style={st.head}>
           <View style={{ flex: 1 }}>
             {!!T.kicker && <Text style={[st.kicker, { color: T.kickerColor || C.soft }]}>{T.kicker[S.lang] || T.kicker.en}</Text>}
