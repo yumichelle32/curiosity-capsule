@@ -67,20 +67,6 @@ export const THEMES = {
     colors: { bg: '#f7f3ee', ink: '#2b2522', soft: '#8b7f76', card: '#ffffff', line: '#ece4da' },
     primary: '#2b2522', primaryLine: '#2b2522', second: '#2b2522', good: '#2b2522', goodLine: '#2b2522', onPrimary: '#fff',
   },
-  coquette: {
-    name: { en: 'Coquette', es: 'Coquette', zh: '芭蕾粉' }, emoji: '🎀',
-    fx: { spark: '#e0577c', glyphs: ['♡', '✦'], sparkSize: 18, rareBg: 'rgba(255,250,250,0.95)', rays: 24, ray: '#f2a7b5', rayW: 2, rayH: 80, rayOpacity: 0.8, ring: '#f2a7b5',
-      bravo: { color: '#8c2638', size: 60, font: 'Playfair-MediumItalic' }, sub: { color: '#a06a74', size: 16, font: 'DMSans-Regular' },
-      badShell: '#fffafa', badLine: '#d99aab', badSw: 0.6 },
-    machine: { body: '#f6c9d2', dark: '#eeb0bf', knob: '#ffffff', glass: '#fff5f7', face: '#fffafa', slot: '#c76b82', line: '#8c2638', sw: 0.65, capBottom: '#fffafa', deco: 'bow', caps: ['#f2a7b5', '#e0577c', '#c9a0dc', '#ffd1a9', '#8c2638', '#a8d5e2', '#fde2e4'] },
-    sprinkles: { glyphs: ['♡', '✿', '·', '♡'], colors: ['#e0577c', '#f2a7b5', '#c9a0dc'] },
-    hero: 'machine', capsule: { top: '#f2a7b5', bottom: '#fffafa', hot: '#e0577c', gloss: true },
-    ff: { display: 'Playfair-MediumItalic', body: 'DMSans-Regular', med: 'DMSans-Medium', bold: 'DMSans-Bold' },
-    titleSpacing: -0.3, bw: 1, boxShadow: 'soft', shadow: 0, radius: 1.1, decor: '🎀',
-    tags: 'soft', hotTag: { bg: '#f8d6dc', fg: '#8c2638' },
-    colors: { bg: '#fbe9ec', ink: '#5a1f2b', soft: '#a06a74', card: '#fffafa', line: '#f3cfd6' },
-    primary: '#8c2638', primaryLine: '#8c2638', second: '#8c2638', good: '#8c2638', goodLine: '#8c2638', onPrimary: '#fff',
-  },
   astro: {
     name: { en: 'Mono', es: 'Mono', zh: '黑白星座' }, emoji: '🌙',
     fx: { spark: '#f2efe9', glyphs: ['✦', '✧', '·'], sparkSize: 16, rareBg: 'rgba(14,14,14,0.95)', rays: 36, ray: '#f2efe9', rayW: 1, rayH: 90, rayOpacity: 0.45, ring: '#f2efe9',
@@ -166,10 +152,33 @@ export const THEMES = {
     primary: '#b3001b', primaryLine: '#000000', second: '#000000', good: '#006b3c', goodLine: '#000000', onPrimary: '#fff',
   },
 };
+
+// Pink looks: Ballet, Butter, Sky, Plum.
+const pinkLook = (emoji, n, zh, p) => ({
+  name: { en: n, es: n, zh }, emoji,
+  fx: { spark: p.pri, glyphs: ['✦', '·'], sparkSize: 18, rareBg: 'rgba(255,252,250,0.95)', rays: 24, ray: p.caps[1], rayW: 2, rayH: 80, rayOpacity: 0.8, ring: p.pri,
+    bravo: { color: p.ink, size: 60, font: 'Playfair-MediumItalic' }, sub: { color: p.soft, size: 16, font: 'DMSans-Regular' },
+    badShell: '#ffffff', badLine: p.soft, badSw: 0.6 },
+  machine: { body: p.body, dark: p.dark, knob: '#ffffff', glass: '#ffffff', face: '#ffffff', slot: p.line, line: p.line, sw: 0.55, capBottom: '#ffffff', deco: p.deco || 'ribbon', caps: p.caps },
+  sprinkles: { glyphs: ['✦', '·', '✧'], colors: [p.pri, p.caps[1], p.body] },
+  hero: 'machine', capsule: { top: p.body, bottom: '#ffffff', hot: p.pri, gloss: true },
+  ff: { display: 'Playfair-MediumItalic', body: 'DMSans-Regular', med: 'DMSans-Medium', bold: 'DMSans-Bold' },
+  titleSpacing: -0.3, bw: 1, boxShadow: 'soft', shadow: 0, radius: 1.1, decor: null,
+  tags: 'soft', hotTag: { bg: p.pri, fg: p.onPri }, catTag: { bg: p.tagBg, fg: p.tagFg },
+  colors: { bg: p.bg, ink: p.ink, soft: p.soft, card: '#ffffff', line: p.lineC },
+  primary: p.pri, primaryLine: p.pri, second: p.pri, good: p.pri, goodLine: p.pri, onPrimary: p.onPri,
+});
+const PINKS = {
+  ballet: pinkLook('🩰', 'Ballet', '芭蕾粉', { bg: '#FBEFF0', ink: '#4D2433', soft: '#A07C88', lineC: '#F3D9DD', body: '#F4C2C9', dark: '#C9456F', line: '#8A2C4A', pri: '#C9456F', deco: 'ribbon', onPri: '#ffffff', caps: ['#F4C2C9', '#BCD6F0', '#D9C9EE', '#ffffff', '#C9456F', '#CFE3F5', '#FBDDE3', '#EBC4DD', '#F8E6C8', '#C9B6E4', '#A9C8EA'], tagBg: '#F4C2C9', tagFg: '#8A2C4A' }),
+  butter: pinkLook('🧈', 'Butter', '黄油', { bg: '#FFF9E3', ink: '#4A2C23', soft: '#9A7A6C', lineC: '#F1E6BE', body: '#F8E49A', dark: '#F4B6C4', line: '#6B4034', pri: '#F4B6C4', deco: 'gingham', onPri: '#4A2C23', caps: ['#F8E49A', '#F4B6C4', '#6B4034', '#ffffff', '#F8CDD6'], tagBg: '#F8E49A', tagFg: '#4A2C23' }),
+  sky: pinkLook('🩵', 'Sky', '粉蓝', { bg: '#F2F7FC', ink: '#2B3C55', soft: '#7488A3', lineC: '#D9E5F2', body: '#A9C8EA', dark: '#6F9BCB', line: '#2B3C55', pri: '#6F9BCB', deco: 'clouds', onPri: '#ffffff', caps: ['#A9C8EA', '#F6C9D3', '#ffffff', '#6F9BCB', '#E9A9BA'], tagBg: '#F6C9D3', tagFg: '#6A2B3C' }),
+  plum: pinkLook('🍇', 'Plum', '李子', { bg: '#F8EDEF', ink: '#3F1A35', soft: '#94677F', lineC: '#EBD3D8', body: '#D9A0A8', dark: '#4B1F3F', line: '#4B1F3F', pri: '#4B1F3F', deco: 'tulips', onPri: '#F8E3E8', caps: ['#4B1F3F', '#D9A0A8', '#F2D3D8', '#8C3A5C', '#ffffff'], tagBg: '#F2D3D8', tagFg: '#4B1F3F' }),
+};
+Object.assign(THEMES, PINKS);
 export const THEME_KEYS = Object.keys(THEMES);
 
 // Looks that were renamed or retired map to their closest current one.
-const OLD = { candy: 'coquette', glow: 'coquette', arcade: 'outdoor', calm: 'mocha' };
+const OLD = { candy: 'ballet', glow: 'ballet', coquette: 'ballet', cq1: 'ballet', cherry: 'ballet', arcade: 'outdoor', calm: 'mocha' };
 
 export function themeFor(key, dark) {
   const k = THEMES[key] ? key : OLD[key] || 'sunny';

@@ -64,6 +64,45 @@ function Deco({ m }) {
           </G>
         </G>
       );
+    case 'ribbon':
+    case 'cherries':
+    case 'gingham':
+    case 'clouds':
+    case 'tulips': {
+      const d = m.deco;
+      const pearls = d !== 'gingham';
+      return (
+        <G>
+          {pearls && <Rect x={60} y={262} width={180} height={3} fill="#ffffff" />}
+          {pearls && Array.from({ length: 11 }, (_, i) => <Circle key={i} cx={70 + i * 16} cy={247} r={3.6} fill="#ffffff" stroke={m.body} strokeWidth={0.8} />)}
+          {d === 'gingham' && [0, 1].map((r) => Array.from({ length: 18 }, (_, i) => <Rect key={r + '-' + i} x={60 + i * 10} y={246 + r * 8} width={10} height={8} fill={(i + r) % 2 ? '#ffffff' : m.dark} />))}
+          {d === 'cherries' && (
+            <G>
+              <Path d="M150 30 C146 40 141 48 137 54 M150 30 C154 40 160 50 165 56" stroke="#4f7a3a" strokeWidth={2} fill="none" strokeLinecap="round" />
+              <Path d="M150 30 C158 17 173 17 180 24 C171 33 158 34 150 30 Z" fill="#6fa05a" stroke={L} strokeWidth={1} />
+              <Circle cx={136} cy={63} r={11} fill={m.dark} stroke={L} strokeWidth={1} />
+              <Circle cx={166} cy={65} r={11} fill={m.dark} stroke={L} strokeWidth={1} />
+              <Circle cx={132} cy={59} r={2.6} fill="#ffffff" />
+              <Circle cx={162} cy={61} r={2.6} fill="#ffffff" />
+            </G>
+          )}
+          {d === 'clouds' && [[78, 296, 1.2], [188, 372, 1.3], [94, 412, 0.8]].map(([x, y, k], i) => (
+            <Path key={i} transform={`translate(${x} ${y}) scale(${k})`} d="M0 12 C-2 3 9 -1 14 5 C18 -4 31 0 29 9 C36 9 36 18 27 18 L5 18 C-2 18 -3 13 0 12 Z" fill="#ffffff" stroke={L} strokeWidth={0.8} />
+          ))}
+          {d === 'tulips' && [[84, 330, 1.3], [216, 398, 1.1]].map(([x, y, k], i) => (
+            <G key={i} transform={`translate(${x} ${y}) scale(${k})`}>
+              <Path d="M0 0 L0 26 M0 22 C-9 20 -12 14 -11 8 C-5 10 -1 15 0 22 Z" stroke="#7f9b78" strokeWidth={1.6} fill="#9ab890" />
+              <Path d="M0 2 C-9 -2 -10 -15 -7 -21 L-2 -14 L0 -23 L2 -14 L7 -21 C10 -15 9 -2 0 2 Z" fill={m.caps[3]} stroke={L} strokeWidth={0.8} />
+            </G>
+          ))}
+          <Path d={star4(222, 300, 7)} fill="#ffffff" />
+          <Path d={star4(236, 322, 4)} fill={m.dark} />
+          <Path d={star4(80, 404, 5)} fill="#ffffff" />
+          <Path d={star4(46, 70, 7)} fill={m.dark} />
+          <Path d={star4(258, 52, 5)} fill="#e87ea1" />
+        </G>
+      );
+    }
     case 'flower': // Clean Girl: daisies and gold sparkles
       return (
         <G>
