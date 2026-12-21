@@ -1,0 +1,53 @@
+name: Add TestFlight tester
+on:
+  workflow_dispatch:
+    inputs:
+      email:
+        description: Tester email
+        required: true
+      group:
+        description: Beta group name
+        default: Friends
+env:
+  ASC_KEY_ID: C3PST28T9R
+  ASC_ISSUER_ID: 19f24cd7-9629-499f-a078-f94e46ba0ab6
+  ASC_APP_ID: '6848932674'
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add tester to group and report builds
+        env:
+          P8: ${{ secrets.ASC_API_KEY_P8 }}
+          EMAIL: ${{ inputs.email }}
+          GROUP: ${{ inputs.group }}
+        run: |
+          pip install -q pyjwt cryptography requests
+          python3 - <<'PY'
+          import os, time, jwt, requests
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time()) + 600, "aud": "appstoreconnect-v1"},
+                           os.environ["P8"], algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]})
+          H = {"Authorization": "Bearer " + tok, "Content-Type": "application/json"}
+          B = "https://api.appstoreconnect.apple.com/v1"
+          app = os.environ["ASC_APP_ID"]
+          groups = requests.get(f"{B}/apps/{app}/betaGroups", headers=H).json()
+          print("groups:", [(g["id"], g["attributes"]["name"], g["attributes"].get("isInternalGroup"), g["attributes"].get("publicLinkEnabled")) for g in groups.get("data", [])])
+          g = next((x for x in groups["data"] if x["attributes"]["name"] == os.environ["GROUP"]), None)
+          if not g: raise SystemExit("group not found")
+          email = os.environ["EMAIL"]
+          body = {"data": {"type": "betaTesters", "attributes": {"email": email, "firstName": "Friend", "lastName": "Tester"},
+                           "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": g["id"]}]}}}}
+          r = requests.post(f"{B}/betaTesters", headers=H, json=body)
+          print("add tester:", r.status_code, r.text[:400])
+          if r.status_code == 409:
+            t = requests.get(f"{B}/betaTesters", headers=H, params={"filter[email]": email}).json()
+            tid = t["data"][0]["id"]
+            r2 = requests.post(f"{B}/betaGroups/{g['id']}/relationships/betaTesters", headers=H, json={"data": [{"type": "betaTesters", "id": tid}]})
+            print("attach existing tester:", r2.status_code, r2.text[:300])
+          bs = requests.get(f"{B}/betaGroups/{g['id']}/builds", headers=H).json()
+          print("builds in group:", [(b["attributes"]["version"], b["attributes"].get("processingState"), b["attributes"].get("expired")) for b in bs.get("data", [])])
+          ab = requests.get(f"{B}/builds", headers=H, params={"filter[app]": app, "sort": "-uploadedDate", "limit": 5}).json()
+          for b in ab.get("data", []):
+            st = requests.get(f"{B}/builds/{b['id']}/buildBetaDetail", headers=H).json()
+            print("build", b["attributes"]["version"], st.get("data", {}).get("attributes"))
+          PY
