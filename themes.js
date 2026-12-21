@@ -142,6 +142,22 @@ export const THEMES = {
     colors: { bg: '#2b2f2c', ink: '#F0E4C8', soft: '#B3AA92', card: '#363b37', line: '#4a514b' },
     primary: '#C9A66B', primaryLine: '#C9A66B', second: '#C9A66B', good: '#C9A66B', goodLine: '#C9A66B', onPrimary: '#251B0A', onSecond: '#251B0A',
   },
+  navy: {
+    name: { en: 'Private', es: 'Privado', zh: '私行' }, emoji: '🏛️',
+    fx: { spark: '#C9A86A', glyphs: ['✦', '·'], sparkSize: 16, rareBg: 'rgba(13,27,51,0.96)', rays: 24, ray: '#C9A86A', rayW: 1, rayH: 80, rayOpacity: 0.35, ring: '#C9A86A',
+      bravo: { color: '#F1E9D6', size: 68, font: 'Cormorant-Medium' }, sub: { color: '#9DB0CC', size: 15, font: 'Jost-Regular' },
+      badShell: '#16294A', badLine: '#9DB0CC', badSw: 0.6 },
+    machine: { body: '#16294A', dark: '#0F1F3A', knob: '#C9A86A', glass: '#122342', face: '#0B1730', slot: '#060D1C', line: '#C9A86A', sw: 0.5, capBottom: '#EFE6CF', deco: 'monogram', goldTop: '#C9A86A', goldBottom: '#F1E6C6', caps: ['#2A4A82', '#E8DFC8', '#16294A', '#6B2737', '#7C93B8', '#E8DFC8', '#C9A86A', '#3A5E9A'] },
+    machineScale: 0.78,
+    sprinkles: { glyphs: ['✦', '·'], colors: ['#C9A86A', '#7C93B8', '#C9A86A'] },
+    hero: 'machine', capsule: { top: '#2A4A82', bottom: '#EFE6CF', hot: '#C9A86A', gloss: true },
+    ff: { display: 'Cormorant-Medium', body: 'Jost-Regular', med: 'Jost-Medium', bold: 'Jost-SemiBold', mono: 'Jost-Medium' },
+    kicker: { en: 'EST. 2026 · PRIVATE', es: 'DESDE 2026 · PRIVADO', zh: 'EST. 2026 · PRIVATE' }, kickerColor: '#C9A86A',
+    titleSpacing: -0.2, titleScale: 1.2, bw: 1, boxShadow: 'none', shadow: 0, radius: 0.15, btnRadius: 2, upperButtons: true,
+    tags: 'solid', hotTag: { bg: '#C9A86A', fg: '#0D1B33' }, catTag: { bg: '#16294A', fg: '#B8C7DD' }, isDark: true,
+    colors: { bg: '#0D1B33', ink: '#F1E9D6', soft: '#9DB0CC', card: '#122342', line: '#C9A86A55' },
+    primary: '#C9A86A', primaryLine: '#C9A86A', second: '#C9A86A', good: '#C9A86A', goodLine: '#C9A86A', onPrimary: '#0D1B33', onSecond: '#0D1B33',
+  },
 
   // ---- Easy to read ----
   large: {

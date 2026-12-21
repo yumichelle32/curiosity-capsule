@@ -382,7 +382,7 @@ function AppInner() {
   };
 
 
-  const mW = Math.min(width - 32, 300);
+  const mW = Math.min(width - 32, 300) * (T.machineScale || 1);
   const limit = DAILY_LIMIT + (S.bonus || 0);
   const left = Math.max(limit - S.count, 0);
   const hotLeft = hotCapsules(trends).filter((x) => !S.seenHot.includes(x.key)).length;

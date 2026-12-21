@@ -173,6 +173,19 @@ function Deco({ m }) {
           <Circle cx={212} cy={404} r={5} fill="#ff9f0a" />
         </G>
       );
+    case 'monogram': // Private: gold double rail, crest badge and diamonds
+      return (
+        <G>
+          <Rect x={61} y={262} width={178} height={1.4} fill={m.knob} />
+          <Rect x={61} y={266} width={178} height={0.8} fill={m.knob} opacity={0.6} />
+          <Circle cx={88} cy={312} r={15} fill="none" stroke={m.knob} strokeWidth={1.2} />
+          <Circle cx={88} cy={312} r={11.5} fill="none" stroke={m.knob} strokeWidth={0.6} />
+          <SvgText x={88} y={319} fontSize={19} fontFamily="Cormorant-Medium" fill={m.knob} textAnchor="middle">C</SvgText>
+          {[[212, 312], [88, 404], [212, 404]].map(([x, y], i) => (
+            <Path key={i} d={`M${x} ${y - 5}L${x + 4} ${y}L${x} ${y + 5}L${x - 4} ${y}Z`} fill={m.knob} />
+          ))}
+        </G>
+      );
     case 'rivets': // Outdoor: rivets, a mountain badge and a compass
       return (
         <G>
