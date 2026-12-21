@@ -21,12 +21,12 @@ const CAPS = (() => {
   return pts.sort((a, b) => a.y - b.y);
 })();
 
-const Capsule = ({ x, y, R, color, a = 0, ln = INK, sw = 1, cb = '#fff' }) => {
+const Capsule = ({ x, y, R, color, a = 0, ln = INK, sw = 1, cb = '#fff', gt, gb }) => {
   const gold = color === GOLD;
   return (
   <G rotation={a} origin={`${x}, ${y}`}>
-    <Circle cx={x} cy={y} r={R} fill={color} stroke={ln} strokeWidth={2 * sw} />
-    <Path d={`M${x - R} ${y}A${R} ${R} 0 0 0 ${x + R} ${y}Z`} fill={gold ? '#ffe680' : cb} stroke={ln} strokeWidth={2 * sw} />
+    <Circle cx={x} cy={y} r={R} fill={gold && gt ? gt : color} stroke={ln} strokeWidth={2 * sw} />
+    <Path d={`M${x - R} ${y}A${R} ${R} 0 0 0 ${x + R} ${y}Z`} fill={gold ? gb || '#ffe680' : cb} stroke={ln} strokeWidth={2 * sw} />
     {gold && <Path d={`M${x + R * 0.35} ${y - R * 0.75}l${R * 0.12} ${R * 0.28}l${R * 0.28} ${R * 0.12}l${-R * 0.28} ${R * 0.12}l${-R * 0.12} ${R * 0.28}l${-R * 0.12} ${-R * 0.28}l${-R * 0.28} ${-R * 0.12}l${R * 0.28} ${-R * 0.12}Z`} fill="#fff" />}
     <Ellipse cx={x - R * 0.4} cy={y - R * 0.5} rx={R * 0.25} ry={R * 0.14} fill="#fff" opacity={0.7} />
   </G>
@@ -178,15 +178,15 @@ function Deco({ m }) {
         <G>
           {[[70, 274], [230, 274], [56, 432], [244, 432], [150, 274]].map(([x, y], i) => <Circle key={i} cx={x} cy={y} r={3.5} fill="#a3aa9f" stroke="#1c201d" strokeWidth={1} />)}
           <G>
-            <Rect x={66} y={292} width={40} height={30} rx={4} fill="#c8f169" />
+            <Rect x={66} y={292} width={40} height={30} rx={4} fill="#C9A66B" />
             <Path d="M70 318 L82 300 L88 308 L94 298 L102 318 Z" fill="#2b2f2c" />
             <Path d="M80 303 L82 300 L84 303 Z" fill="#fff" />
           </G>
           <Circle cx={214} cy={312} r={15} fill="#e8e4d6" stroke="#1c201d" strokeWidth={1.5} />
           <Path d="M214 300 L218 312 L214 324 L210 312 Z" fill="#e46b3c" />
           <Path d="M214 312 L218 312 L214 324 L210 312 Z" fill="#2b2f2c" />
-          <Path d={`M74 406 l8 0 M78 402 l0 8`} stroke="#c8f169" strokeWidth={2} />
-          <Path d={`M218 404 l8 8 M226 404 l-8 8`} stroke="#c8f169" strokeWidth={2} />
+          <Path d={`M74 406 l8 0 M78 402 l0 8`} stroke="#C9A66B" strokeWidth={2} />
+          <Path d={`M218 404 l8 8 M226 404 l-8 8`} stroke="#C9A66B" strokeWidth={2} />
         </G>
       );
     default:
@@ -200,7 +200,7 @@ const Body = memo(({ width, hot, m }) => (
     <Ellipse cx={150} cy={458} rx={120} ry={9} fill={m.line} opacity={0.18} />
     <Rect x={120} y={20} width={60} height={22} rx={8} fill={m.dark} stroke={m.line} strokeWidth={3 * (m.sw || 1)} />
     <Circle cx={150} cy={130} r={112} fill={m.glass} fillOpacity={0.55} stroke={m.line} strokeWidth={4 * (m.sw || 1)} />
-    {CAPS.map((p, i) => <Capsule key={i} {...p} ln={m.line} sw={m.sw || 1} cb={m.capBottom || '#fff'} color={i % 6 === 2 && i / 6 < hot ? GOLD : (m.caps || COLORS)[i % (m.caps || COLORS).length]} />)}
+    {CAPS.map((p, i) => <Capsule key={i} {...p} ln={m.line} sw={m.sw || 1} cb={m.capBottom || '#fff'} gt={m.goldTop} gb={m.goldBottom} color={i % 6 === 2 && i / 6 < hot ? GOLD : (m.caps || COLORS)[i % (m.caps || COLORS).length]} />)}
     <Path d="M80 60 A100 100 0 0 1 120 35" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" opacity={0.85} />
     <Path d="M60 232 H240 L262 450 H38 Z" fill={m.body} stroke={m.line} strokeWidth={4 * (m.sw || 1)} strokeLinejoin="round" />
     <Path d="M60 232 H240 L244 262 H56 Z" fill={m.dark} />
@@ -243,11 +243,11 @@ export default function Machine({ width, knob, drop, shake, pop, color, hot = 0,
     <Svg width={R * 2 + 4} height={R + 4} viewBox={`${-R - 2} ${top ? -R - 2 : -2} ${R * 2 + 4} ${R + 4}`}>
       {top ? (
         <>
-          <Path d={`M${-R} 0A${R} ${R} 0 0 1 ${R} 0Z`} fill={color} stroke={m.line} strokeWidth={2.5 * (m.sw || 1)} />
+          <Path d={`M${-R} 0A${R} ${R} 0 0 1 ${R} 0Z`} fill={gold && m.goldTop ? m.goldTop : color} stroke={m.line} strokeWidth={2.5 * (m.sw || 1)} />
           <Ellipse cx={-R * 0.4} cy={-R * 0.5} rx={R * 0.25} ry={R * 0.14} fill="#fff" opacity={0.7} />
         </>
       ) : (
-        <Path d={`M${-R} 0A${R} ${R} 0 0 0 ${R} 0Z`} fill={gold ? '#ffe680' : m.capBottom || '#fff'} stroke={m.line} strokeWidth={2.5 * (m.sw || 1)} />
+        <Path d={`M${-R} 0A${R} ${R} 0 0 0 ${R} 0Z`} fill={gold ? m.goldBottom || '#ffe680' : m.capBottom || '#fff'} stroke={m.line} strokeWidth={2.5 * (m.sw || 1)} />
       )}
     </Svg>
   );
