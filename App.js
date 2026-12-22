@@ -108,7 +108,14 @@ const dayKey = (d = new Date()) =>
 // One gold capsule per trending topic; opening it plays the topic's best video if it has one.
 // One id per capsule, for favorites and hidden ones (trends and keywords alike).
 const idOf = (x) => x.key || 'kw:' + String(x.en || '').toLowerCase();
-const hotCapsules = (trends) => trends.map((t) => ({ ...t, key: 'topic:' + t.en.toLowerCase() }));
+const normKw = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+// The same trend can get a slightly different name from day to day ("Losing Our Baby Faces" and
+// "... Together"), so a capsule is remembered by its name and by its search words, and a close match counts as seen.
+const hotCapsules = (trends) => trends.map((t) => ({
+  ...t, key: 'topic:' + t.en.toLowerCase(),
+  keys: ['topic:' + t.en.toLowerCase(), normKw(t.kwEn).length > 3 ? 'kw:' + normKw(t.kwEn) : ''].filter(Boolean),
+}));
+const isSeenHot = (x, seen) => (x.keys || [x.key]).some((k) => seen.some((s) => s === k || (k.length >= 12 && s.length >= 12 && k.slice(0, 3) === s.slice(0, 3) && (s.includes(k) || k.includes(s)))));
 
 
 // A new day: twists refill and the gentle streak moves on.
@@ -227,7 +234,7 @@ function AppInner() {
 
   const pick = (st, hotList) => {
     const hidden = new Set((st.hidden || []).filter((h) => !h.at || Date.now() - h.at < HIDE_DAYS * 864e5).map((h) => h.id));
-    const hot = hotList.filter((x) => !st.seenHot.includes(x.key) && !hidden.has(idOf(x)));
+    const hot = hotList.filter((x) => !isSeenHot(x, st.seenHot) && !hidden.has(idOf(x)));
     // Blind-box draws come from the server's keyword library; the built-in topics are only a fallback.
     const source = pool.length ? pool : TOPICS;
     const allowed = source.filter((x) => !st.exclude.includes(x.cat) && !hidden.has(idOf(x)));
@@ -248,7 +255,7 @@ function AppInner() {
     setBusy(true); setMsg(''); setUndo(null); setAskHide(null);
     let hotList = hotCapsules(trends);
     // All trending videos watched: ask the server for the newest list before picking.
-    if (trends.length && !hotList.some((x) => !S.seenHot.includes(x.key)) && Date.now() - lastRefresh.current > 10 * 60 * 1000) {
+    if (trends.length && !hotList.some((x) => !isSeenHot(x, S.seenHot)) && Date.now() - lastRefresh.current > 10 * 60 * 1000) {
       lastRefresh.current = Date.now();
       setMsg(L.refreshing);
       const fresh = await loadTrends(today, true);
@@ -261,7 +268,7 @@ function AppInner() {
     knob.setValue(0); drop.setValue(0); pop.setValue(0); cardIn.setValue(0);
     update({
       cur: i, done: false, count: S.count + 1,
-      seenHot: i.hot ? [i.key, ...S.seenHot].slice(0, 500) : S.seenHot,
+      seenHot: i.hot ? [...(i.keys || [i.key]), ...S.seenHot].slice(0, 800) : S.seenHot,
       // Keywords can come back, but not until many others have been drawn.
       // A keyword only comes back after every other keyword in the library has been drawn.
       recent: i.hot ? S.recent : [i.en, ...S.recent].slice(0, Math.max(25, (pool.length || TOPICS.length) - 1)),
@@ -385,7 +392,7 @@ function AppInner() {
   const mW = Math.min(width - 32, 300) * (T.machineScale || 1);
   const limit = DAILY_LIMIT + (S.bonus || 0);
   const left = Math.max(limit - S.count, 0);
-  const hotLeft = hotCapsules(trends).filter((x) => !S.seenHot.includes(x.key)).length;
+  const hotLeft = hotCapsules(trends).filter((x) => !isSeenHot(x, S.seenHot)).length;
   const box = [st.box, { backgroundColor: C.card, borderColor: C.line, shadowColor: T.boxShadow === 'soft' ? '#5a3a2a' : C.line }];
   const btn = [st.btn, { backgroundColor: T.btn2 ? T.btn2.bg : C.card, borderColor: C.line }];
   // Capsule colors come from the look's own palette when it has one.

@@ -133,6 +133,7 @@ export const THEMES = {
       bravo: { color: '#C9A66B', size: 64, font: 'Barlow-Bold', upper: true, spacing: 1 }, sub: { color: '#B3AA92', size: 15, font: 'Inter-Regular' },
       badShell: '#3d433e', badLine: '#a3aa9f', badSw: 0.6 },
     machine: { body: '#4a514b', dark: '#363b37', knob: '#C9A66B', glass: '#3d433e', face: '#2b2f2c', slot: '#1c201d', line: '#C9A66B', sw: 0.6, capBottom: '#e8e4d6', deco: 'rivets', goldTop: '#B8923A', goldBottom: '#E3D3A0', caps: ['#7B2D35', '#BFA57A', '#7F8B68', '#8E3B3B', '#E6DFCC', '#7B2D35', '#587182', '#BFA57A', '#9A9F90', '#8E3B3B'] },
+    machineScale: 0.8,
     sprinkles: { glyphs: ['▲', '✕', '·'], colors: ['#C9A66B', '#a3aa9f', '#D95D39'] },
     hero: 'machine', capsule: { top: '#7d8b6a', bottom: '#3d433e', hot: '#C9A66B', gloss: false },
     ff: { display: 'Barlow-Bold', body: 'Inter-Regular', med: 'Barlow-SemiBold', bold: 'Barlow-Bold', mono: 'PlexMono-Regular' },

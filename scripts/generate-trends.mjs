@@ -138,7 +138,8 @@ export async function callClaude(prompt = PROMPT, maxUses = 20) {
 // a TikTok search for the same subject.
 const X_PROMPT = () => `Today is ${today}. Use web search to find what is trending on X (Twitter) in the United States in the last 24 hours. Good sources are trend trackers such as trends24.in or getdaytrends.com and news coverage of what is trending on X.
 
-Pick the 10 best that would be fun or interesting to look up on TikTok, and make sense to someone who has not seen them.
+Pick the 16 best that would be fun or interesting to look up on TikTok, and make sense to someone who has not seen them.
+Make it a varied mix: at most 3 of them may be sports. Look for the rest in movies and TV, music and artists, celebrities, viral clips and memes, gaming, tech and gadgets, food, fashion, animals and big cultural moments. When a trend tracker is full of game hashtags, look further down the list or use entertainment news coverage instead.
 Only pick trends that also have plenty of TikTok videos (sports moments, shows, movies, music, celebrities, viral clips, big events). Skip trends that are just text posts or jokes on X, like "Dear Santa" or "Happy Friday Eve".
 The search words (kwEn) must name the specific story in 2-5 words, so a search shows this story and not everything about the name: "Jokic Lakers trade", not "Jokic"; "Luka 31 point quarter", not "Luka Doncic".
 Skip: politics, politicians, elections, government, wars, tragedies, deaths, disasters, crime, violence, anything sexual, drugs, and trends centered on a private (non-public) person.
@@ -170,7 +171,10 @@ async function main() {
   for (const t of topics) t.videos = [];
   for (const t of topics) t.origin = 'tiktok';
   try {
-    const xTopics = parseTopics(await callClaude(X_PROMPT(), 10)).slice(0, 10);
+    const rawX = parseTopics(await callClaude(X_PROMPT(), 10));
+    // X trends are often mostly game hashtags: keep at most 3 sports so the mix stays varied.
+    let sportsSeen = 0;
+    const xTopics = rawX.filter((t) => (t.cat === 'Sports' ? ++sportsSeen <= 3 : true)).slice(0, 10);
     const have = new Set(topics.map((t) => t.en.toLowerCase()));
     for (const t of xTopics) {
       if (have.has(t.en.toLowerCase())) continue;
