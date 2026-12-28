@@ -1,6 +1,58 @@
 {
-  "updated": "2026-12-27T18:27:23.567Z",
+  "updated": "2026-12-28T23:19:58.067Z",
   "topics": [
+    {
+      "cat": "World",
+      "en": "Rice Terraces",
+      "zh": "梯田",
+      "hookEn": "Green steps carved into mountains, planted by hand.",
+      "hookZh": "山间一层层绿色的梯田，全靠手工耕种。",
+      "kwEn": "rice terraces",
+      "kwZh": "梯田",
+      "added": "2026-12-28",
+      "es": "Arrozales en terrazas",
+      "kwEs": "terrazas de arroz",
+      "hookEs": "Escalones verdes tallados en la montaña y plantados a mano."
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "Falconry",
+      "zh": "驯鹰",
+      "hookEn": "Majestic birds of prey soaring and returning to the glove.",
+      "hookZh": "威风的猛禽翱翔后飞回手套。",
+      "kwEn": "falconry",
+      "kwZh": "驯鹰",
+      "added": "2026-12-28",
+      "es": "Cetrería",
+      "kwEs": "cetrería halcones",
+      "hookEs": "Majestuosas aves rapaces que vuelan y regresan al guante."
+    },
+    {
+      "cat": "Money",
+      "en": "Auctions",
+      "zh": "拍卖会",
+      "hookEn": "Fast-talking auctioneers and surprise final prices.",
+      "hookZh": "语速飞快的拍卖师和出人意料的成交价。",
+      "kwEn": "auction",
+      "kwZh": "拍卖会",
+      "added": "2026-12-28",
+      "es": "Subastas",
+      "kwEs": "subastas",
+      "hookEs": "Subastadores veloces y precios finales sorprendentes."
+    },
+    {
+      "cat": "Business",
+      "en": "Farmers Markets",
+      "zh": "农夫市集",
+      "hookEn": "Colorful stalls piled high with fresh local produce.",
+      "hookZh": "摊位上堆满色彩缤纷的新鲜本地农产品。",
+      "kwEn": "farmers market",
+      "kwZh": "农夫市集",
+      "added": "2026-12-28",
+      "es": "Mercados agrícolas",
+      "kwEs": "mercado de agricultores",
+      "hookEs": "Puestos coloridos repletos de productos frescos locales."
+    },
     {
       "cat": "World",
       "en": "Folk Costumes",
