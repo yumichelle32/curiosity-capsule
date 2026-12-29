@@ -1,6 +1,58 @@
 {
-  "updated": "2026-12-28T23:19:58.067Z",
+  "updated": "2026-12-29T20:44:28.925Z",
   "topics": [
+    {
+      "cat": "World",
+      "en": "Bazaars",
+      "zh": "集市",
+      "hookEn": "Colorful stalls, spices, lamps and lively bargaining.",
+      "hookZh": "五彩摊位、香料、灯饰和热闹的讨价还价。",
+      "kwEn": "bazaar",
+      "kwZh": "巴扎 集市",
+      "added": "2026-12-29",
+      "es": "Bazares",
+      "kwEs": "bazar mercado tradicional",
+      "hookEs": "Puestos de colores, especias, lámparas y regateo animado."
+    },
+    {
+      "cat": "Odd jobs",
+      "en": "Window Washers",
+      "zh": "高空擦窗工",
+      "hookEn": "Squeegee pros gliding down skyscraper glass.",
+      "hookZh": "擦窗师傅在摩天大楼玻璃上轻松滑行。",
+      "kwEn": "window washers skyscraper",
+      "kwZh": "高楼擦窗",
+      "added": "2026-12-29",
+      "es": "Limpiacristales",
+      "kwEs": "limpiacristales rascacielos",
+      "hookEs": "Profesionales con rasqueta deslizándose por rascacielos."
+    },
+    {
+      "cat": "Environment",
+      "en": "Dams",
+      "zh": "水坝",
+      "hookEn": "Huge walls releasing torrents of water in dramatic spillways.",
+      "hookZh": "巨大的坝体开闸泄洪,水流奔腾。",
+      "kwEn": "dam spillway",
+      "kwZh": "水坝 泄洪",
+      "added": "2026-12-29",
+      "es": "Presas",
+      "kwEs": "presas aliviadero",
+      "hookEs": "Enormes muros que liberan torrentes de agua en aliviaderos espectaculares."
+    },
+    {
+      "cat": "Business",
+      "en": "Barbershops",
+      "zh": "理发店",
+      "hookEn": "Sharp fades, hot towels and the satisfying final trim.",
+      "hookZh": "利落渐变、热毛巾和令人满足的收尾修剪。",
+      "kwEn": "barbershop",
+      "kwZh": "理发店",
+      "added": "2026-12-29",
+      "es": "Barberías",
+      "kwEs": "barbería corte",
+      "hookEs": "Degradados nítidos, toallas calientes y un acabado satisfactorio."
+    },
     {
       "cat": "World",
       "en": "Rice Terraces",
